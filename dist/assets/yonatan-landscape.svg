@@ -1,0 +1,61 @@
+<svg width="760" height="620" viewBox="0 0 760 620" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">A digital landscape for Yonatan</title>
+  <desc id="desc">A midnight landscape with lilac light, layered hills, and mint signal paths.</desc>
+  <defs>
+    <linearGradient id="sky" x1="380" y1="0" x2="380" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#27204D"/>
+      <stop offset="1" stop-color="#111126"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="494" y1="128" x2="494" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D3C9FF"/>
+      <stop offset="1" stop-color="#B7A2FF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" stroke="#B7A2FF" stroke-opacity=".14"/>
+    </pattern>
+    <filter id="blur" x="-80" y="-80" width="920" height="780" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+
+  <rect x="32" y="26" width="696" height="548" rx="26" fill="url(#sky)" stroke="#6E659D" stroke-width="2"/>
+  <circle cx="494" cy="208" r="128" fill="#B7A2FF" fill-opacity=".16" filter="url(#blur)"/>
+  <circle cx="494" cy="208" r="72" fill="url(#glow)"/>
+  <circle cx="494" cy="208" r="35" fill="#D7CFFF"/>
+
+  <path d="M32 390C142 334 202 350 298 390C389 428 464 438 548 380C616 333 675 350 728 382V574H32V390Z" fill="#171631"/>
+  <path d="M32 438C130 397 215 430 298 456C401 489 494 480 577 423C641 379 687 402 728 430V574H32V438Z" fill="#201B43"/>
+  <path d="M32 494C132 452 221 476 313 514C409 554 515 542 604 482C650 451 695 461 728 478V574H32V494Z" fill="#2C2558"/>
+  <path d="M32 390C142 334 202 350 298 390C389 428 464 438 548 380C616 333 675 350 728 382" stroke="#8DE2C3" stroke-opacity=".5" stroke-width="2"/>
+
+  <path d="M32 520H728V574H32V520Z" fill="url(#grid)"/>
+  <path d="M80 520L208 458L336 520L468 444L586 520L690 474" stroke="#B7A2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 520L208 458L336 520L468 444L586 520L690 474" stroke="#8DE2C3" stroke-opacity=".35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#blur)"/>
+
+  <circle cx="208" cy="458" r="7" fill="#8DE2C3" stroke="#101022" stroke-width="4"/>
+  <circle cx="468" cy="444" r="7" fill="#B7A2FF" stroke="#101022" stroke-width="4"/>
+  <circle cx="690" cy="474" r="7" fill="#8DE2C3" stroke="#101022" stroke-width="4"/>
+
+  <g opacity=".85">
+    <rect x="94" y="98" width="112" height="68" rx="12" fill="#101022" stroke="#6E659D"/>
+    <path d="M115 124H175M115 140H160" stroke="#8DE2C3" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="186" cy="124" r="5" fill="#B7A2FF"/>
+    <circle cx="186" cy="140" r="5" fill="#8DE2C3"/>
+  </g>
+
+  <g opacity=".9">
+    <path d="M108 226C161 204 187 196 226 202C286 212 312 246 350 238C399 228 412 179 444 163" stroke="#8DE2C3" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
+    <circle cx="108" cy="226" r="8" fill="#8DE2C3"/>
+    <circle cx="444" cy="163" r="8" fill="#B7A2FF"/>
+  </g>
+
+  <g>
+    <rect x="560" y="84" width="108" height="92" rx="16" fill="#101022" fill-opacity=".86" stroke="#8DE2C3" stroke-opacity=".55"/>
+    <text x="582" y="112" fill="#A9A2C2" font-family="Arial, sans-serif" font-size="10" letter-spacing="2">NEXT MOVE</text>
+    <rect x="582" y="128" width="58" height="8" rx="4" fill="#B7A2FF"/>
+    <rect x="582" y="146" width="40" height="8" rx="4" fill="#8DE2C3"/>
+  </g>
+
+  <path d="M118 564H642" stroke="#B7A2FF" stroke-opacity=".42" stroke-dasharray="2 8"/>
+  <path d="M104 548H654" stroke="#8DE2C3" stroke-opacity=".16"/>
+</svg>

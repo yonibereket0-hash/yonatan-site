@@ -2,30 +2,33 @@
 
 ## World
 
-An editorial engineering desk: warm paper, black ink, one bright signal yellow, and measured rules that make the page feel like a carefully annotated working document. The reference site's calm studio voice stays present, while the composition becomes more personal and portfolio-led.
+An editorial digital landscape: midnight fields, lilac light, mint signal paths, and a page rhythm that feels like a clear thought emerging from a complex system. The layout keeps the reference site's restraint while moving the identity toward Yonatan's own point of view.
 
 ## First viewport
 
-The first screen pairs a large serif thesis with an authored geometric systems illustration. Navigation stays compact and practical. The visitor can understand what Yonatan does and reach the inquiry form in one decision.
+The hero opens on the exact promise “I make complex things feel simple.” A custom SVG landscape sits beside it, using a horizon, signal path, and small interface fragments to show ideas becoming a usable direction.
 
 ## Type
 
-- Display: Georgia / Times New Roman fallback, italic for the second line of the hero thesis.
-- Interface: Arial / Helvetica Neue fallback.
-- Labels: small uppercase system text with measured tracking.
+- Display: Georgia / Times New Roman fallback, with a lilac italic second line.
+- Interface: Trebuchet MS / Arial fallback for a warmer, more personal reading voice.
+- Labels: small uppercase interface text with measured tracking.
 
 ## Palette
 
-- Paper `#f3f0e8`
-- Ink `#1d1c1a`
-- Muted ink `#68635d`
-- Rule `#d7d1c5`
-- Signal yellow `#f8bf3e`
-- Leaf green `#1f9d72`
-- Warm orange `#ef5b3c`
-- Soft blue `#9dc8d8`
+- Midnight `#101022`
+- Midnight violet `#191735`
+- Soft cloud `#f4f2fb`
+- Ink `#24213a`
+- Muted violet `#77718e`
+- Lilac `#b7a2ff`
+- Mint `#8de2c3`
+- Signal blue `#6775ff`
 
 ## Shape and motion
 
-Use 1px rules, long horizontal bands, and crisp geometric SVG rather than decorative cards. Motion is limited to a single reveal rhythm, live time, and small state changes in tabs/form feedback.
+Use long rules, editorial rows, and one authored SVG scene rather than card grids. Motion is limited to a single reveal rhythm, live time, and small state changes in tabs/form feedback. Respect reduced-motion preferences.
 
+## Content direction
+
+The site is a hybrid profile and service page. It avoids unsupported client claims, removes placeholder project case studies, and uses specific but non-credentialed positioning copy around clarity, product thinking, design, and code.
