@@ -1,34 +1,21 @@
 const clock = document.querySelector('#clock');
 const year = document.querySelector('#year');
 
-function updateClock() {
-  const now = new Date();
-  const formatter = new Intl.DateTimeFormat('en-GB', { timeZone: 'Etc/GMT-9', hour: '2-digit', minute: '2-digit', hour12: false });
-  clock.textContent = formatter.format(now);
+if (clock) {
+  const updateClock = () => {
+    const formatter = new Intl.DateTimeFormat('en-GB', { timeZone: 'Etc/GMT-9', hour: '2-digit', minute: '2-digit', hour12: false });
+    clock.textContent = formatter.format(new Date());
+  };
+  updateClock();
+  setInterval(updateClock, 30000);
 }
 
-updateClock();
-setInterval(updateClock, 30000);
-year.textContent = new Date().getFullYear();
-
-const tabs = [...document.querySelectorAll('.tab-button')];
-const panels = [...document.querySelectorAll('.stage-panel')];
-
-tabs.forEach((tab) => {
-  tab.addEventListener('click', () => {
-    tabs.forEach((item) => {
-      const active = item === tab;
-      item.classList.toggle('is-active', active);
-      item.setAttribute('aria-selected', String(active));
-    });
-    panels.forEach((panel) => { panel.hidden = panel.id !== `stage-${tab.dataset.stage}`; });
-  });
-});
+if (year) year.textContent = new Date().getFullYear();
 
 const form = document.querySelector('#contact-form');
 const note = document.querySelector('#form-note');
 
-form.addEventListener('submit', async (event) => {
+form?.addEventListener('submit', async (event) => {
   event.preventDefault();
   const submit = form.querySelector('.submit-button');
   const endpoint = form.dataset.endpoint.trim();

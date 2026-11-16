@@ -16,7 +16,7 @@ Inferred from the brief: people with a complicated product or digital idea who w
 
 ## Product Purpose
 
-Inferred from the brief: a personal studio website that explains how Yonatan makes complex digital work feel simpler, shows his process, and gives a visitor a low-friction way to reach out.
+Inferred from the brief: a focused personal studio website that makes Yonatan's point of view immediately legible, shows three capabilities and a simple process, and gives a visitor one clear way to start a conversation.
 
 ## Positioning
 
@@ -24,11 +24,11 @@ Inferred from the brief and reference site: a hybrid product, design, and code p
 
 ## Operating Context
 
-Visitors arrive from a shared link, understand the point of view from the hero, explore the process and services, then choose whether to send a project note.
+Visitors arrive from a shared link, understand the point of view from the hero, scan capabilities and process, read one short note, then choose whether to send a project message.
 
 ## Capabilities and Constraints
 
-The site needs a responsive single-page presentation, internal section navigation, accessible process tabs, a small amount of progressive disclosure, an inquiry form that is ready for a future POST endpoint, and no invented customer proof or quantitative claims.
+The site needs a responsive focused one-page presentation, minimal section navigation, accessible semantic content, one small note row, an inquiry form that is ready for a future POST endpoint, and no invented customer proof or quantitative claims.
 
 ## Brand Commitments
 
@@ -36,7 +36,7 @@ The user explicitly referenced m3rkl.com as the visual model. The working name f
 
 ## Evidence on Hand
 
-The reference site at https://m3rkl.com/ was inspected for layout, copy rhythm, and interaction patterns. No personal portfolio assets or verified case studies were supplied, so the work section was removed and the page uses authored positioning copy instead.
+The reference site at https://m3rkl.com/ was inspected for layout, copy rhythm, and interaction patterns. No personal portfolio assets or verified case studies were supplied, so the site uses authored positioning copy and one custom product object instead of work examples.
 
 ## Product Principles
 
