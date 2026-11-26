@@ -1,0 +1,11 @@
+{
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/process", "destination": "/index.html" },
+    { "source": "/product-development", "destination": "/index.html" },
+    { "source": "/product-scoping", "destination": "/index.html" },
+    { "source": "/start-a-project", "destination": "/index.html" },
+    { "source": "/work", "destination": "/index.html" }
+  ]
+}
