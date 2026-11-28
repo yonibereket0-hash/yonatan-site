@@ -22,7 +22,7 @@
         "serviceType": ["Mobile app development", "Web app development", "Website development", "Debugging and code improvement"]
       }
     </script>
-    <link rel="stylesheet" href="./styles.css?v=17" />
+    <link rel="stylesheet" href="./styles.css?v=18" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -91,7 +91,7 @@
             <div class="starting-point-answer" id="starting-point-answer" role="tabpanel" aria-live="polite">
               <h3>Turn the idea into a clear first milestone.</h3>
               <p>We can shape the problem, define the essential workflow, and decide what is worth building first.</p>
-              <a class="quiet-link" href="/start-a-project">Start with the context</a>
+              <a class="quiet-link" href="/start-a-project?help=plan">Start with the context</a>
             </div>
           </div>
         </section>
@@ -252,23 +252,23 @@
             <h2 id="contact-title">Tell me what you are trying to make clearer.</h2>
             <p>A few lines are enough: what it is, where it stands, and what feels stuck.</p>
           </div>
-          <form class="contact-form reveal-on-scroll" id="contact-form" data-endpoint="">
-            <label for="inq-name">Name<input id="inq-name" name="name" type="text" autocomplete="name" placeholder="Your name" required /></label>
-            <label for="inq-email">Work email<input id="inq-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></label>
-            <label for="inq-company">Company<input id="inq-company" name="company" type="text" autocomplete="organization" placeholder="Company name" required /></label>
-            <label for="inq-role">Role<input id="inq-role" name="role" type="text" autocomplete="organization-title" placeholder="Your role" /></label>
-            <label for="inq-stage">Project stage
-              <select id="inq-stage" name="stage" required>
-                <option value="" selected disabled>Select one</option>
-                <option value="early-direction">Early direction</option>
-                <option value="existing-product">Existing product</option>
-                <option value="pre-launch">Preparing to launch</option>
-                <option value="scaling">Scaling a working product</option>
-              </select>
-            </label>
-            <label class="full-width" for="inq-focus">What needs to become clearer?<textarea id="inq-focus" name="focus" rows="5" placeholder="What exists, what feels stuck, and what would a useful next step unlock?" required></textarea></label>
-            <button class="button button-dark submit-button" type="submit">Send inquiry</button>
-            <p class="form-note" id="form-note" aria-live="polite">Your first message is only used to understand the project and reply.</p>
+          <form class="contact-form" id="contact-form" method="post" data-endpoint="/api/inquiry">
+            <label for="inq-name">Name<input id="inq-name" name="name" type="text" autocomplete="name" maxlength="120" required /></label>
+            <label for="inq-email">Email<input id="inq-email" name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+            <div class="full-width inquiry-message">
+              <label for="inq-message">What can I help you with?</label>
+              <p class="form-note" id="inq-message-help">Pick an example to start or write your own message.</p>
+              <div class="inquiry-examples" role="group" aria-label="Example messages">
+                <button type="button" class="inquiry-example" data-inquiry-example="plan">Plan my app</button>
+                <button type="button" class="inquiry-example" data-inquiry-example="debug">Debug my app</button>
+                <button type="button" class="inquiry-example" data-inquiry-example="improve">Improve my app</button>
+              </div>
+              <textarea id="inq-message" name="message" rows="5" maxlength="3000" aria-describedby="inq-message-help" required></textarea>
+            </div>
+            <input type="hidden" name="_gotcha" />
+            <button class="button button-dark submit-button" type="submit" disabled>Send inquiry</button>
+            <p class="form-note" id="form-note" role="status"></p>
+            <p class="form-note full-width inquiry-delivery-note" hidden>I’ll use your email address to reply about this inquiry.</p>
           </form>
         </section>
       </main>
@@ -300,6 +300,6 @@
       </div>
     </div>
 
-    <script src="./script.js?v=13"></script>
+    <script src="./script.js?v=15"></script>
   </body>
 </html>

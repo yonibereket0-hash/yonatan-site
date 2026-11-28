@@ -10,6 +10,7 @@ const routePages = {
 const routeKey = window.location.pathname.replace(/\/$/, '') || '/';
 const route = routePages[routeKey];
 const main = document.querySelector('#main-content');
+const inquiryForm = document.querySelector('#contact-form');
 if (route && main) {
   const inquiryRoute = routeKey === '/start-a-project';
   const routeActionLabel = inquiryRoute ? 'Discuss the project' : 'Discuss a project';
@@ -18,9 +19,10 @@ if (route && main) {
   main.innerHTML = `<section class="detail-hero section-pad"><p class="detail-kicker">${route[0]}</p><h1>${route[1]}</h1><p>${route[2]}</p><a class="button button-blue" href="${routeActionHref}">${routeActionLabel}</a></section><section class="detail-body section-pad"><div class="detail-list">${route[3].map((item, index) => `<article class="detail-row" id="detail-${index + 1}"><span>${String(index + 1).padStart(2, '0')}</span><div><h2>${item[0]}</h2><p>${item[1]}</p></div></article>`).join('')}</div><aside class="page-toc"><strong>On this page</strong>${route[3].map((item, index) => `<a href="#detail-${index + 1}">${item[0]}</a>`).join('')}</aside></section>`;
 }
 
-if (routeKey === '/start-a-project' && main) {
+if (routeKey === '/start-a-project' && main && inquiryForm) {
   const hero = main.querySelector('.detail-hero');
-  hero?.insertAdjacentHTML('afterend', '<section class="route-inquiry section-pad" aria-labelledby="inquiry-title"><div class="route-inquiry-intro"><p class="detail-kicker">Discuss the project</p><h2 id="inquiry-title">Leave the context. I’ll follow up with the next useful step.</h2><p>Your name, work email, and a few lines about the milestone are enough to begin.</p></div><form class="contact-form detail-form" id="contact-form" data-endpoint=""><label for="route-name">Your name<input id="route-name" name="name" autocomplete="name" required /></label><label for="route-email">Work email<input id="route-email" name="email" type="email" autocomplete="email" required /></label><label class="full-width" for="route-milestone">What is the next milestone or problem?<textarea id="route-milestone" name="milestone" rows="6" required></textarea></label><button class="button button-dark submit-button" type="submit">Discuss the project</button><p class="form-note" id="form-note" aria-live="polite">I’ll review the context and follow up with the next useful step.</p></form></section>');
+  hero.insertAdjacentHTML('afterend', '<section class="route-inquiry section-pad" aria-labelledby="inquiry-title"><div class="route-inquiry-intro"><h2 id="inquiry-title">Tell me about your project.</h2><p>A sentence or two is enough to start. I’ll follow up by email.</p></div></section>');
+  hero.nextElementSibling.append(inquiryForm);
 }
 
 const year = document.querySelector('#year');
@@ -111,20 +113,17 @@ if (roverBot) {
 }
 
 const startingPointData = {
-  idea: { title: 'Turn the idea into a clear first milestone.', copy: 'We can shape the problem, define the essential workflow, and decide what is worth building first.', stage: 'early-direction', focus: 'I have an idea and want to define the clearest first milestone.' },
-  broken: { title: 'Find the stuck point and make it work again.', copy: 'We can review the existing flow or code, isolate the problem, and agree the smallest useful fix.', stage: 'existing-product', focus: 'Something is broken. I want help finding the cause and deciding the smallest useful fix.' },
-  next: { title: 'Move a working product into its next version.', copy: 'We can prioritize the next release, connect the needed pieces, and ship a milestone the team can review.', stage: 'existing-product', focus: 'We need the next version of a working product and want to define the next milestone.' }
+  idea: { title: 'Turn the idea into a clear first milestone.', copy: 'We can shape the problem, define the essential workflow, and decide what is worth building first.', example: 'plan' },
+  broken: { title: 'Find the stuck point and make it work again.', copy: 'We can review the existing flow or code, isolate the problem, and agree the smallest useful fix.', example: 'debug' },
+  next: { title: 'Move a working product into its next version.', copy: 'We can prioritize the next release, connect the needed pieces, and ship a milestone the team can review.', example: 'improve' }
 };
 const startingPointAnswer = document.querySelector('#starting-point-answer');
 document.querySelectorAll('.starting-point-option').forEach((option) => option.addEventListener('click', () => {
   const data = startingPointData[option.dataset.startingPoint];
   document.querySelectorAll('.starting-point-option').forEach((item) => { item.classList.remove('is-active'); item.setAttribute('aria-selected', 'false'); });
   option.classList.add('is-active'); option.setAttribute('aria-selected', 'true');
-  if (startingPointAnswer) startingPointAnswer.innerHTML = `<h3>${data.title}</h3><p>${data.copy}</p><a class="quiet-link" href="/start-a-project">Start with the context</a>`;
-  const stage = document.querySelector('#inq-stage');
-  const focus = document.querySelector('#inq-focus');
-  if (stage) stage.value = data.stage;
-  if (focus) focus.value = data.focus;
+  if (startingPointAnswer) startingPointAnswer.innerHTML = `<h3>${data.title}</h3><p>${data.copy}</p><a class="quiet-link" href="/start-a-project?help=${data.example}">Start with the context</a>`;
+  applyInquiryExample(data.example);
 }));
 
 const studioScene = document.querySelector('#studio-scene');
@@ -263,41 +262,93 @@ if (closingMark && 'IntersectionObserver' in window) {
   closingMark?.classList.add('is-visible');
 }
 
-const form = document.querySelector('#contact-form');
-const note = document.querySelector('#form-note');
+const inquiryExamples = new Map([
+  ['plan', 'I have an app idea and need help deciding what to build first.'],
+  ['debug', 'My app has a bug and I need help finding and fixing it.'],
+  ['improve', 'I have an app and want help making the next version better.']
+]);
+const inquiryMessage = document.querySelector('#inq-message');
+let lastInquiryExample = '';
 
-form?.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const submit = form.querySelector('.submit-button');
-  const endpoint = (form.dataset.endpoint || '').trim();
-  const payload = Object.fromEntries(new FormData(form).entries());
+function applyInquiryExample(key) {
+  const example = inquiryExamples.get(key);
+  if (!inquiryMessage || !example) return false;
+  if (inquiryMessage.value && inquiryMessage.value !== lastInquiryExample) return false;
+  inquiryMessage.value = example;
+  lastInquiryExample = example;
+  return true;
+}
 
-  submit.disabled = true;
-  submit.textContent = endpoint ? 'Sending…' : 'Ready for follow-up';
+if (inquiryForm?.isConnected) {
+  const submit = inquiryForm.querySelector('.submit-button');
+  const note = inquiryForm.querySelector('#form-note');
+  const exampleHelp = inquiryForm.querySelector('#inq-message-help');
+  const endpoint = inquiryForm.dataset.endpoint.trim();
+  let pendingInquiry;
+  submit.disabled = !endpoint;
+  inquiryForm.querySelector('.inquiry-delivery-note').hidden = !endpoint;
+  if (!endpoint) note.textContent = 'Online inquiries are temporarily unavailable.';
 
-  if (!endpoint) {
-    note.textContent = 'The form is ready for follow-up. Connect the contact endpoint before publishing so I can receive this message.';
-    note.style.color = 'var(--ink)';
-    submit.disabled = false;
-    return;
+  if (routeKey === '/start-a-project') {
+    applyInquiryExample(new URLSearchParams(window.location.search).get('help'));
   }
-
-  try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+  inquiryForm.querySelectorAll('[data-inquiry-example]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const inserted = applyInquiryExample(button.dataset.inquiryExample);
+      exampleHelp.textContent = inserted
+        ? 'You can edit this example or add a detail about your app.'
+        : 'I kept your message. You can continue editing it below.';
+      inquiryMessage.focus();
+      inquiryMessage.setSelectionRange(inquiryMessage.value.length, inquiryMessage.value.length);
     });
-    if (!response.ok) throw new Error('Request failed');
-    note.textContent = 'Thanks — I’ll follow up with the next useful step.';
-    note.style.color = 'var(--ink)';
-    form.reset();
-    submit.textContent = 'Follow-up requested';
-  } catch {
-    note.textContent = 'The inquiry could not be sent. Please try again or use another contact route.';
-    note.style.color = 'var(--ink)';
-    submit.textContent = 'Try again';
-  } finally {
-    submit.disabled = false;
-  }
-});
+  });
+
+  inquiryForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+
+    const payload = new FormData(inquiryForm);
+    const originalDraft = JSON.stringify(Object.fromEntries(payload));
+    for (const field of ['name', 'email', 'message']) {
+      const value = payload.get(field).trim();
+      if (!value) {
+        note.textContent = 'Please complete all three fields.';
+        inquiryForm.elements.namedItem(field).focus();
+        return;
+      }
+      payload.set(field, value);
+    }
+
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+    note.textContent = '';
+
+    try {
+      const body = JSON.stringify(Object.fromEntries(payload));
+      if (pendingInquiry?.body !== body) pendingInquiry = { body, id: crypto.randomUUID() };
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Inquiry-Id': pendingInquiry.id },
+        body,
+        signal: AbortSignal.timeout?.(15000)
+      });
+      if (response.status === 429) {
+        note.textContent = 'Too many attempts. Wait a minute and try again.';
+        return;
+      }
+      if (!response.ok || (await response.json()).ok !== true) throw new Error('Inquiry submission failed');
+      if (JSON.stringify(Object.fromEntries(new FormData(inquiryForm))) === originalDraft) {
+        inquiryForm.reset();
+        lastInquiryExample = '';
+        exampleHelp.textContent = 'Pick an example to start or write your own message.';
+      }
+      pendingInquiry = undefined;
+      note.textContent = 'Thanks. Your inquiry was sent. I’ll reply to the email you provided.';
+    } catch {
+      note.textContent = 'I couldn’t confirm your inquiry was sent. Your message is still here if you’d like to try again.';
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'Send inquiry';
+    }
+  });
+}
