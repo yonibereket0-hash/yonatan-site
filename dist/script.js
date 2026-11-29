@@ -11,6 +11,7 @@ const routeKey = window.location.pathname.replace(/\/$/, '') || '/';
 const route = routePages[routeKey];
 const main = document.querySelector('#main-content');
 const inquiryForm = document.querySelector('#contact-form');
+const inquiryConfirmation = document.querySelector('#inquiry-confirmation');
 if (route && main) {
   const inquiryRoute = routeKey === '/start-a-project';
   const routeActionLabel = inquiryRoute ? 'Discuss the project' : 'Discuss a project';
@@ -22,7 +23,7 @@ if (route && main) {
 if (routeKey === '/start-a-project' && main && inquiryForm) {
   const hero = main.querySelector('.detail-hero');
   hero.insertAdjacentHTML('afterend', '<section class="route-inquiry section-pad" aria-labelledby="inquiry-title"><div class="route-inquiry-intro"><h2 id="inquiry-title">Tell me about your project.</h2><p>A sentence or two is enough to start. I’ll follow up by email.</p></div></section>');
-  hero.nextElementSibling.append(inquiryForm);
+  hero.nextElementSibling.append(inquiryForm, inquiryConfirmation);
 }
 
 const year = document.querySelector('#year');
@@ -298,6 +299,9 @@ if (inquiryForm?.isConnected) {
   let resendAt = 0;
   let busy = false;
   let verified = false;
+  const inquirySection = inquiryForm.parentElement;
+  const inquiryIntro = inquirySection.querySelector('.contact-intro, .route-inquiry-intro');
+  const replyEmail = inquiryConfirmation.querySelector('#inquiry-reply-email');
   submit.disabled = !endpoint;
   inquiryForm.querySelector('.inquiry-delivery-note').hidden = !endpoint;
   if (!endpoint) note.textContent = 'Online inquiries are temporarily unavailable.';
@@ -320,7 +324,7 @@ if (inquiryForm?.isConnected) {
     const seconds = Math.max(0, Math.ceil((resendAt - Date.now()) / 1000));
     clearTimeout(resendTimer);
     draft.disabled = busy || !verification.hidden;
-    submit.disabled = !endpoint || busy;
+    submit.disabled = !endpoint || busy || inquiryForm.hidden;
     editEmail.disabled = busy || verified;
     resend.disabled = busy || verified || seconds > 0;
     resend.textContent = seconds && !verified ? 'Resend code (' + seconds + 's)' : 'Resend code';
@@ -378,18 +382,20 @@ if (inquiryForm?.isConnected) {
           codeHelp.textContent = 'Enter the eight-digit code sent to ' + pendingInquiry.email + '.';
           note.textContent = action === 'resend' ? 'A new code was sent.' : '';
           focus = codeField;
+        } else if (action === 'verify') {
+          replyEmail.textContent = pendingInquiry.email;
+          showVerification(false);
+          inquiryForm.reset();
+          inquiryForm.hidden = true;
+          inquiryIntro.hidden = true;
+          inquirySection.setAttribute('aria-labelledby', 'inquiry-sent-title');
+          inquiryConfirmation.hidden = false;
+          note.textContent = '';
+          focus = inquiryConfirmation;
         } else {
           showVerification(false);
-          if (action === 'verify') {
-            inquiryForm.reset();
-            lastInquiryExample = '';
-            exampleHelp.textContent = 'Pick an example to start or write your own message.';
-            note.textContent = 'Inquiry sent. I’ll reply to the email you verified.';
-            focus = submit;
-          } else {
-            note.textContent = '';
-            focus = emailField;
-          }
+          note.textContent = '';
+          focus = emailField;
         }
         return;
       }
