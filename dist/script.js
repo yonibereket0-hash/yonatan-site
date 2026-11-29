@@ -337,7 +337,7 @@ if (inquiryForm?.isConnected) {
     codeActions.hidden = !show;
     codeField.value = '';
     codeField.removeAttribute('aria-invalid');
-    submit.textContent = show ? 'Verify and send inquiry' : 'Send verification code';
+    submit.textContent = show ? 'Verify and send inquiry' : 'Send';
     if (!show) {
       pendingInquiry = undefined;
       resendAttempt = undefined;
