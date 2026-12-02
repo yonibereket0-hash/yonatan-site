@@ -265,31 +265,35 @@ if ('IntersectionObserver' in window) {
 }
 
 const closingMark = document.querySelector('.closing-mark');
-const closingReveal = document.querySelector('.closing-reveal');
-if (closingMark && 'IntersectionObserver' in window) {
-  const markObserver = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < 0.22) return;
-    closingMark.classList.add('is-visible');
-    markObserver.disconnect();
-    if (typeof closingReveal?.showModal !== 'function' || document.body.classList.contains('inquiry-complete')) return;
+const closingName = closingMark?.querySelector('.closing-mark-name');
+if (closingName && routeKey !== '/inquiry-sent') {
+  let closingFrame = 0;
+  const updateClosingMark = () => {
+    closingFrame = 0;
+    const section = closingMark.getBoundingClientRect();
+    if (section.height === 0) return;
 
-    const previousFocus = document.activeElement;
-    const { scrollX, scrollY } = window;
-    closingReveal.querySelector('button').addEventListener('keydown', (event) => {
-      if (event.key === 'Tab') event.preventDefault();
-    });
-    closingReveal.addEventListener('close', () => {
-      const returnTarget = previousFocus instanceof HTMLElement && previousFocus !== document.body
-        ? previousFocus
-        : closingMark;
-      returnTarget.focus({ preventScroll: true });
-      window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
-    }, { once: true });
-    closingReveal.showModal();
-  }, { threshold: 0.22 });
-  markObserver.observe(closingMark);
-} else {
-  closingMark?.classList.add('is-visible');
+    // offsetTop measures the wordmark before its scroll transform.
+    const wordmarkTop = section.top + closingName.offsetTop;
+    const revealDistance = section.bottom - wordmarkTop;
+    const progress = Math.max(0, Math.min(1, (window.innerHeight - wordmarkTop) / revealDistance));
+    closingMark.style.setProperty('--closing-progress', progress);
+    closingMark.style.setProperty('--closing-name-opacity', (0.28 + progress * 0.72).toFixed(3));
+    closingMark.style.setProperty('--closing-name-shift', ((1 - progress) * 1.2).toFixed(3) + 'em');
+    closingMark.style.setProperty('--closing-glow-opacity', (0.18 + progress * 0.82).toFixed(3));
+    closingMark.style.setProperty('--closing-glow-shift', ((1 - progress) * 58).toFixed(1) + 'px');
+    closingMark.style.setProperty('--closing-glow-scale', (0.68 + progress * 0.32).toFixed(3));
+    closingMark.style.setProperty('--closing-ring-opacity', (0.18 + progress * 0.82).toFixed(3));
+    closingMark.style.setProperty('--closing-ring-shift', ((1 - progress) * 46).toFixed(1) + 'px');
+    closingMark.style.setProperty('--closing-ring-scale', (0.76 + progress * 0.24).toFixed(3));
+  };
+  const queueClosingMark = () => {
+    if (!closingFrame) closingFrame = requestAnimationFrame(updateClosingMark);
+  };
+  window.addEventListener('scroll', queueClosingMark, { passive: true });
+  window.addEventListener('resize', queueClosingMark);
+  window.addEventListener('load', queueClosingMark, { once: true });
+  updateClosingMark();
 }
 
 const inquiryExamples = new Map([
