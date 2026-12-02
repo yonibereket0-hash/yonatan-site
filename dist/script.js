@@ -12,6 +12,20 @@ const route = routePages[routeKey];
 const main = document.querySelector('#main-content');
 const inquiryForm = document.querySelector('#contact-form');
 const inquiryConfirmation = document.querySelector('#inquiry-confirmation');
+
+function showInquiryConfirmation(email) {
+  if (email) inquiryConfirmation.querySelector('#inquiry-reply-email').textContent = email;
+  document.title = 'Request sent — Yonatan';
+  document.body.classList.add('inquiry-complete');
+  main.hidden = true;
+  inquiryConfirmation.hidden = false;
+  inquiryConfirmation.focus();
+}
+
+if (routeKey === '/inquiry-sent') {
+  if (history.state?.inquirySent) showInquiryConfirmation();
+  else window.location.replace('/start-a-project');
+}
 if (route && main) {
   const inquiryRoute = routeKey === '/start-a-project';
   const routeActionLabel = inquiryRoute ? 'Discuss the project' : 'Discuss a project';
@@ -23,7 +37,7 @@ if (route && main) {
 if (routeKey === '/start-a-project' && main && inquiryForm) {
   const hero = main.querySelector('.detail-hero');
   hero.insertAdjacentHTML('afterend', '<section class="route-inquiry section-pad" aria-labelledby="inquiry-title"><div class="route-inquiry-intro"><h2 id="inquiry-title">Tell me about your project.</h2><p>A sentence or two is enough to start. I’ll follow up by email.</p></div></section>');
-  hero.nextElementSibling.append(inquiryForm, inquiryConfirmation);
+  hero.nextElementSibling.append(inquiryForm);
 }
 
 const year = document.querySelector('#year');
@@ -280,7 +294,7 @@ function applyInquiryExample(key) {
   return true;
 }
 
-if (inquiryForm?.isConnected) {
+if (inquiryForm?.isConnected && routeKey !== '/inquiry-sent') {
   const submit = inquiryForm.querySelector('.submit-button');
   const note = inquiryForm.querySelector('#form-note');
   const exampleHelp = inquiryForm.querySelector('#inq-message-help');
@@ -299,9 +313,6 @@ if (inquiryForm?.isConnected) {
   let resendAt = 0;
   let busy = false;
   let verified = false;
-  const inquirySection = inquiryForm.parentElement;
-  const inquiryIntro = inquirySection.querySelector('.contact-intro, .route-inquiry-intro');
-  const replyEmail = inquiryConfirmation.querySelector('#inquiry-reply-email');
   submit.disabled = !endpoint;
   inquiryForm.querySelector('.inquiry-delivery-note').hidden = !endpoint;
   if (!endpoint) note.textContent = 'Online inquiries are temporarily unavailable.';
@@ -383,15 +394,13 @@ if (inquiryForm?.isConnected) {
           note.textContent = action === 'resend' ? 'A new code was sent.' : '';
           focus = codeField;
         } else if (action === 'verify') {
-          replyEmail.textContent = pendingInquiry.email;
+          const verifiedEmail = pendingInquiry.email;
           showVerification(false);
           inquiryForm.reset();
           inquiryForm.hidden = true;
-          inquiryIntro.hidden = true;
-          inquirySection.setAttribute('aria-labelledby', 'inquiry-sent-title');
-          inquiryConfirmation.hidden = false;
           note.textContent = '';
-          focus = inquiryConfirmation;
+          history.replaceState({ inquirySent: true }, '', '/inquiry-sent');
+          showInquiryConfirmation(verifiedEmail);
         } else {
           showVerification(false);
           note.textContent = '';

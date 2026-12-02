@@ -177,10 +177,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .contact-form #inq-code{font-variant-numeric:tabular-nums;letter-spacing:.18em}
 .inquiry-verification-actions{display:flex;flex-wrap:wrap;gap:8px}
 .inquiry-verification-actions button:disabled{opacity:.65;cursor:default}
-.inquiry-confirmation{align-self:start;max-width:42rem;padding-top:22px;border-top:1px solid var(--rule)}
-.inquiry-confirmation h2{margin:0;font-size:clamp(1.75rem,4vw,2.65rem);line-height:1.12;letter-spacing:-.03em}
-.inquiry-confirmation p{margin:12px 0 0;color:var(--muted);font-size:17px;line-height:1.55;overflow-wrap:anywhere}
-.inquiry-confirmation strong{color:var(--ink);font-weight:600}
+.inquiry-complete>.skip-link,.inquiry-complete>.site-frame,.inquiry-complete>.rover-bot{display:none}
+.inquiry-confirmation{display:grid;align-items:center;justify-items:center;min-height:100vh;min-height:100dvh;padding:clamp(24px,7vw,104px);background:var(--blue);color:var(--white)}
+.inquiry-confirmation-copy{width:min(100%,62rem)}
+.inquiry-confirmation h1{max-width:12ch;margin:0;font-size:clamp(3rem,9vw,7.25rem);font-weight:650;line-height:.98;letter-spacing:-.04em}
+.inquiry-confirmation p{max-width:42ch;margin:clamp(22px,4vw,36px) 0 0;font-size:clamp(1.0625rem,1.9vw,1.375rem);line-height:1.55;overflow-wrap:anywhere}
+.inquiry-confirmation strong{font-weight:650}
+.inquiry-confirmation-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,5vw,48px)}
+.inquiry-confirmation-actions .button{border-color:currentColor;text-decoration:none}
+.inquiry-confirmation-actions .button:first-child{background:var(--white);color:var(--ink);border-color:var(--white)}
+.inquiry-confirmation-actions .button:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.inquiry-confirmation-actions .button:focus-visible{outline-color:var(--white)}
+@media (prefers-reduced-motion:no-preference){
+  .inquiry-confirmation:not([hidden]){animation:inquiry-fill .48s cubic-bezier(.22,1,.36,1) both}
+  @keyframes inquiry-fill{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(150% at 50% 50%)}}
+}
 .contact-form label{min-width:0;font-size:16px;font-weight:600}
 .contact-form input:not([type=hidden]),.contact-form textarea{display:block;width:100%;margin-top:8px;border:0;border-bottom:1px solid #aab6c7;background:transparent;padding:13px 0;font-size:18px;outline:0;border-radius:0}
 .contact-form textarea{resize:vertical;min-height:128px}
