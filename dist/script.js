@@ -274,6 +274,7 @@ if (closingName && routeKey !== '/inquiry-sent') {
     closingMark.style.setProperty('--closing-name-opacity', (0.28 + progress * 0.72).toFixed(3));
     closingMark.style.setProperty('--closing-name-shift', ((1 - progress) * 1.2).toFixed(3) + 'em');
     closingMark.style.setProperty('--closing-glow-opacity', (0.18 + progress * 0.82).toFixed(3));
+    closingMark.style.setProperty('--closing-fill-opacity', (progress * 0.72).toFixed(3));
     closingMark.style.setProperty('--closing-glow-shift', ((1 - progress) * 58).toFixed(1) + 'px');
     closingMark.style.setProperty('--closing-glow-scale', (0.68 + progress * 0.32).toFixed(3));
     closingMark.style.setProperty('--closing-ring-opacity', (0.18 + progress * 0.82).toFixed(3));
