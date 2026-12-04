@@ -272,3 +272,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .detail-row p{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none}.button{transition:none}.closing-mark::before,.closing-mark::after,.closing-mark.is-visible::before,.closing-mark.is-visible::after{opacity:1;transform:none;transition:none}.closing-mark.is-visible .closing-letter,.studio-orbit,.studio-glow,.rover-bot.is-walking .rover-shell,.rover-bot.is-walking .rover-leg-left,.rover-bot.is-walking .rover-leg-right,.rover-bot.is-walking .rover-arm-left,.rover-bot.is-walking .rover-arm-right{animation:none}.rover-bot{transition:none}.device-stage{transition:none}.studio-scene .device-stage{opacity:1;filter:none}.studio-scene .macbook-lid{transform:rotateX(0);transition:none}.reveal-on-scroll{opacity:1;transform:none;transition:none}}
+/* Blue and white rover */
+.rover-antenna{background:#fff}.rover-antenna i{background:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.16)}
+.rover-head,.rover-body{background:#fff;border-color:#bfdbfe;box-shadow:inset 0 -4px 0 rgba(37,99,235,.1),0 4px 8px rgba(30,64,175,.1)}
+.rover-head i,.rover-head b{background:#172554}.rover-head::after{background:#60a5fa}.rover-body i{background:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.rover-arm,.rover-leg{background:#fff;border-color:#bfdbfe;box-shadow:0 4px 7px rgba(30,64,175,.1)}
