@@ -55,6 +55,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hero h1{font-size:clamp(4.1rem,8vw,6rem);font-weight:600;line-height:.94;letter-spacing:-.04em;margin:0 0 34px;max-width:780px}
 .hero h1 em{font-style:normal;color:#f2cdbd}
 .hero-lede{font-size:clamp(1.15rem,1.8vw,1.35rem);line-height:1.45;max-width:560px;color:#ead9d0;margin:0 0 32px}
+.hero-audience{font-size:15px;line-height:1.4;max-width:560px;color:#c9a99a;margin:-14px 0 32px}
 .hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 21px;border:1px solid transparent;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
 .button:hover{transform:translateY(-1px)}
