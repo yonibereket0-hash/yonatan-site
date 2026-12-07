@@ -139,6 +139,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .contact{max-width:none;padding-top:112px;padding-bottom:112px;background:var(--blue-soft);display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:8vw}
 .contact-intro h2{font-size:clamp(2.8rem,4.8vw,4.6rem);font-weight:600;line-height:1;letter-spacing:-.035em;margin:0;max-width:650px}
 .contact-intro>p{font-size:18px;color:#5d5d66;max-width:460px;margin-top:26px}
+.contact-intro>.response-note{font-size:15px;color:var(--muted);margin-top:12px}
 .detail-hero{padding-top:120px;padding-bottom:110px;border-bottom:1px solid var(--rule)}
 .route-inquiry{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:8vw;padding-top:86px;padding-bottom:92px;background:var(--surface-2);border-bottom:1px solid var(--rule)}
 .route-inquiry-intro h2{font-size:clamp(2.4rem,4.5vw,4.2rem);line-height:1;letter-spacing:-.04em;margin:0;max-width:590px}
