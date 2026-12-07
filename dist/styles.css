@@ -104,7 +104,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @keyframes glowPulse{0%,100%{opacity:.56;transform:scale(.96)}50%{opacity:.92;transform:scale(1.05)}}
 @keyframes wavePulse{0%,100%{transform:scaleY(.72);opacity:.72}50%{transform:scaleY(1.08);opacity:1}}
 .section-pad{max-width:var(--max);margin-inline:auto;padding-left:32px;padding-right:32px}
-.capabilities,.engagements,.process,.outcomes,.fit,.notes,.faq{padding-top:112px;padding-bottom:112px;display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:8vw;border-bottom:1px solid var(--rule)}
+.capabilities,.engagements,.process,.outcomes,.fit,.faq{padding-top:112px;padding-bottom:112px;display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:8vw;border-bottom:1px solid var(--rule)}
 .section-heading h2{font-size:clamp(2.8rem,4.8vw,4.6rem);font-weight:600;line-height:1;letter-spacing:-.035em;margin:0;max-width:650px}
 .section-heading>p{font-size:18px;color:var(--muted);max-width:480px;margin:24px 0 0}
 .capability-list,.engagement-list,.process-list,.outcome-list,.faq-list{border-top:1px solid var(--ink)}
@@ -129,9 +129,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .fit-list li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
 .fit-note{border-top:1px solid var(--rule);padding-top:21px}
 .fit-note p{font-size:18px;color:var(--muted);margin:0 0 24px}
-.notes{background:var(--surface)}
-.note-copy{border-top:1px solid var(--ink);padding-top:26px;display:flex;justify-content:space-between;gap:28px;align-items:flex-start}
-.note-copy p{font-size:18px;color:var(--muted);max-width:480px;margin:0}
 .faq{background:var(--surface-2)}
 .faq-list details{border-bottom:1px solid var(--rule);padding:22px 0}
 .faq-list summary{font-size:18px;font-weight:600;cursor:pointer}
@@ -246,15 +243,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .studio-hint{text-align:center}
   .hero h1{font-size:clamp(4rem,17vw,5.8rem)}
   .hero-lede{font-size:18px}
-  .capabilities,.engagements,.process,.outcomes,.fit,.notes,.faq,.contact{display:flex;flex-direction:column;gap:48px;padding:82px 24px}
+  .capabilities,.engagements,.process,.outcomes,.fit,.faq,.contact{display:flex;flex-direction:column;gap:48px;padding:82px 24px}
   .section-heading h2,.contact-intro h2{font-size:clamp(2.8rem,12vw,4.4rem)}
   .capability-row h3,.engagement-row h3,.process-list h3{font-size:23px}
   .capability-row p,.engagement-row p,.process-list p,.faq-list details p{font-size:16px}
   .engagement-row{grid-template-columns:1fr auto}
   .outcome-list li{grid-template-columns:1fr;gap:8px}
   .fit-layout{grid-template-columns:1fr;gap:36px}
-  .note-copy{display:block}
-  .note-copy .quiet-link{margin-top:24px}
   .contact-form,.inquiry-draft{grid-template-columns:1fr;gap:22px}
   .full-width{grid-column:auto}
   .site-footer{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
