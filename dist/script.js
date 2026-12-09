@@ -3,7 +3,6 @@ const routePages = {
   '/product-scoping': ['Product scoping', 'Decide what to build first.', 'Start with an idea, prototype or existing product. Leave with a prioritized plan you can use to decide how to proceed.', [['Define the goal', 'We agree on who the product is for, what it needs to do and what constraints matter.'], ['Prioritize the first release', 'Identify the essential workflow and move later ideas into a backlog.'], ['Get a plan you can use', 'I document the priorities, technical direction, dependencies, risks and implementation estimate.'], ['Bring what you already have', 'A short brief, prototype or repository overview is enough to begin.']]],
   '/process': ['How I work', 'Make the next decision easier at every stage.', 'Scope, progress and responsibilities stay visible from the first brief through handover.', [['Discuss the milestone', 'Tell me where the product is now, what needs to change and who will use it.'], ['Scope and propose', 'I outline the deliverables, dependencies, estimate and how we’ll check the work.'], ['Agree the terms', 'We confirm scope, payment, ownership, review and support.'], ['Review working software', 'You try the build and give feedback as each milestone comes together.'], ['Hand over the build', 'I share the agreed documentation, deployment details and access.'], ['Plan what follows', 'We discuss support needs and the next release.']]],
   '/about': ['About Yonatan', 'An engineer you can talk to from scope to handover.', 'A focused product and engineering practice for teams that need a clear next move.', [['Work directly together', 'The person making the technical decisions is the person you speak to.'], ['Experience beyond a screen', 'Bring web, mobile, backend, integrations and deployment into one considered system.'], ['Working principles', 'Agree the scope, raise risks early, write down decisions and leave a system others can understand.'], ['Based where you are', 'Collaboration hours and meeting cadence are agreed around the project.']]],
-  '/start-a-project': ['Discuss the project', 'Tell me what needs to happen next.', 'Where is your product now, and what milestone are you working toward? A short description is enough to begin.', [['Review the brief', 'I review fit, dependencies and the decision you need to make.'], ['Ask focused questions', 'I reply with the next useful step where more context is needed.'], ['Agree a clear engagement', 'If there is a fit, we define the scope, timing and next steps separately.']]]
 };
 
 const routeKey = window.location.pathname.replace(/\/$/, '') || '/';
@@ -44,17 +43,21 @@ if (routeKey === '/work' && main) {
   }
 }
 if (route && main) {
-  const inquiryRoute = routeKey === '/start-a-project';
-  const routeActionLabel = inquiryRoute ? 'Discuss the project' : 'Discuss a project';
-  const routeActionHref = inquiryRoute ? '#contact-form' : '/start-a-project';
   document.title = `${route[0]} — Yonatan`;
-  main.innerHTML = `<section class="detail-hero section-pad"><p class="detail-kicker">${route[0]}</p><h1>${route[1]}</h1><p>${route[2]}</p><a class="button button-blue" href="${routeActionHref}">${routeActionLabel}</a></section><section class="detail-body section-pad"><div class="detail-list">${route[3].map((item, index) => `<article class="detail-row" id="detail-${index + 1}"><span>${String(index + 1).padStart(2, '0')}</span><div><h2>${item[0]}</h2><p>${item[1]}</p></div></article>`).join('')}</div><aside class="page-toc"><strong>On this page</strong>${route[3].map((item, index) => `<a href="#detail-${index + 1}">${item[0]}</a>`).join('')}</aside></section>`;
+  main.innerHTML = `<section class="detail-hero section-pad"><p class="detail-kicker">${route[0]}</p><h1>${route[1]}</h1><p>${route[2]}</p><a class="button button-blue" href="/start-a-project">Discuss a project</a></section><section class="detail-body section-pad"><div class="detail-list">${route[3].map((item, index) => `<article class="detail-row" id="detail-${index + 1}"><span>${String(index + 1).padStart(2, '0')}</span><div><h2>${item[0]}</h2><p>${item[1]}</p></div></article>`).join('')}</div><aside class="page-toc"><strong>On this page</strong>${route[3].map((item, index) => `<a href="#detail-${index + 1}">${item[0]}</a>`).join('')}</aside></section>`;
 }
 
 if (routeKey === '/start-a-project' && main && inquiryForm) {
-  const hero = main.querySelector('.detail-hero');
-  hero.insertAdjacentHTML('afterend', '<section class="route-inquiry section-pad" aria-labelledby="inquiry-title"><div class="route-inquiry-intro"><h2 id="inquiry-title">Tell me about your project.</h2><p>A sentence or two is enough to start. I’ll follow up by email.</p></div></section>');
-  hero.nextElementSibling.append(inquiryForm);
+  document.title = 'Discuss your project — Yonatan';
+  main.innerHTML = `
+    <section class="route-inquiry section-pad" aria-labelledby="inquiry-title">
+      <div class="route-inquiry-intro">
+        <h1 id="inquiry-title">Tell me what you want to build or fix.</h1>
+        <p>A sentence or two is enough to get started.</p>
+        <p class="response-note">I usually reply within one business day. I’ll let you know if I can help and suggest a next step.</p>
+      </div>
+    </section>`;
+  main.querySelector('.route-inquiry').append(inquiryForm);
 }
 
 const year = document.querySelector('#year');
@@ -340,6 +343,7 @@ function applyInquiryExample(key) {
 
 if (inquiryForm?.isConnected && routeKey !== '/inquiry-sent') {
   const submit = inquiryForm.querySelector('.submit-button');
+  const draftActionLabel = submit.textContent;
   const note = inquiryForm.querySelector('#form-note');
   const exampleHelp = inquiryForm.querySelector('#inq-message-help');
   const endpoint = inquiryForm.dataset.endpoint.trim();
@@ -392,7 +396,9 @@ if (inquiryForm?.isConnected && routeKey !== '/inquiry-sent') {
     codeActions.hidden = !show;
     codeField.value = '';
     codeField.removeAttribute('aria-invalid');
-    submit.textContent = show ? 'Verify and send inquiry' : 'Send';
+    submit.textContent = show ? 'Verify and send' : draftActionLabel;
+    if (show) submit.removeAttribute('aria-describedby');
+    else submit.setAttribute('aria-describedby', 'inquiry-verification-note');
     if (!show) {
       pendingInquiry = undefined;
       resendAttempt = undefined;
@@ -465,7 +471,7 @@ if (inquiryForm?.isConnected && routeKey !== '/inquiry-sent') {
         focus = codeField;
       } else if (result.code === 'delivery_retry' || result.code === 'verified') {
         verified = true;
-        note.textContent = 'Your email was verified. Choose Verify and send inquiry to retry sending.';
+        note.textContent = 'Your email was verified. Choose Verify and send to retry sending.';
         focus = submit;
       } else if (result.code === 'limited') {
         const minutes = Math.ceil((result.retryAfter || 60) / 60);

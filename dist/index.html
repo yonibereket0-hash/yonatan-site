@@ -22,7 +22,7 @@
         "serviceType": ["Mobile app development", "Web app development", "Website development", "Debugging and code improvement"]
       }
     </script>
-    <link rel="stylesheet" href="./styles.css?v=24" />
+    <link rel="stylesheet" href="./styles.css?v=25" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -274,13 +274,14 @@
                 <textarea id="inq-message" name="message" rows="5" maxlength="3000" aria-describedby="inq-message-help" required></textarea>
               </div>
               <input type="hidden" name="_gotcha" />
+              <p class="form-note full-width" id="inquiry-verification-note">I’ll email you a code to confirm your address.</p>
             </fieldset>
             <fieldset class="inquiry-verification full-width" hidden disabled>
               <legend>Verify your email</legend>
               <p class="form-note" id="inq-code-help"></p>
               <label for="inq-code">Verification code<input id="inq-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" required aria-describedby="inq-code-help" /></label>
             </fieldset>
-            <button class="button button-dark submit-button" type="submit" disabled>Send</button>
+            <button class="button button-dark submit-button" type="submit" aria-describedby="inquiry-verification-note" disabled>Continue to email verification</button>
             <p class="form-note full-width" id="form-note" role="status"></p>
             <div class="inquiry-verification-actions full-width" hidden>
               <button class="inquiry-example" type="button" id="inq-resend">Resend code</button>
@@ -331,6 +332,6 @@
       </div>
     </div>
 
-    <script src="./script.js?v=23"></script>
+    <script src="./script.js?v=24"></script>
   </body>
 </html>

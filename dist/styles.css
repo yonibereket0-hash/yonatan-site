@@ -167,10 +167,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .contact-intro>.response-note{font-size:15px;color:var(--muted);margin-top:12px}
 .detail-hero{padding-top:120px;padding-bottom:110px;border-bottom:1px solid var(--rule)}
 .route-inquiry{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:8vw;padding-top:86px;padding-bottom:92px;background:var(--surface-2);border-bottom:1px solid var(--rule)}
-.route-inquiry-intro h2{font-size:clamp(2.4rem,4.5vw,4.2rem);line-height:1;letter-spacing:-.04em;margin:0;max-width:590px}
-.route-inquiry-intro>p:last-child{font-size:18px;color:var(--muted);max-width:430px;margin:24px 0 0}
+.route-inquiry-intro h1{font-size:clamp(2.4rem,4.5vw,4.2rem);line-height:1;letter-spacing:-.04em;margin:0;max-width:590px}
+.route-inquiry-intro>p{font-size:18px;color:var(--muted);max-width:38ch;margin:20px 0 0}
+.route-inquiry-intro>.response-note{font-size:15px;margin-top:14px}
 .route-inquiry .contact-form{align-self:start;padding-top:4px}
 .route-inquiry .form-note{color:var(--muted)}
+body:has(.route-inquiry)>.rover-bot{display:none}
 .starting-point{padding-top:92px;padding-bottom:92px;background:var(--surface-2);border-bottom:1px solid var(--rule)}
 .starting-point-panel{border-top:1px solid var(--ink);display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:6vw;padding-top:26px}
 .starting-point-options{display:grid;align-content:start}
@@ -326,7 +328,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .site-footer>p{text-align:left}
   .closing-mark-meta{font-size:12px;align-items:flex-start}
   .detail-hero{padding:82px 24px 72px}
-  .route-inquiry{display:flex;flex-direction:column;gap:40px;padding:72px 24px}
+  .route-inquiry{display:flex;flex-direction:column;gap:32px;padding:48px 24px 64px}
+  .route-inquiry .contact-form{align-self:stretch}
   .starting-point{padding:72px 24px}
   .starting-point-panel{display:flex;flex-direction:column;gap:30px}
   .starting-point-answer{border-left:0;border-top:1px solid var(--rule);padding:26px 0 0}
