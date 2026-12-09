@@ -1,9 +1,8 @@
 const routePages = {
-  '/product-development': ['Product development', 'Your next milestone, scoped before it is built.', 'Start from an idea, prototype or existing product and make the engineering decisions visible before the build starts.', [['The production slice', 'Start with one end-to-end workflow users can actually use. Agree what belongs in the release and what waits for later.'], ['Engineering around the product', 'Review code, dependencies, integrations and release responsibilities before estimating.'], ['Progress you can evaluate', 'Review working demonstrations against a written milestone plan.'], ['A considered handover', 'Set out ownership, deployment access, documentation and support before implementation begins.']]],
-  '/product-scoping': ['Product scoping', 'Know what to build before you commit to the build.', 'A focused engagement for a consequential product decision. Leave with a plan you can discuss with your team or budget owner.', [['Start with the milestone', 'Establish the users, objective and constraints, then separate essential functionality from the later backlog.'], ['A concrete planning package', 'Leave with priorities, architecture direction, dependencies, risks and an implementation estimate.'], ['A useful decision, even if you pause', 'The conclusion may be to build smaller, change an assumption, use an existing tool or wait.'], ['Bring what you already have', 'A short brief, prototype or repository overview is enough to begin.']]],
-  '/process': ['How we work', 'Make the next decision easier at every stage.', 'Scope, progress and responsibility stay visible from the first brief through handover.', [['Discuss the milestone', 'Tell us where the product is now, what needs to change and who will use it.'], ['Scope and propose', 'Define deliverables, exclusions, dependencies, estimate and acceptance criteria.'], ['Agree the terms', 'Confirm scope, payment, ownership, licenses, review process and support responsibilities.'], ['Review working software', 'Build toward a defined milestone with demonstrations and written decisions.'], ['Accept and hand over', 'Complete acceptance evidence, documentation, deployment and access handover.'], ['Plan what follows', 'Discuss support needs and the next release after the current milestone.']]],
+  '/product-development': ['Product development', 'Build your next release.', 'We agree on one workflow your users need, then build it in milestones you can review before handover.', [['Define the release', 'We agree on what users should be able to do and what can wait for a later release.'], ['Build around what you have', 'I review the existing code and integrations so the new work fits your product.'], ['Review working software', 'You see the build at each milestone and can try the workflow before we ship.'], ['Take ownership', 'At handover, I share the agreed deliverables, deployment access and notes for maintaining the build.']]],
+  '/product-scoping': ['Product scoping', 'Decide what to build first.', 'Start with an idea, prototype or existing product. Leave with a prioritized plan you can use to decide how to proceed.', [['Define the goal', 'We agree on who the product is for, what it needs to do and what constraints matter.'], ['Prioritize the first release', 'Identify the essential workflow and move later ideas into a backlog.'], ['Get a plan you can use', 'I document the priorities, technical direction, dependencies, risks and implementation estimate.'], ['Bring what you already have', 'A short brief, prototype or repository overview is enough to begin.']]],
+  '/process': ['How I work', 'Make the next decision easier at every stage.', 'Scope, progress and responsibilities stay visible from the first brief through handover.', [['Discuss the milestone', 'Tell me where the product is now, what needs to change and who will use it.'], ['Scope and propose', 'I outline the deliverables, dependencies, estimate and how we’ll check the work.'], ['Agree the terms', 'We confirm scope, payment, ownership, review and support.'], ['Review working software', 'You try the build and give feedback as each milestone comes together.'], ['Hand over the build', 'I share the agreed documentation, deployment details and access.'], ['Plan what follows', 'We discuss support needs and the next release.']]],
   '/about': ['About Yonatan', 'An engineer you can talk to from scope to handover.', 'A focused product and engineering practice for teams that need a clear next move.', [['Work directly together', 'The person making the technical decisions is the person you speak to.'], ['Experience beyond a screen', 'Bring web, mobile, backend, integrations and deployment into one considered system.'], ['Working principles', 'Agree the scope, raise risks early, write down decisions and leave a system others can understand.'], ['Based where you are', 'Collaboration hours and meeting cadence are agreed around the project.']]],
-  '/work': ['Selected work', 'A directory of products, experiments and engineering contributions.', 'Each entry explains the problem, the ownership and the part Yonatan contributed.', [['Client products', 'Add verified case studies, live links and the specific engineering contribution here.'], ['Internal tools', 'Show the systems that make delivery, planning and handover easier.'], ['Experiments', 'Publish small technical explorations when they are useful and finished.']]],
   '/start-a-project': ['Discuss the project', 'Tell me what needs to happen next.', 'Where is your product now, and what milestone are you working toward? A short description is enough to begin.', [['Review the brief', 'I review fit, dependencies and the decision you need to make.'], ['Ask focused questions', 'I reply with the next useful step where more context is needed.'], ['Agree a clear engagement', 'If there is a fit, we define the scope, timing and next steps separately.']]]
 };
 
@@ -25,6 +24,24 @@ function showInquiryConfirmation(email) {
 if (routeKey === '/inquiry-sent') {
   if (history.state?.inquirySent) showInquiryConfirmation();
   else window.location.replace('/start-a-project');
+}
+if (routeKey === '/work' && main) {
+  const showcase = main.querySelector('#featured-work');
+  if (showcase) {
+    const originalTitle = showcase.querySelector('#featured-work-title');
+    const title = document.createElement('h1');
+    title.id = originalTitle.id;
+    title.textContent = originalTitle.textContent;
+    originalTitle.replaceWith(title);
+
+    const action = showcase.querySelector('.featured-work-link');
+    action.textContent = 'Discuss your project';
+    action.href = '/start-a-project';
+    const description = showcase.querySelector('.featured-work-description');
+    description.textContent += ' The preview shows how a creator can present their work and explain what a membership includes.';
+    document.title = 'Streamline — Yonatan';
+    main.replaceChildren(showcase);
+  }
 }
 if (route && main) {
   const inquiryRoute = routeKey === '/start-a-project';
@@ -264,37 +281,44 @@ if ('IntersectionObserver' in window) {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 }
 
-const closingMark = document.querySelector('.closing-mark');
-const closingName = closingMark?.querySelector('.closing-mark-name');
-if (closingName && routeKey !== '/inquiry-sent') {
+const closingTrack = document.querySelector('.closing-track');
+const closingMark = closingTrack?.querySelector('.closing-mark');
+if (closingMark && routeKey !== '/inquiry-sent') {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let closingFrame = 0;
+
+  const ramp = (value, start, end) => {
+    const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
+    return t * t * (3 - 2 * t);
+  };
+
   const updateClosingMark = () => {
     closingFrame = 0;
-    const section = closingMark.getBoundingClientRect();
-    if (section.height === 0) return;
+    if (reducedMotion.matches) return;
+    const track = closingTrack.getBoundingClientRect();
+    const travel = track.height - closingMark.offsetHeight;
+    if (travel <= 0) return;
 
-    // offsetTop measures the wordmark before its scroll transform.
-    const wordmarkTop = section.top + closingName.offsetTop;
-    const revealDistance = section.bottom - wordmarkTop;
-    const progress = Math.max(0, Math.min(1, (window.innerHeight - wordmarkTop) / revealDistance));
-    closingMark.style.setProperty('--closing-progress', progress);
-    closingMark.style.setProperty('--closing-name-opacity', (0.28 + progress * 0.72).toFixed(3));
-    closingMark.style.setProperty('--closing-name-shift', ((1 - progress) * 1.2).toFixed(3) + 'em');
-    closingMark.style.setProperty('--closing-glow-opacity', (0.18 + progress * 0.82).toFixed(3));
-    closingMark.style.setProperty('--closing-fill-opacity', (progress * 0.72).toFixed(3));
-    closingMark.style.setProperty('--closing-glow-shift', ((1 - progress) * 58).toFixed(1) + 'px');
-    closingMark.style.setProperty('--closing-glow-scale', (0.68 + progress * 0.32).toFixed(3));
-    closingMark.style.setProperty('--closing-ring-opacity', (0.18 + progress * 0.82).toFixed(3));
-    closingMark.style.setProperty('--closing-ring-shift', ((1 - progress) * 46).toFixed(1) + 'px');
-    closingMark.style.setProperty('--closing-ring-scale', (0.76 + progress * 0.24).toFixed(3));
+    const progress = -track.top / travel;
+    const build = ramp(progress, -0.5, 0.42);
+    const hit = ramp(progress, 0.42, 0.58);
+    const settle = ramp(progress, 0.58, 0.88);
+    closingMark.style.setProperty('--closing-bloom-opacity', (0.3 + 0.35 * build + 0.35 * hit - 0.19 * settle).toFixed(3));
+    closingMark.style.setProperty('--closing-bloom-scale', (0.56 + 0.48 * build + 0.46 * hit - 0.16 * settle).toFixed(3));
+    closingMark.style.setProperty('--closing-name-scale', (0.89 + 0.11 * build + 0.15 * hit - 0.15 * settle).toFixed(3));
   };
   const queueClosingMark = () => {
-    if (!closingFrame) closingFrame = requestAnimationFrame(updateClosingMark);
+    if (!reducedMotion.matches && !closingFrame) closingFrame = requestAnimationFrame(updateClosingMark);
+  };
+  const syncClosingMotion = () => {
+    closingTrack.classList.toggle('has-closing-motion', !reducedMotion.matches);
+    queueClosingMark();
   };
   window.addEventListener('scroll', queueClosingMark, { passive: true });
   window.addEventListener('resize', queueClosingMark);
   window.addEventListener('load', queueClosingMark, { once: true });
-  updateClosingMark();
+  reducedMotion.addEventListener('change', syncClosingMotion);
+  syncClosingMotion();
 }
 
 const inquiryExamples = new Map([
