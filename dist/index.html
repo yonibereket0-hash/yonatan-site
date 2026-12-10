@@ -22,7 +22,7 @@
         "serviceType": ["Mobile app development", "Web app development", "Website development", "Debugging and code improvement"]
       }
     </script>
-    <link rel="stylesheet" href="./styles.css?v=25" />
+    <link rel="stylesheet" href="./styles.css?v=26" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -35,6 +35,11 @@
           <a href="/#engagements">Engagements</a>
           <a href="/#process">Process</a>
           <a href="/start-a-project">Contact</a>
+        </nav>
+        <nav class="primary-nav mobile-home-nav" aria-label="Main navigation">
+          <a href="/#featured-work">Work</a>
+          <a href="/#services">Services</a>
+          <a href="/process">Process</a>
         </nav>
         <a class="header-cta" href="/start-a-project">Discuss a project</a>
       </header>
@@ -90,6 +95,15 @@
             <figcaption>Product preview with a sample creator and membership.</figcaption>
           </figure>
           <a class="quiet-link featured-work-link" href="/work">Explore Streamline</a>
+        </section>
+
+        <section class="mobile-home-section mobile-services section-pad" id="services" aria-labelledby="services-title">
+          <h2 id="services-title">What I can help with.</h2>
+          <ul>
+            <li><a href="/product-development"><strong>Build a product</strong><span>Turn an idea into a working app or website.</span></a></li>
+            <li><a href="/process"><strong>Fix existing code</strong><span>Get a bug, integration, or stalled release moving again.</span></a></li>
+            <li><a href="/product-scoping"><strong>Plan the next step</strong><span>Decide what to build first and what can wait.</span></a></li>
+          </ul>
         </section>
 
         <section class="starting-point section-pad reveal" id="starting-point" aria-labelledby="starting-point-title">
@@ -232,7 +246,8 @@
             <h2 id="faq-title">A few practical answers.</h2>
             <p>Enough context to decide whether a first conversation would be useful.</p>
           </div>
-          <div class="faq-list">
+          <button class="mobile-home-section mobile-faq-toggle" type="button" aria-expanded="false" aria-controls="faq-list">Frequently asked questions</button>
+          <div class="faq-list" id="faq-list">
             <details>
               <summary>What can you build?</summary>
               <p>Mobile apps, web apps, websites, and the systems that support them.</p>
@@ -290,6 +305,9 @@
             <p class="form-note full-width inquiry-delivery-note" hidden>I’ll use your email address to reply about this inquiry.</p>
           </form>
         </section>
+        <div class="mobile-home-section mobile-contact section-pad">
+          <a class="button button-blue" href="/start-a-project">Discuss a project</a>
+        </div>
       </main>
 
       <div class="closing-track">
@@ -332,6 +350,6 @@
       </div>
     </div>
 
-    <script src="./script.js?v=24"></script>
+    <script src="./script.js?v=25"></script>
   </body>
 </html>

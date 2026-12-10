@@ -10,6 +10,26 @@ const route = routePages[routeKey];
 const main = document.querySelector('#main-content');
 const inquiryForm = document.querySelector('#contact-form');
 const inquiryConfirmation = document.querySelector('#inquiry-confirmation');
+const mobileLayout = window.matchMedia('(max-width: 820px)');
+
+if (routeKey === '/') {
+  document.body.classList.add('home-page');
+  const faqToggle = main.querySelector('.mobile-faq-toggle');
+  faqToggle.addEventListener('click', () => {
+    faqToggle.setAttribute('aria-expanded', String(faqToggle.getAttribute('aria-expanded') === 'false'));
+  });
+
+  const followMobileSectionLink = () => {
+    if (!mobileLayout.matches) return;
+    if (location.hash === '#process') location.replace('/process');
+    if (location.hash === '#capabilities' || location.hash === '#engagements') {
+      location.replace('#services');
+    }
+  };
+  window.addEventListener('hashchange', followMobileSectionLink);
+  mobileLayout.addEventListener('change', followMobileSectionLink);
+  followMobileSectionLink();
+}
 
 function showInquiryConfirmation(email) {
   if (email) inquiryConfirmation.querySelector('#inquiry-reply-email').textContent = email;
@@ -288,6 +308,7 @@ const closingTrack = document.querySelector('.closing-track');
 const closingMark = closingTrack?.querySelector('.closing-mark');
 if (closingMark && routeKey !== '/inquiry-sent') {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canAnimateClosing = () => !mobileLayout.matches && !reducedMotion.matches;
   let closingFrame = 0;
 
   const ramp = (value, start, end) => {
@@ -297,7 +318,7 @@ if (closingMark && routeKey !== '/inquiry-sent') {
 
   const updateClosingMark = () => {
     closingFrame = 0;
-    if (reducedMotion.matches) return;
+    if (!canAnimateClosing()) return;
     const track = closingTrack.getBoundingClientRect();
     const travel = track.height - closingMark.offsetHeight;
     if (travel <= 0) return;
@@ -311,16 +332,17 @@ if (closingMark && routeKey !== '/inquiry-sent') {
     closingMark.style.setProperty('--closing-name-scale', (0.89 + 0.11 * build + 0.15 * hit - 0.15 * settle).toFixed(3));
   };
   const queueClosingMark = () => {
-    if (!reducedMotion.matches && !closingFrame) closingFrame = requestAnimationFrame(updateClosingMark);
+    if (canAnimateClosing() && !closingFrame) closingFrame = requestAnimationFrame(updateClosingMark);
   };
   const syncClosingMotion = () => {
-    closingTrack.classList.toggle('has-closing-motion', !reducedMotion.matches);
+    closingTrack.classList.toggle('has-closing-motion', canAnimateClosing());
     queueClosingMark();
   };
   window.addEventListener('scroll', queueClosingMark, { passive: true });
   window.addEventListener('resize', queueClosingMark);
   window.addEventListener('load', queueClosingMark, { once: true });
   reducedMotion.addEventListener('change', syncClosingMotion);
+  mobileLayout.addEventListener('change', syncClosingMotion);
   syncClosingMotion();
 }
 
