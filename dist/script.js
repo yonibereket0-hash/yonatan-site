@@ -377,95 +377,20 @@ const updateStudio = (sceneName) => {
     control.setAttribute('aria-selected', String(active));
   });
 };
-document.querySelectorAll('.studio-control').forEach((control) => control.addEventListener('click', () => {
-  setStudioOpen(true);
-  updateStudio(control.dataset.sceneState);
-}));
-
-const studioSceneNames = Object.keys(studioState);
-const resetStudioTilt = () => {
-  if (!studioScene) return;
-  studioScene.style.setProperty('--mac-x', '0deg');
-  studioScene.style.setProperty('--mac-y', '0deg');
-  studioScene.style.setProperty('--phone-x', '0deg');
-  studioScene.style.setProperty('--phone-y', '0deg');
-};
-const setStudioOpen = (open) => {
-  if (!studioScene) return;
-  studioScene.classList.toggle('is-visible', open);
-  if (!open) resetStudioTilt();
-};
-const nextStudioState = () => {
-  const current = studioScene?.dataset.scene || 'build';
-  const index = studioSceneNames.indexOf(current);
-  return studioSceneNames[(index + 1) % studioSceneNames.length];
-};
 if (studioScene) {
-  let sceneInView = false;
-  let hasScrolled = false;
-  studioScene.addEventListener('pointerenter', () => {
-    studioScene.classList.add('is-interacting');
-    setStudioOpen(true);
-  });
+  const states = Object.keys(studioState);
   studioScene.addEventListener('click', (event) => {
     const target = event.target.closest('button');
     if (!target) return;
-    if (target.matches('.studio-control')) {
-      setStudioOpen(true);
-      updateStudio(target.dataset.sceneState);
-    } else if (target.id === 'studio-preview-button') {
-      updateStudio(nextStudioState());
-    } else if (target.id === 'studio-phone-card') {
-      updateStudio('debug');
-    } else if (target.id === 'studio-phone-status') {
-      updateStudio('ship');
+    if (target.id === 'studio-preview-button') {
+      updateStudio(states[(states.indexOf(studioScene.dataset.scene) + 1) % states.length]);
+      return;
     }
+    if (target.matches('.studio-control')) updateStudio(target.dataset.sceneState);
+    else if (target.id === 'studio-phone-card') updateStudio('debug');
+    else if (target.id === 'studio-phone-status') updateStudio('ship');
   });
-  studioScene.addEventListener('pointermove', (event) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || event.pointerType === 'touch') return;
-    const bounds = studioScene.getBoundingClientRect();
-    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-    studioScene.style.setProperty('--scene-x', `${(x * 2.5).toFixed(2)}deg`);
-    studioScene.style.setProperty('--scene-y', `${(-y * 2.5).toFixed(2)}deg`);
-    studioScene.style.setProperty('--mac-x', `${(x * 6).toFixed(2)}deg`);
-    studioScene.style.setProperty('--mac-y', `${(-y * 4).toFixed(2)}deg`);
-    studioScene.style.setProperty('--phone-x', `${(-x * 10).toFixed(2)}deg`);
-    studioScene.style.setProperty('--phone-y', `${(y * 8).toFixed(2)}deg`);
-  });
-  studioScene.addEventListener('pointerleave', () => {
-    studioScene.classList.remove('is-interacting');
-    studioScene.style.setProperty('--scene-x', '0deg');
-    studioScene.style.setProperty('--scene-y', '0deg');
-    resetStudioTilt();
-  });
-  document.querySelector('#studio-preview-button')?.addEventListener('click', () => updateStudio(nextStudioState()));
-  document.querySelector('#studio-phone-card')?.addEventListener('click', () => updateStudio('debug'));
-  document.querySelector('#studio-phone-status')?.addEventListener('click', () => updateStudio('ship'));
-  if ('IntersectionObserver' in window) {
-    const sceneObserver = new IntersectionObserver(([entry]) => {
-      sceneInView = entry.isIntersecting;
-      if (!sceneInView) setStudioOpen(false);
-      else if (hasScrolled) setStudioOpen(true);
-    }, { threshold: 0.18 });
-    sceneObserver.observe(studioScene);
-  }
-  window.addEventListener('scroll', () => {
-    hasScrolled = window.scrollY > 20;
-    if (!hasScrolled) setStudioOpen(false);
-    else if (sceneInView) setStudioOpen(true);
-  }, { passive: true });
 }
-let studioScrollFrame = 0;
-const updateStudioScroll = () => {
-  studioScrollFrame = 0;
-  if (!studioScene) return;
-  const bounds = studioScene.getBoundingClientRect();
-  const progress = Math.max(-1, Math.min(1, (window.innerHeight * 0.5 - (bounds.top + bounds.height * 0.5)) / window.innerHeight));
-  studioScene.style.setProperty('--scene-shift', `${(progress * 18).toFixed(1)}px`);
-};
-window.addEventListener('scroll', () => { if (!studioScrollFrame) studioScrollFrame = requestAnimationFrame(updateStudioScroll); }, { passive: true });
-updateStudioScroll();
 
 const revealItems = document.querySelectorAll('.reveal-on-scroll');
 if ('IntersectionObserver' in window) {
