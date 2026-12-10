@@ -93,87 +93,248 @@ const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
 const roverBot = document.querySelector('#rover-bot');
-let roverFrame = 0;
-let roverWalkTimer = 0;
-let roverDrag = null;
-const placeRover = () => {
-  roverFrame = 0;
-  if (!roverBot || roverDrag) return;
-  const inset = Math.min(18, Math.max(7, window.innerWidth * 0.018));
-  const width = roverBot.offsetWidth || 42;
-  const height = roverBot.offsetHeight || 60;
-  const usableWidth = Math.max(0, window.innerWidth - width - inset * 2);
-  const usableHeight = Math.max(0, window.innerHeight - height - inset * 2);
-  const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  const progress = Math.max(0, Math.min(1, window.scrollY / scrollRange));
-  let x = inset;
-  let y = inset + usableHeight;
-  let flip = 1;
-  let rotation = 0;
+if (roverBot) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let pointer = null;
+  let suppressClick = false;
+  let scrollFrame = 0;
+  let travelTimer = 0;
+  let walkTimer = 0;
+  let waveTimer = 0;
+  let dodges = 0;
+  let catchUntil = 0;
+  let pointerNear = false;
+  const dodgeDelay = 140;
+  const dodgeDuration = 260;
 
-  if (progress < 0.24) {
-    y = inset + usableHeight * (1 - progress / 0.24);
-    rotation = -8;
-  } else if (progress < 0.5) {
-    x = inset + usableWidth * ((progress - 0.24) / 0.26);
-    y = inset;
-  } else if (progress < 0.76) {
-    x = inset + usableWidth;
-    y = inset + usableHeight * ((progress - 0.5) / 0.26);
-    flip = -1;
-    rotation = 8;
-  } else {
-    x = inset + usableWidth * (1 - (progress - 0.76) / 0.24);
-    y = inset + usableHeight;
-    flip = -1;
+  function bounds() {
+    const width = window.innerWidth - (roverBot.offsetWidth || 52);
+    const height = window.innerHeight - (roverBot.offsetHeight || 74);
+    const inset = Math.min(18, Math.max(7, window.innerWidth * 0.018));
+    const left = Math.max(0, Math.min(inset, width / 2));
+    const top = Math.max(0, Math.min(inset, height / 2));
+    return { left, top, right: Math.max(left, width - left), bottom: Math.max(top, height - top) };
   }
 
-  roverBot.style.setProperty('--rover-x', `${x.toFixed(1)}px`);
-  roverBot.style.setProperty('--rover-y', `${y.toFixed(1)}px`);
-  roverBot.style.setProperty('--rover-flip', String(flip));
-  roverBot.style.setProperty('--rover-rotation', `${rotation}deg`);
-};
-const wakeRover = () => {
-  if (!roverBot || roverDrag) return;
-  roverBot.classList.add('is-walking');
-  window.clearTimeout(roverWalkTimer);
-  roverWalkTimer = window.setTimeout(() => roverBot.classList.remove('is-walking'), 260);
-};
-if (roverBot) {
+  function moveTo(x, y, flip = 1, rotation = 0) {
+    const { left, top, right, bottom } = bounds();
+    roverBot.style.setProperty('--rover-x', Math.max(left, Math.min(right, x)) + 'px');
+    roverBot.style.setProperty('--rover-y', Math.max(top, Math.min(bottom, y)) + 'px');
+    roverBot.style.setProperty('--rover-flip', String(flip));
+    roverBot.style.setProperty('--rover-rotation', rotation + 'deg');
+  }
+
+  function currentPosition() {
+    const transform = new DOMMatrixReadOnly(getComputedStyle(roverBot).transform);
+    return { x: transform.m41, y: transform.m42, flip: transform.a < 0 ? -1 : 1 };
+  }
+
+  function placeOnScrollRoute() {
+    const { left, top, right, bottom } = bounds();
+    const width = right - left;
+    const height = bottom - top;
+    const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.max(0, Math.min(1, window.scrollY / scrollRange));
+
+    if (progress < 0.24) moveTo(left, bottom - height * progress / 0.24, 1, -8);
+    else if (progress < 0.5) moveTo(left + width * (progress - 0.24) / 0.26, top);
+    else if (progress < 0.76) moveTo(right, top + height * (progress - 0.5) / 0.26, -1, 8);
+    else moveTo(right - width * (progress - 0.76) / 0.24, bottom, -1);
+  }
+
+  function stopTravel() {
+    window.clearTimeout(travelTimer);
+    window.clearTimeout(walkTimer);
+    travelTimer = 0;
+    roverBot.classList.remove('is-roaming', 'is-walking', 'is-dodging', 'is-startled');
+  }
+
+  function chooseDestination(drop, origin) {
+    const { left, top, right, bottom } = bounds();
+    const width = right - left;
+    const height = bottom - top;
+    const perimeter = 2 * (width + height);
+    const minimum = Math.min(120, Math.hypot(width, height) / 4);
+    const offset = Math.random() * perimeter;
+    let best = drop;
+    let bestDistance = 0;
+
+    for (let index = 0; index < 16; index += 1) {
+      const step = (offset + index * perimeter / 16) % perimeter;
+      let spot;
+      if (step < width) spot = { x: left + step, y: top };
+      else if (step < width + height) spot = { x: right, y: top + step - width };
+      else if (step < 2 * width + height) spot = { x: right - (step - width - height), y: bottom };
+      else if (perimeter > 0) spot = { x: left, y: bottom - (step - 2 * width - height) };
+      else return drop;
+
+      const distance = Math.min(Math.hypot(spot.x - drop.x, spot.y - drop.y), Math.hypot(spot.x - origin.x, spot.y - origin.y));
+      if (distance >= minimum) return spot;
+      if (distance > bestDistance) {
+        best = spot;
+        bestDistance = distance;
+      }
+    }
+    return best;
+  }
+
+  function walkAfterDrop(origin) {
+    if (reducedMotion.matches) return;
+    travelTimer = window.setTimeout(() => {
+      const drop = currentPosition();
+      const destination = chooseDestination(drop, origin);
+      const distance = Math.hypot(destination.x - drop.x, destination.y - drop.y);
+      const duration = Math.max(1300, Math.min(4200, distance * 5));
+      roverBot.style.setProperty('--rover-travel-time', duration + 'ms');
+      roverBot.classList.add('is-roaming', 'is-walking');
+      moveTo(destination.x, destination.y, destination.x < drop.x ? -1 : 1);
+      travelTimer = window.setTimeout(stopTravel, duration);
+    }, 400);
+  }
+
+  function holdCurrentPosition() {
+    const position = currentPosition();
+    stopTravel();
+    roverBot.classList.add('is-positioning');
+    moveTo(position.x, position.y, position.flip);
+    // Commit the current position before re-enabling transitions.
+    getComputedStyle(roverBot).transform;
+    roverBot.classList.remove('is-positioning');
+    return position;
+  }
+
+  function dodgeDestination(origin, x, y) {
+    const { left, top, right, bottom } = bounds();
+    const centerX = origin.x + roverBot.offsetWidth / 2;
+    const centerY = origin.y + roverBot.offsetHeight / 2;
+    const away = Math.atan2(centerY - y, centerX - x);
+    let best = origin;
+    let bestScore = -Infinity;
+
+    for (let index = 0; index < 8; index += 1) {
+      const angle = away + index * Math.PI / 4;
+      const spotX = Math.max(left, Math.min(right, origin.x + 90 * Math.cos(angle)));
+      const spotY = Math.max(top, Math.min(bottom, origin.y + 90 * Math.sin(angle)));
+      if (Math.hypot(spotX - origin.x, spotY - origin.y) < 12) continue;
+      const separation = Math.hypot(centerX + spotX - origin.x - x, centerY + spotY - origin.y - y);
+      if (separation > bestScore) {
+        best = { x: spotX, y: spotY };
+        bestScore = separation;
+      }
+    }
+    return best;
+  }
+
+  function tryDodge(event) {
+    if (reducedMotion.matches || pointer || travelTimer || performance.now() < catchUntil) return false;
+    const origin = currentPosition();
+    const destination = dodgeDestination(origin, event.clientX, event.clientY);
+    if (Math.hypot(destination.x - origin.x, destination.y - origin.y) < 12) return false;
+
+    holdCurrentPosition();
+    dodges += 1;
+    if (dodges === 2) {
+      dodges = 0;
+      catchUntil = performance.now() + dodgeDelay + dodgeDuration + 2000;
+    }
+    roverBot.classList.add('is-startled');
+    travelTimer = window.setTimeout(() => {
+      roverBot.classList.add('is-dodging', 'is-walking');
+      moveTo(destination.x, destination.y, destination.x < origin.x ? -1 : 1);
+      travelTimer = window.setTimeout(stopTravel, dodgeDuration);
+    }, dodgeDelay);
+    return true;
+  }
+
+  window.addEventListener('pointermove', (event) => {
+    if (reducedMotion.matches || !event.isPrimary || event.buttons || event.pointerType === 'touch' || !roverBot.offsetWidth) return;
+    const rect = roverBot.getBoundingClientRect();
+    const dx = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right);
+    const dy = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
+    const near = Math.hypot(dx, dy) <= 50;
+    const entered = near && !pointerNear;
+    pointerNear = near;
+    if (entered && !roverBot.matches(':focus-visible')) tryDodge(event);
+  }, { passive: true });
+
   roverBot.addEventListener('pointerdown', (event) => {
-    roverDrag = { pointerId: event.pointerId };
-    roverBot.classList.add('is-dragging');
-    roverBot.classList.remove('is-walking');
+    if (pointer || !event.isPrimary || event.button !== 0) return;
+    if (roverBot.classList.contains('is-startled') || tryDodge(event)) {
+      suppressClick = true;
+      event.preventDefault();
+      return;
+    }
+    if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+    const origin = holdCurrentPosition();
+    dodges = 0;
+    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, origin, moved: false };
+    suppressClick = false;
+    roverBot.classList.add('is-held');
     roverBot.setPointerCapture(event.pointerId);
-    event.preventDefault();
   });
-  roverBot.addEventListener('pointermove', (event) => {
-    if (!roverDrag || roverDrag.pointerId !== event.pointerId) return;
-    const width = roverBot.offsetWidth || 42;
-    const height = roverBot.offsetHeight || 60;
-    const x = Math.max(4, Math.min(window.innerWidth - width - 4, event.clientX - width / 2));
-    const y = Math.max(4, Math.min(window.innerHeight - height - 4, event.clientY - height / 2));
-    roverBot.style.setProperty('--rover-x', `${x.toFixed(1)}px`);
-    roverBot.style.setProperty('--rover-y', `${y.toFixed(1)}px`);
-    roverBot.style.setProperty('--rover-rotation', '0deg');
-  });
-  const releaseRover = (event) => {
-    if (!roverDrag || roverDrag.pointerId !== event.pointerId) return;
-    roverDrag = null;
-    roverBot.classList.remove('is-dragging');
+
+  function dragRover(event) {
+    if (pointer?.id !== event.pointerId) return;
+    const dx = event.clientX - pointer.x;
+    const dy = event.clientY - pointer.y;
+    if (!pointer.moved && Math.hypot(dx, dy) < 6) return;
+    pointer.moved = true;
+    roverBot.classList.add('is-dragging');
+    moveTo(pointer.origin.x + dx, pointer.origin.y + dy, pointer.origin.flip);
+  }
+
+  roverBot.addEventListener('pointermove', dragRover);
+
+  function releaseRover(event) {
+    if (pointer?.id !== event.pointerId) return;
+    if (event.type === 'pointerup') dragRover(event);
+    const { moved, origin } = pointer;
+    pointer = null;
+    roverBot.classList.remove('is-held', 'is-dragging');
+    suppressClick = moved || event.type !== 'pointerup';
     if (roverBot.hasPointerCapture(event.pointerId)) roverBot.releasePointerCapture(event.pointerId);
-    placeRover();
-  };
+    if (moved && event.type === 'pointerup') walkAfterDrop(origin);
+  }
+
   roverBot.addEventListener('pointerup', releaseRover);
   roverBot.addEventListener('pointercancel', releaseRover);
-  window.addEventListener('scroll', () => {
-    wakeRover();
-    if (!roverFrame) roverFrame = window.requestAnimationFrame(placeRover);
-  }, { passive: true });
-  window.addEventListener('resize', () => {
-    if (!roverFrame) roverFrame = window.requestAnimationFrame(placeRover);
+  roverBot.addEventListener('lostpointercapture', releaseRover);
+  roverBot.addEventListener('click', (event) => {
+    if (event.detail !== 0 && suppressClick) return;
+    window.clearTimeout(waveTimer);
+    roverBot.classList.remove('is-waving');
+    void roverBot.offsetWidth;
+    roverBot.classList.add('is-waving');
+    waveTimer = window.setTimeout(() => roverBot.classList.remove('is-waving'), 640);
   });
-  placeRover();
+
+  window.addEventListener('scroll', () => {
+    if (pointer || travelTimer || scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      scrollFrame = 0;
+      if (pointer || travelTimer) return;
+      placeOnScrollRoute();
+      if (reducedMotion.matches) return;
+      roverBot.classList.add('is-walking');
+      window.clearTimeout(walkTimer);
+      walkTimer = window.setTimeout(() => roverBot.classList.remove('is-walking'), 260);
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', holdCurrentPosition);
+  reducedMotion.addEventListener('change', () => {
+    if (!reducedMotion.matches) return;
+    if (travelTimer) holdCurrentPosition();
+    dodges = 0;
+    catchUntil = 0;
+    pointerNear = false;
+  });
+
+  roverBot.classList.add('is-positioning');
+  placeOnScrollRoute();
+  getComputedStyle(roverBot).transform;
+  roverBot.classList.remove('is-positioning');
 }
 
 const startingPointData = {
