@@ -1,37 +1,34 @@
-# Product organization
+# Yonatan site project map
 
-This project uses the same clear product-area approach used for Streamlane, adapted to a personal digital practice.
+Use this checkout (`github-yonatan-site`) as the working directory. It tracks the [Yonatan site on GitHub](https://github.com/yonibereket0-hash/yonatan-site). Its parent folder is a local container. The Streamline showcase uses assets in this repository. Streamline's application code lives in its [own repository](https://github.com/yonibereket0-hash/streamline).
 
-## Public product areas
+Start with the [README](README.md) for local preview and deployment setup, [PRODUCT.md](PRODUCT.md) for product decisions, and [DESIGN.md](DESIGN.md) for visual and interaction direction.
 
-1. **Entry** — the hero states the audience, outcome, and one next action.
-2. **Capabilities** — visitors can understand the three kinds of work available.
-3. **Engagements** — the same capabilities are shaped into three understandable ways to work together.
-4. **Process** — the working model is explained in three steps: Clarify, Shape, Ship.
-5. **Outcomes** — the page names the useful artifacts and decisions the team can leave with.
-6. **Fit** — visitors can self-qualify before starting a conversation.
-7. **Notes and FAQ** — a lightweight editorial voice and practical answers reduce uncertainty.
-8. **Contact** — a short, qualified inquiry flow turns interest into a conversation.
-9. **Trust** — semantic HTML, keyboard access, reduced-motion support, metadata, and a clear footer keep the public surface dependable.
+## Find code by area
 
-## Local ownership
-
-| Product area | Local source |
+| Area | Source |
 | --- | --- |
-| Entry, capabilities, engagements, process, outcomes, fit, notes, FAQ, contact | `dist/index.html` |
-| Visual system and responsive behavior | `dist/styles.css` |
-| Reveal motion, clock, and form states | `dist/script.js` |
-| Product decisions | `PRODUCT.md` |
-| Design decisions | `DESIGN.md` |
-| Local runtime | `server.js` and `start-local.cmd` |
+| Homepage, Streamline showcase, inquiry form, and confirmation markup | [dist/index.html](dist/index.html) |
+| Styles, responsive layout, and motion | [dist/styles.css](dist/styles.css) |
+| Detail-page content, routing, browser interactions, and inquiry form state | [dist/script.js](dist/script.js) |
+| Showcase image and other static assets | [dist/assets/](dist/assets/) |
+| Inquiry verification and forwarding on Vercel | [dist/api/inquiry.mjs](dist/api/inquiry.mjs) |
+| Optional Supabase hook for sending verification emails through Brevo | [supabase/functions/send-inquiry-code/index.ts](supabase/functions/send-inquiry-code/index.ts) |
+| Vercel route rewrites | [dist/vercel.json](dist/vercel.json) |
+| Local preview | [server.js](server.js) and [start-local.cmd](start-local.cmd) |
+| OpenAI hosting metadata | [.openai/hosting.json](.openai/hosting.json) |
 
-## Extension map
+The files in `dist/` are hand-edited source and are served directly. There is no build step.
 
-If the product grows beyond the one-page site, add pages in this order:
+## Public routes
 
-- `notes/` for authored resources
-- `work/` for verified case studies
-- `contact/` for a connected inquiry workflow
-- `about/` for background and operating principles
+| Route | Purpose |
+| --- | --- |
+| `/` | Homepage, featured work, and service overview |
+| `/work` | Featured work and the Streamline showcase |
+| `/product-scoping`, `/product-development` | Service details |
+| `/process`, `/about` | Working process and background |
+| `/start-a-project` | Project inquiry |
+| `/inquiry-sent` | Inquiry confirmation |
 
-Keep the public navigation focused on the areas visitors use to understand the work and decide whether to start a conversation.
+When adding a page that uses the shared HTML shell, update the browser route handling and the Vercel rewrites together. Check direct navigation and reload in a Vercel Preview because the local server falls back to the HTML shell for extensionless paths.

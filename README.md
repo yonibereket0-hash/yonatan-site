@@ -14,12 +14,8 @@ Then open <http://127.0.0.1:4173/> in Chrome.
 
 ## Project organization
 
-- `PRODUCT.md` — product brief and boundaries
-- `DESIGN.md` — visual and interaction direction
-- `PRODUCT_ORGANIZATION.md` — Streamlane-style product map adapted to this site
-- `dist/` — browser-ready HTML, CSS, JavaScript, and assets
-- `server.js` — dependency-free local preview server
-- `.openai/hosting.json` — hosted deployment metadata
+Open the `github-yonatan-site` checkout as your working folder. The [project map](PRODUCT_ORGANIZATION.md) identifies the source files, public routes, and hosting configuration. Edit `dist/` directly.
+
 
 ## Inquiry delivery on Vercel
 

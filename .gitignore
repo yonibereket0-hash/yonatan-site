@@ -1,0 +1,10 @@
+# Local logs and credentials
+*.log
+.env
+.env.*
+!.env.example
+
+# Local tooling
+node_modules/
+.vercel/
+supabase/.temp/
