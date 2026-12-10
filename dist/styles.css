@@ -204,6 +204,11 @@ body:has(.route-inquiry)>.rover-bot{display:none}
 .starting-point-answer{border-left:1px solid var(--rule);padding:20px 0 20px 32px}
 .starting-point-answer h3{font-size:clamp(1.8rem,3vw,3rem);line-height:1;letter-spacing:-.035em;margin:0 0 15px}
 .starting-point-answer p{font-size:18px;color:var(--muted);max-width:560px;margin:0 0 24px}
+.first-release-sample{max-width:560px;margin-top:20px;border-block:1px solid var(--rule)}
+.first-release-sample summary{cursor:pointer;padding:13px 0;font-weight:600}
+.first-release-sample dl{margin:0 0 16px}
+.first-release-sample dt{margin-top:12px;font-weight:600}
+.first-release-sample dd{margin:3px 0 0;color:var(--muted);line-height:1.5}
 .detail-kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-dark);margin:0 0 22px;font-weight:700}
 .detail-hero h1{font-size:clamp(3.5rem,8vw,7rem);line-height:.95;letter-spacing:-.05em;max-width:900px;margin:0 0 28px}
 .detail-hero>p:not(.detail-kicker){font-size:20px;color:var(--muted);max-width:680px;margin:0 0 32px}

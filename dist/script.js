@@ -347,7 +347,12 @@ document.querySelectorAll('.starting-point-option').forEach((option) => option.a
   const data = startingPointData[option.dataset.startingPoint];
   document.querySelectorAll('.starting-point-option').forEach((item) => { item.classList.remove('is-active'); item.setAttribute('aria-selected', 'false'); });
   option.classList.add('is-active'); option.setAttribute('aria-selected', 'true');
-  if (startingPointAnswer) startingPointAnswer.innerHTML = `<h3>${data.title}</h3><p>${data.copy}</p><a class="quiet-link" href="/start-a-project?help=${data.example}">Start with the context</a>`;
+  if (startingPointAnswer) {
+    startingPointAnswer.querySelector('h3').textContent = data.title;
+    startingPointAnswer.querySelector('p').textContent = data.copy;
+    startingPointAnswer.querySelector('.quiet-link').href = `/start-a-project?help=${data.example}`;
+    startingPointAnswer.querySelector('.first-release-sample').hidden = option.dataset.startingPoint !== 'idea';
+  }
   applyInquiryExample(data.example);
 }));
 
