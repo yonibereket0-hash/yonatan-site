@@ -127,6 +127,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .featured-work-figure{margin:0}
 .featured-work-figure img{display:block;width:100%;height:auto;border-radius:12px;background:#222;box-shadow:0 14px 28px rgba(36,25,20,.13)}
 .featured-work-figure figcaption{margin-top:14px;color:var(--muted);font-size:13px}
+.featured-work-walkthrough{max-width:65ch;margin-top:clamp(28px,5vw,56px)}
+.featured-work-walkthrough h2{margin:0 0 10px;font-size:clamp(1.4rem,3vw,2rem);line-height:1.15;letter-spacing:-.025em}
+.featured-work-walkthrough p{margin:0;color:var(--muted);line-height:1.6}
 .featured-work-link{margin-top:18px;color:var(--ink);text-decoration:underline}
 @media (max-width:640px){
   .featured-work{padding-inline:clamp(16px,5vw,28px)}
@@ -170,6 +173,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .route-inquiry-intro h1{font-size:clamp(2.4rem,4.5vw,4.2rem);line-height:1;letter-spacing:-.04em;margin:0;max-width:590px}
 .route-inquiry-intro>p{font-size:18px;color:var(--muted);max-width:38ch;margin:20px 0 0}
 .route-inquiry-intro>.response-note{font-size:15px;margin-top:14px}
+.direct-contact-links{list-style:none;margin:24px 0 0;padding:0}
+.direct-contact-links a{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:44px;color:var(--ink);font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere}
+.direct-contact-links span{min-width:0;color:var(--muted);font-weight:400}
 .route-inquiry .contact-form{align-self:start;padding-top:4px}
 .route-inquiry .form-note{color:var(--muted)}
 body:has(.route-inquiry)>.rover-bot{display:none}

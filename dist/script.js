@@ -56,8 +56,12 @@ if (routeKey === '/work' && main) {
     const action = showcase.querySelector('.featured-work-link');
     action.textContent = 'Discuss your project';
     action.href = '/start-a-project';
-    const description = showcase.querySelector('.featured-work-description');
-    description.textContent += ' The preview shows how a creator can present their work and explain what a membership includes.';
+    const walkthrough = document.createElement('section');
+    walkthrough.className = 'featured-work-walkthrough';
+    walkthrough.innerHTML = `
+      <h2>Keep the film and membership together</h2>
+      <p>The wide coastal image gives the viewer a feel for the creator’s work. I placed the membership offer beside it so viewers can see what the creator makes and what joining includes on the same screen.</p>`;
+    action.before(walkthrough);
     document.title = 'Streamline — Yonatan';
     main.replaceChildren(showcase);
   }
@@ -73,7 +77,12 @@ if (routeKey === '/start-a-project' && main && inquiryForm) {
     <section class="route-inquiry section-pad" aria-labelledby="inquiry-title">
       <div class="route-inquiry-intro">
         <h1 id="inquiry-title">Tell me what you want to build or fix.</h1>
-        <p>A sentence or two is enough to get started.</p>
+        <ul class="direct-contact-links" aria-label="Contact Yonatan directly">
+          <li><a href="mailto:yonibereket0@gmail.com">Email <span>yonibereket0@gmail.com</span></a></li>
+          <li><a href="tel:+251900469206">Call <span>+251 900 469 206</span></a></li>
+          <li><a href="https://wa.me/251900469206">Message me on WhatsApp</a></li>
+        </ul>
+        <p>If you prefer the form, a sentence or two is enough to get started.</p>
         <p class="response-note">I usually reply within one business day. I’ll let you know if I can help and suggest a next step.</p>
       </div>
     </section>`;
