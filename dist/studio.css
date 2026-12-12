@@ -197,3 +197,6 @@ em{font-family:Instrument,'Times New Roman',serif;font-weight:400;font-size:1.12
  .featured-work-intro{margin-bottom:22px}
  .views{margin-top:0}
 }
+
+.shot.view0 picture,.shot.view0 picture img{display:block;width:100%;height:auto}
+.shot.view0{background:transparent}

@@ -71,16 +71,16 @@ if (routeKey === '/work' && main) {
     walkthrough.className = 'featured-work-walkthrough';
     walkthrough.innerHTML = `
       <h2>How do you sell access to a film?</h2>
-      <p>A viewer needs to know what the filmmaker makes and what a membership buys. I put the price and duration beside the artwork so viewers can answer both questions before signing in.</p>
+      <p>A viewer needs to know what the filmmaker makes and what a membership buys. I grouped the price and duration with the creator’s name so viewers can answer both questions before signing in.</p>
       <div class="case-layout">
         <div>
           <h2>Finding a film</h2>
           <p>I designed one search field for creators, videos and collections. A viewer who remembers a title can search for it directly. Someone who knows the filmmaker can narrow the results to creators.</p>
           <h2>From desktop to phone</h2>
-          <p>On a phone, I put search above the example creator and stacked the membership details below the artwork. The price stays next to the action it belongs to.</p>
+          <p>On a phone, the creator artwork sits below the introduction. The membership details stack vertically so the price and duration stay together.</p>
           <p>Payments in this development version use simulated funds.</p>
         </div>
-        <figure tabindex="0" aria-label="Scroll the mobile homepage preview"><img src="/assets/streamline-home-mobile.jpg?v=2" alt="Mobile search filters and example creator page" width="621" height="3705" loading="lazy"></figure>
+        <figure tabindex="0" aria-label="Scroll the mobile homepage preview"><img src="/assets/streamline-home-mobile.jpg?v=cinema1" alt="Mobile search filters and example creator page" width="621" height="3828" loading="lazy"></figure>
       </div>`;
     action.before(walkthrough);
     document.title = 'Streamline — Yonatan';
