@@ -378,6 +378,9 @@ const updateStudio = (sceneName) => {
   });
 };
 if (studioScene) {
+  for (const preview of studioScene.querySelectorAll('.device-preview')) {
+    preview.addEventListener('scroll', () => studioScene.classList.add('has-scrolled'), { once: true });
+  }
   const states = Object.keys(studioState);
   studioScene.addEventListener('click', (event) => {
     const target = event.target.closest('button');
