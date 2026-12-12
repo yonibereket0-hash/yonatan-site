@@ -121,57 +121,6 @@ roverBot.addEventListener('click', () => {
   waveTimer = setTimeout(() => roverBot.classList.remove('is-waving'), 640);
 });
 
-const studioScene = document.querySelector('#studio-scene');
-const studioState = {
-  build: { status: 'BUILD / MILESTONE 01', file: 'clarity.tsx', progress: '68%', label: 'NEXT STEP', title: 'Make it obvious.', button: 'Review', terminal: 'npm run build', terminalState: 'running', phoneKicker: 'CURRENT SIGNAL', phoneTitle: 'Clarity is close.', phoneNumber: '01', phoneCaption: 'Milestone in motion' },
-  debug: { status: 'DEBUG / TRACE 04', file: 'flow.guard.ts', progress: '41%', label: 'STUCK POINT', title: 'Find the break.', button: 'Inspect', terminal: 'npm run test -- --watch', terminalState: '1 issue', phoneKicker: 'ACTIVE TRACE', phoneTitle: 'Follow the signal.', phoneNumber: '04', phoneCaption: 'One fix in focus' },
-  ship: { status: 'SHIP / RELEASE 02', file: 'release.check', progress: '100%', label: 'READY TO SHIP', title: 'Make it real.', button: 'Deploy', terminal: 'npm run release', terminalState: 'passed', phoneKicker: 'RELEASE STATUS', phoneTitle: 'Ready for people.', phoneNumber: '02', phoneCaption: 'Handover prepared' }
-};
-const studioFieldMap = { status: 'studio-status-text', file: 'studio-file', progress: 'studio-progress', label: 'studio-preview-label', title: 'studio-preview-title', button: 'studio-preview-button', terminal: 'studio-terminal', terminalState: 'studio-terminal-state', phoneKicker: 'studio-phone-kicker', phoneTitle: 'studio-phone-title', phoneNumber: 'studio-phone-number', phoneCaption: 'studio-phone-caption' };
-const updateStudio = (sceneName) => {
-  const data = studioState[sceneName];
-  if (!data) return;
-  studioScene?.setAttribute('data-scene', sceneName);
-  Object.entries(studioFieldMap).forEach(([key, id]) => {
-    const element = document.querySelector(`#${id}`);
-    if (element) element.textContent = data[key];
-  });
-  document.querySelectorAll('.studio-control').forEach((control) => {
-    const active = control.dataset.sceneState === sceneName;
-    control.classList.toggle('is-active', active);
-    control.setAttribute('aria-selected', String(active));
-  });
-};
-if (studioScene) {
-  for (const preview of studioScene.querySelectorAll('.device-preview')) {
-    preview.addEventListener('scroll', () => studioScene.classList.add('has-scrolled'), { once: true });
-  }
-  const states = Object.keys(studioState);
-  studioScene.addEventListener('click', (event) => {
-    const target = event.target.closest('button');
-    if (!target) return;
-    if (target.id === 'studio-preview-button') {
-      updateStudio(states[(states.indexOf(studioScene.dataset.scene) + 1) % states.length]);
-      return;
-    }
-    if (target.matches('.studio-control')) updateStudio(target.dataset.sceneState);
-    else if (target.id === 'studio-phone-card') updateStudio('debug');
-    else if (target.id === 'studio-phone-status') updateStudio('ship');
-  });
-}
-
-const revealItems = document.querySelectorAll('.reveal-on-scroll');
-if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      entry.target.classList.toggle('is-visible', entry.isIntersecting);
-    });
-  }, { threshold: 0.2 });
-  revealItems.forEach((item) => revealObserver.observe(item));
-} else {
-  revealItems.forEach((item) => item.classList.add('is-visible'));
-}
-
 const inquiryExamples = new Map([
   ['plan', 'I have a website or app idea and need help deciding what to build first.'],
   ['debug', 'My app has a bug and I need help finding and fixing it.'],
