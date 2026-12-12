@@ -22,7 +22,7 @@
         "serviceType": ["Mobile app development", "Web app development", "Website development", "Debugging and code improvement"]
       }
     </script>
-    <link rel="stylesheet" href="./styles.css?v=38" />
+    <link rel="stylesheet" href="./styles.css?v=39" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -30,16 +30,12 @@
     <div class="site-frame">
       <header class="site-header">
         <a class="wordmark" href="/" aria-label="Yonatan home">yonatan<span>.</span></a>
-        <nav class="primary-nav" aria-label="Primary navigation">
-          <a href="/#capabilities">Capabilities</a>
-          <a href="/#engagements">Engagements</a>
-          <a href="/#process">Process</a>
-          <a href="/start-a-project">Contact</a>
-        </nav>
-        <nav class="primary-nav mobile-home-nav" aria-label="Main navigation">
+        <button class="nav-toggle" aria-controls="navigation" aria-expanded="false" type="button">Menu</button>
+        <nav id="navigation" class="primary-nav" aria-label="Main navigation">
           <a href="/#featured-work">Work</a>
           <a href="/#services">Services</a>
           <a href="/process">Process</a>
+          <a href="/about">About</a>
         </nav>
         <a class="header-cta" href="/start-a-project">Discuss a project</a>
       </header>
@@ -48,9 +44,8 @@
         <section class="hero" id="top" aria-labelledby="hero-title">
           <div class="hero-copy reveal">
             <h1 id="hero-title">Clarity,<br /><em>built in.</em></h1>
-            <p class="hero-lede">I build mobile apps, web apps, and websites — and help teams debug, improve, and ship the code behind them.</p>
-            <p class="hero-audience">For founders and small product teams.</p>
-            <p class="hero-collaboration">You’ll work directly with me from the first conversation through handover.</p>
+            <p class="hero-lede">I build websites and apps for founders and small teams. I also fix bugs and improve existing products.</p>
+            <p class="hero-collaboration">You’ll work directly with me from the first call to launch.</p>
             <div class="hero-actions">
               <a class="button button-blue" href="/start-a-project">Discuss your project</a>
               <a class="quiet-link quiet-link-light" href="#featured-work">See my work</a>
@@ -95,116 +90,24 @@
           </div>
           <figure class="featured-work-figure">
             <img src="/assets/streamline-coastal-preview.jpg" alt="Streamline’s dark interface with coastal artwork and an example creator membership." width="1680" height="638" decoding="async" loading="lazy" />
-            <figcaption>See how a sample creator’s membership offer appears alongside their film artwork.</figcaption>
+            <figcaption>A sample creator page pairs the film artwork with the price of a 30-day membership.</figcaption>
           </figure>
-          <a class="quiet-link featured-work-link" href="/work">Explore Streamline</a>
+          <a class="quiet-link featured-work-link" href="/work">Read the case study</a>
         </section>
 
-        <section class="mobile-home-section mobile-services section-pad" id="services" aria-labelledby="services-title">
+        <section class="mobile-services section-pad" id="services" aria-labelledby="services-title">
           <h2 id="services-title">What I can help with.</h2>
           <ul>
-            <li><a href="/product-development"><strong>Build a product</strong><span>Bring a rough idea and tell me who it’s for.</span></a></li>
-            <li><a href="/process"><strong>Fix existing code</strong><span>Bring an example of what’s going wrong.</span></a></li>
-            <li><a href="/product-scoping"><strong>Plan the next step</strong><span>Bring your current product and the feature you want to add.</span></a></li>
+            <li><a href="/start-a-project?help=plan"><strong>Build a product</strong><span>Bring a rough idea and tell me who it’s for.</span></a></li>
+            <li><a href="/start-a-project?help=debug"><strong>Fix existing code</strong><span>Bring an example of what’s going wrong.</span></a></li>
+            <li><a href="/start-a-project?help=improve"><strong>Improve a product</strong><span>Bring your current product and the feature you want to add.</span></a></li>
           </ul>
-        </section>
-
-        <section class="starting-point section-pad reveal" id="starting-point" aria-labelledby="starting-point-title">
-          <div class="section-heading">
-            <p class="detail-kicker">Start here</p>
-            <h2 id="starting-point-title">What are you trying to move forward?</h2>
-            <p>Choose the closest match and I’ll point you toward a useful first step.</p>
-          </div>
-          <div class="starting-point-panel">
-            <div class="starting-point-options" role="tablist" aria-label="Choose your starting point">
-              <button class="starting-point-option is-active" type="button" role="tab" aria-selected="true" data-starting-point="idea">I have an idea</button>
-              <button class="starting-point-option" type="button" role="tab" aria-selected="false" data-starting-point="broken">Something is broken</button>
-              <button class="starting-point-option" type="button" role="tab" aria-selected="false" data-starting-point="next">We need the next version</button>
-            </div>
-            <div class="starting-point-answer" id="starting-point-answer" role="tabpanel" aria-live="polite">
-              <h3>Turn the idea into a clear first milestone.</h3>
-              <p>We can shape the problem, define the essential workflow, and decide what is worth building first.</p>
-              <a class="quiet-link" href="/start-a-project?help=plan">Start with the context</a>
-              <details class="first-release-sample">
-                <summary>View a sample first-release plan</summary>
-                <dl>
-                  <dt>Goal</dt>
-                  <dd>Let visitors book a session with a local fitness coach from their phone.</dd>
-                  <dt>First release</dt>
-                  <dd>Show available times, let a visitor reserve a slot, and email a confirmation.</dd>
-                  <dt>Later</dt>
-                  <dd>Add online payments, recurring bookings, and accounts.</dd>
-                  <dt>Risk to check</dt>
-                  <dd>Choose one source for availability so two people can’t reserve the same slot.</dd>
-                  <dt>Estimate</dt>
-                  <dd>Set after checking how the coach manages their calendar and sends confirmations.</dd>
-                </dl>
-              </details>
-            </div>
-          </div>
-        </section>
-
-        <section class="capabilities section-pad reveal" id="capabilities" aria-labelledby="capabilities-title">
-          <div class="section-heading">
-            <h2 id="capabilities-title">Build something new. Fix what is stuck. Keep it moving.</h2>
-            <p>From a first version to a stubborn bug, I help turn a digital problem into a working next step.</p>
-          </div>
-          <div class="capability-list">
-            <article class="capability-row">
-              <div>
-                <h3>Build the product.</h3>
-                <p>Mobile apps, web apps, websites, and the interfaces people use every day.</p>
-              </div>
-            </article>
-            <article class="capability-row">
-              <div>
-                <h3>Fix the code.</h3>
-                <p>Debug errors, untangle broken flows, and improve an existing codebase without losing the useful parts.</p>
-              </div>
-            </article>
-            <article class="capability-row">
-              <div>
-                <h3>Connect the pieces.</h3>
-                <p>Integrate APIs, data, services, and automations so the product works as one system.</p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="engagements section-pad reveal" id="engagements" aria-labelledby="engagements-title">
-          <div class="section-heading">
-            <h2 id="engagements-title">Bring me the thing you want to make work.</h2>
-            <p>A clear idea, a broken feature, or a product that needs a stronger next version.</p>
-          </div>
-          <div class="engagement-list">
-            <article class="engagement-row">
-              <div>
-                <h3>New build</h3>
-                <p>Bring a rough idea, sketch, or brief and tell me who it’s for. We’ll work out what the first version of your app or website needs to do.</p>
-              </div>
-              <span class="engagement-meta">Build</span>
-            </article>
-            <article class="engagement-row">
-              <div>
-                <h3>Code rescue</h3>
-                <p>Bring an example of what’s going wrong and what you expected to happen. We’ll start with the bug or workflow that’s blocking you.</p>
-              </div>
-              <span class="engagement-meta">Debug</span>
-            </article>
-            <article class="engagement-row">
-              <div>
-                <h3>Product support</h3>
-                <p>Bring the product you have and the feature or integration you want next. We’ll figure out how it fits into what’s already working.</p>
-              </div>
-              <span class="engagement-meta">Improve</span>
-            </article>
-          </div>
         </section>
 
         <section class="process section-pad reveal" id="process" aria-labelledby="process-title">
           <div class="section-heading">
-            <h2 id="process-title">One clear move at a time.</h2>
-            <p>The work stays focused, reviewable, and connected to the decision that matters next.</p>
+            <h2 id="process-title">How I work.</h2>
+            <p><a href="/process">See the full process</a></p>
           </div>
           <ol class="process-list">
             <li>
@@ -228,41 +131,10 @@
           </ol>
         </section>
 
-        <section class="outcomes section-pad reveal" id="outcomes" aria-labelledby="outcomes-title">
-          <div class="section-heading">
-            <h2 id="outcomes-title">Leave with something the team can use.</h2>
-            <p>Each engagement should make the next conversation easier, inside the team and with the people using the product.</p>
-          </div>
-          <ul class="outcome-list">
-            <li><strong>A shared point of view</strong><span>A clear explanation of the problem, audience, and direction.</span></li>
-            <li><strong>Prioritized decisions</strong><span>A practical order of operations for the next milestone.</span></li>
-            <li><strong>Clear flows and patterns</strong><span>Enough shape for the team to review, test, and keep building.</span></li>
-            <li><strong>A reviewable milestone</strong><span>Something real that makes the next decision easier to see.</span></li>
-          </ul>
-        </section>
-
-        <section class="fit section-pad reveal" id="fit" aria-labelledby="fit-title">
-          <div class="section-heading">
-            <h2 id="fit-title">A good fit starts with a real decision.</h2>
-            <p>The strongest projects begin when a team knows what feels stuck, even if the answer is not clear yet.</p>
-          </div>
-          <div class="fit-layout">
-            <ul class="fit-list">
-              <li>Product direction is unclear or spread across too many opinions.</li>
-              <li>An important workflow feels harder than it should.</li>
-              <li>The team needs a partner who can move from decision to shipped milestone.</li>
-            </ul>
-            <div class="fit-note">
-              <p>Share what exists, what feels stuck, and what needs to become clearer. That is enough to start.</p>
-              <a class="quiet-link" href="/start-a-project">Start with the context</a>
-            </div>
-          </div>
-        </section>
-
         <section class="faq section-pad reveal" id="faq" aria-labelledby="faq-title">
           <div class="section-heading">
-            <h2 id="faq-title">A few practical answers.</h2>
-            <p>Enough context to decide whether a first conversation would be useful.</p>
+            <h2 id="faq-title">Common questions.</h2>
+
           </div>
           <button class="mobile-home-section mobile-faq-toggle" type="button" aria-expanded="false" aria-controls="faq-list">Frequently asked questions</button>
           <div class="faq-list" id="faq-list">
@@ -285,12 +157,7 @@
           </div>
         </section>
 
-        <section class="contact section-pad reveal" id="contact" aria-labelledby="contact-title">
-          <div class="contact-intro">
-            <h2 id="contact-title">Tell me what you are trying to make clearer.</h2>
-            <p>A few lines are enough: what it is, where it stands, and what feels stuck.</p>
-            <p class="response-note">I usually reply within one business day.</p>
-          </div>
+        <div hidden>
           <form class="contact-form" id="contact-form" method="post" data-endpoint="/api/inquiry">
             <fieldset class="inquiry-draft">
               <legend class="sr-only">Project details</legend>
@@ -322,26 +189,29 @@
             </div>
             <p class="form-note full-width inquiry-delivery-note" hidden>I’ll use your email address to reply about this inquiry.</p>
           </form>
-        </section>
-        <div class="mobile-home-section mobile-contact section-pad">
-          <a class="button button-blue" href="/start-a-project">Discuss a project</a>
         </div>
-      </main>
-
-      <div class="closing-track">
-        <section class="closing-mark" aria-label="Yonatan">
-          <div class="closing-mark-meta">
-            <span>From first idea to next release.</span>
-            <span>Built with care.</span>
-          </div>
-          <div class="closing-mark-name" aria-hidden="true">Yonatan.</div>
+        <section class="project-invite section-pad">
+          <div><h2>What are you working on?</h2>
+          <p>Send a few lines about your idea or the bug you’re facing. I usually reply within one business day.</p></div>
+          <a class="button button-blue" href="/start-a-project">Discuss a project</a>
+          <a class="quiet-link quiet-link-light" href="mailto:yonibereket0@gmail.com">Email me</a>
         </section>
-      </div>
+      </main>
 
       <footer class="site-footer section-pad">
         <a class="wordmark" href="/">yonatan<span>.</span></a>
         <div class="footer-links"><a href="/product-development">Product development</a><a href="/product-scoping">Product scoping</a><a href="/work">Work</a><a href="/process">Process</a><a href="/about">About</a><a href="/start-a-project">Contact</a></div>
-        <p>Built with care · <span id="year"></span></p>
+        <p><button class="rover-bot" id="rover-bot" type="button" aria-label="Wave to the robot">
+      <span class="rover-shell" aria-hidden="true">
+        <span class="rover-antenna"><i></i></span>
+        <span class="rover-head"><i></i><b></b></span>
+        <span class="rover-arm rover-arm-left"></span>
+        <span class="rover-arm rover-arm-right"></span>
+        <span class="rover-body"><i></i></span>
+        <span class="rover-leg rover-leg-left"></span>
+        <span class="rover-leg rover-leg-right"></span>
+      </span>
+    </button>Built with care · <span id="year"></span></p>
       </footer>
     </div>
 
@@ -356,18 +226,8 @@
       </div>
     </main>
 
-    <button class="rover-bot" id="rover-bot" type="button" aria-label="Wave to the robot">
-      <span class="rover-shell" aria-hidden="true">
-        <span class="rover-antenna"><i></i></span>
-        <span class="rover-head"><i></i><b></b></span>
-        <span class="rover-arm rover-arm-left"></span>
-        <span class="rover-arm rover-arm-right"></span>
-        <span class="rover-body"><i></i></span>
-        <span class="rover-leg rover-leg-left"></span>
-        <span class="rover-leg rover-leg-right"></span>
-      </span>
-    </button>
 
-    <script src="./script.js?v=32"></script>
+
+    <script src="./script.js?v=33"></script>
   </body>
 </html>

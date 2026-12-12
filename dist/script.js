@@ -19,17 +19,28 @@ if (routeKey === '/') {
     faqToggle.setAttribute('aria-expanded', String(faqToggle.getAttribute('aria-expanded') === 'false'));
   });
 
-  const followMobileSectionLink = () => {
-    if (!mobileLayout.matches) return;
-    if (location.hash === '#process') location.replace('/process');
-    if (location.hash === '#capabilities' || location.hash === '#engagements') {
-      location.replace('#services');
-    }
-  };
-  window.addEventListener('hashchange', followMobileSectionLink);
-  mobileLayout.addEventListener('change', followMobileSectionLink);
-  followMobileSectionLink();
+  function followLegacyLink() {
+    if (['#capabilities', '#engagements', '#starting-point'].includes(location.hash)) location.replace('#services');
+    if (location.hash === '#process' && mobileLayout.matches) location.replace('/process');
+    if (location.hash === '#contact') location.replace('/start-a-project');
+  }
+  window.addEventListener('hashchange', followLegacyLink);
+  followLegacyLink();
 }
+
+const menu = document.querySelector('.nav-toggle');
+const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
+menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
+  }
+});
+mobileLayout.addEventListener('change', closeMenu);
 
 function showInquiryConfirmation(email) {
   if (email) inquiryConfirmation.querySelector('#inquiry-reply-email').textContent = email;
@@ -59,8 +70,18 @@ if (routeKey === '/work' && main) {
     const walkthrough = document.createElement('section');
     walkthrough.className = 'featured-work-walkthrough';
     walkthrough.innerHTML = `
-      <h2>Keep the film and membership together</h2>
-      <p>The wide coastal image gives the viewer a feel for the creator’s work. I placed the membership offer beside it so viewers can see what the creator makes and what joining includes on the same screen.</p>`;
+      <h2>How do you sell access to a film?</h2>
+      <p>A viewer needs to know what the filmmaker makes and what a membership buys. I put the price and duration beside the artwork so viewers can answer both questions before signing in.</p>
+      <div class="case-layout">
+        <div>
+          <h2>Finding a film</h2>
+          <p>I designed one search field for creators, videos and collections. A viewer who remembers a title can search for it directly. Someone who knows the filmmaker can narrow the results to creators.</p>
+          <h2>From desktop to phone</h2>
+          <p>On a phone, I put search above the example creator and stacked the membership details below the artwork. The price stays next to the action it belongs to.</p>
+          <p>Payments in this development version use simulated funds.</p>
+        </div>
+        <figure tabindex="0" aria-label="Scroll the mobile homepage preview"><img src="/assets/streamline-home-mobile.jpg?v=2" alt="Mobile search filters and example creator page" width="621" height="3705" loading="lazy"></figure>
+      </div>`;
     action.before(walkthrough);
     document.title = 'Streamline — Yonatan';
     main.replaceChildren(showcase);
@@ -93,268 +114,12 @@ const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
 const roverBot = document.querySelector('#rover-bot');
-if (roverBot) {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let pointer = null;
-  let suppressClick = false;
-  let scrollFrame = 0;
-  let travelTimer = 0;
-  let walkTimer = 0;
-  let waveTimer = 0;
-  let dodges = 0;
-  let catchUntil = 0;
-  let pointerNear = false;
-  const dodgeDelay = 140;
-  const dodgeDuration = 260;
-
-  function bounds() {
-    const width = window.innerWidth - (roverBot.offsetWidth || 52);
-    const height = window.innerHeight - (roverBot.offsetHeight || 74);
-    const inset = Math.min(18, Math.max(7, window.innerWidth * 0.018));
-    const left = Math.max(0, Math.min(inset, width / 2));
-    const top = Math.max(0, Math.min(inset, height / 2));
-    return { left, top, right: Math.max(left, width - left), bottom: Math.max(top, height - top) };
-  }
-
-  function moveTo(x, y, flip = 1, rotation = 0) {
-    const { left, top, right, bottom } = bounds();
-    roverBot.style.setProperty('--rover-x', Math.max(left, Math.min(right, x)) + 'px');
-    roverBot.style.setProperty('--rover-y', Math.max(top, Math.min(bottom, y)) + 'px');
-    roverBot.style.setProperty('--rover-flip', String(flip));
-    roverBot.style.setProperty('--rover-rotation', rotation + 'deg');
-  }
-
-  function currentPosition() {
-    const transform = new DOMMatrixReadOnly(getComputedStyle(roverBot).transform);
-    return { x: transform.m41, y: transform.m42, flip: transform.a < 0 ? -1 : 1 };
-  }
-
-  function placeOnScrollRoute() {
-    const { left, top, right, bottom } = bounds();
-    const width = right - left;
-    const height = bottom - top;
-    const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.max(0, Math.min(1, window.scrollY / scrollRange));
-
-    if (progress < 0.24) moveTo(left, bottom - height * progress / 0.24, 1, -8);
-    else if (progress < 0.5) moveTo(left + width * (progress - 0.24) / 0.26, top);
-    else if (progress < 0.76) moveTo(right, top + height * (progress - 0.5) / 0.26, -1, 8);
-    else moveTo(right - width * (progress - 0.76) / 0.24, bottom, -1);
-  }
-
-  function stopTravel() {
-    window.clearTimeout(travelTimer);
-    window.clearTimeout(walkTimer);
-    travelTimer = 0;
-    roverBot.classList.remove('is-roaming', 'is-walking', 'is-dodging', 'is-startled');
-  }
-
-  function chooseDestination(drop, origin) {
-    const { left, top, right, bottom } = bounds();
-    const width = right - left;
-    const height = bottom - top;
-    const perimeter = 2 * (width + height);
-    const minimum = Math.min(120, Math.hypot(width, height) / 4);
-    const offset = Math.random() * perimeter;
-    let best = drop;
-    let bestDistance = 0;
-
-    for (let index = 0; index < 16; index += 1) {
-      const step = (offset + index * perimeter / 16) % perimeter;
-      let spot;
-      if (step < width) spot = { x: left + step, y: top };
-      else if (step < width + height) spot = { x: right, y: top + step - width };
-      else if (step < 2 * width + height) spot = { x: right - (step - width - height), y: bottom };
-      else if (perimeter > 0) spot = { x: left, y: bottom - (step - 2 * width - height) };
-      else return drop;
-
-      const distance = Math.min(Math.hypot(spot.x - drop.x, spot.y - drop.y), Math.hypot(spot.x - origin.x, spot.y - origin.y));
-      if (distance >= minimum) return spot;
-      if (distance > bestDistance) {
-        best = spot;
-        bestDistance = distance;
-      }
-    }
-    return best;
-  }
-
-  function walkAfterDrop(origin) {
-    if (reducedMotion.matches) return;
-    travelTimer = window.setTimeout(() => {
-      const drop = currentPosition();
-      const destination = chooseDestination(drop, origin);
-      const distance = Math.hypot(destination.x - drop.x, destination.y - drop.y);
-      const duration = Math.max(1300, Math.min(4200, distance * 5));
-      roverBot.style.setProperty('--rover-travel-time', duration + 'ms');
-      roverBot.classList.add('is-roaming', 'is-walking');
-      moveTo(destination.x, destination.y, destination.x < drop.x ? -1 : 1);
-      travelTimer = window.setTimeout(stopTravel, duration);
-    }, 400);
-  }
-
-  function holdCurrentPosition() {
-    const position = currentPosition();
-    stopTravel();
-    roverBot.classList.add('is-positioning');
-    moveTo(position.x, position.y, position.flip);
-    // Commit the current position before re-enabling transitions.
-    getComputedStyle(roverBot).transform;
-    roverBot.classList.remove('is-positioning');
-    return position;
-  }
-
-  function dodgeDestination(origin, x, y) {
-    const { left, top, right, bottom } = bounds();
-    const centerX = origin.x + roverBot.offsetWidth / 2;
-    const centerY = origin.y + roverBot.offsetHeight / 2;
-    const away = Math.atan2(centerY - y, centerX - x);
-    let best = origin;
-    let bestScore = -Infinity;
-
-    for (let index = 0; index < 8; index += 1) {
-      const angle = away + index * Math.PI / 4;
-      const spotX = Math.max(left, Math.min(right, origin.x + 90 * Math.cos(angle)));
-      const spotY = Math.max(top, Math.min(bottom, origin.y + 90 * Math.sin(angle)));
-      if (Math.hypot(spotX - origin.x, spotY - origin.y) < 12) continue;
-      const separation = Math.hypot(centerX + spotX - origin.x - x, centerY + spotY - origin.y - y);
-      if (separation > bestScore) {
-        best = { x: spotX, y: spotY };
-        bestScore = separation;
-      }
-    }
-    return best;
-  }
-
-  function tryDodge(event) {
-    if (reducedMotion.matches || pointer || travelTimer || performance.now() < catchUntil) return false;
-    const origin = currentPosition();
-    const destination = dodgeDestination(origin, event.clientX, event.clientY);
-    if (Math.hypot(destination.x - origin.x, destination.y - origin.y) < 12) return false;
-
-    holdCurrentPosition();
-    dodges += 1;
-    if (dodges === 2) {
-      dodges = 0;
-      catchUntil = performance.now() + dodgeDelay + dodgeDuration + 2000;
-    }
-    roverBot.classList.add('is-startled');
-    travelTimer = window.setTimeout(() => {
-      roverBot.classList.add('is-dodging', 'is-walking');
-      moveTo(destination.x, destination.y, destination.x < origin.x ? -1 : 1);
-      travelTimer = window.setTimeout(stopTravel, dodgeDuration);
-    }, dodgeDelay);
-    return true;
-  }
-
-  window.addEventListener('pointermove', (event) => {
-    if (reducedMotion.matches || !event.isPrimary || event.buttons || event.pointerType === 'touch' || !roverBot.offsetWidth) return;
-    const rect = roverBot.getBoundingClientRect();
-    const dx = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right);
-    const dy = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
-    const near = Math.hypot(dx, dy) <= 50;
-    const entered = near && !pointerNear;
-    pointerNear = near;
-    if (entered && !roverBot.matches(':focus-visible')) tryDodge(event);
-  }, { passive: true });
-
-  roverBot.addEventListener('pointerdown', (event) => {
-    if (pointer || !event.isPrimary || event.button !== 0) return;
-    if (roverBot.classList.contains('is-startled') || tryDodge(event)) {
-      suppressClick = true;
-      event.preventDefault();
-      return;
-    }
-    if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
-    scrollFrame = 0;
-    const origin = holdCurrentPosition();
-    dodges = 0;
-    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, origin, moved: false };
-    suppressClick = false;
-    roverBot.classList.add('is-held');
-    roverBot.setPointerCapture(event.pointerId);
-  });
-
-  function dragRover(event) {
-    if (pointer?.id !== event.pointerId) return;
-    const dx = event.clientX - pointer.x;
-    const dy = event.clientY - pointer.y;
-    if (!pointer.moved && Math.hypot(dx, dy) < 6) return;
-    pointer.moved = true;
-    roverBot.classList.add('is-dragging');
-    moveTo(pointer.origin.x + dx, pointer.origin.y + dy, pointer.origin.flip);
-  }
-
-  roverBot.addEventListener('pointermove', dragRover);
-
-  function releaseRover(event) {
-    if (pointer?.id !== event.pointerId) return;
-    if (event.type === 'pointerup') dragRover(event);
-    const { moved, origin } = pointer;
-    pointer = null;
-    roverBot.classList.remove('is-held', 'is-dragging');
-    suppressClick = moved || event.type !== 'pointerup';
-    if (roverBot.hasPointerCapture(event.pointerId)) roverBot.releasePointerCapture(event.pointerId);
-    if (moved && event.type === 'pointerup') walkAfterDrop(origin);
-  }
-
-  roverBot.addEventListener('pointerup', releaseRover);
-  roverBot.addEventListener('pointercancel', releaseRover);
-  roverBot.addEventListener('lostpointercapture', releaseRover);
-  roverBot.addEventListener('click', (event) => {
-    if (event.detail !== 0 && suppressClick) return;
-    window.clearTimeout(waveTimer);
-    roverBot.classList.remove('is-waving');
-    void roverBot.offsetWidth;
-    roverBot.classList.add('is-waving');
-    waveTimer = window.setTimeout(() => roverBot.classList.remove('is-waving'), 640);
-  });
-
-  window.addEventListener('scroll', () => {
-    if (pointer || travelTimer || scrollFrame) return;
-    scrollFrame = window.requestAnimationFrame(() => {
-      scrollFrame = 0;
-      if (pointer || travelTimer) return;
-      placeOnScrollRoute();
-      if (reducedMotion.matches) return;
-      roverBot.classList.add('is-walking');
-      window.clearTimeout(walkTimer);
-      walkTimer = window.setTimeout(() => roverBot.classList.remove('is-walking'), 260);
-    });
-  }, { passive: true });
-
-  window.addEventListener('resize', holdCurrentPosition);
-  reducedMotion.addEventListener('change', () => {
-    if (!reducedMotion.matches) return;
-    if (travelTimer) holdCurrentPosition();
-    dodges = 0;
-    catchUntil = 0;
-    pointerNear = false;
-  });
-
-  roverBot.classList.add('is-positioning');
-  placeOnScrollRoute();
-  getComputedStyle(roverBot).transform;
-  roverBot.classList.remove('is-positioning');
-}
-
-const startingPointData = {
-  idea: { title: 'Turn the idea into a clear first milestone.', copy: 'We can shape the problem, define the essential workflow, and decide what is worth building first.', example: 'plan' },
-  broken: { title: 'Find the stuck point and make it work again.', copy: 'We can review the existing flow or code, isolate the problem, and agree the smallest useful fix.', example: 'debug' },
-  next: { title: 'Move a working product into its next version.', copy: 'We can prioritize the next release, connect the needed pieces, and ship a milestone the team can review.', example: 'improve' }
-};
-const startingPointAnswer = document.querySelector('#starting-point-answer');
-document.querySelectorAll('.starting-point-option').forEach((option) => option.addEventListener('click', () => {
-  const data = startingPointData[option.dataset.startingPoint];
-  document.querySelectorAll('.starting-point-option').forEach((item) => { item.classList.remove('is-active'); item.setAttribute('aria-selected', 'false'); });
-  option.classList.add('is-active'); option.setAttribute('aria-selected', 'true');
-  if (startingPointAnswer) {
-    startingPointAnswer.querySelector('h3').textContent = data.title;
-    startingPointAnswer.querySelector('p').textContent = data.copy;
-    startingPointAnswer.querySelector('.quiet-link').href = `/start-a-project?help=${data.example}`;
-    startingPointAnswer.querySelector('.first-release-sample').hidden = option.dataset.startingPoint !== 'idea';
-  }
-  applyInquiryExample(data.example);
-}));
+let waveTimer;
+roverBot.addEventListener('click', () => {
+  clearTimeout(waveTimer);
+  roverBot.classList.add('is-waving');
+  waveTimer = setTimeout(() => roverBot.classList.remove('is-waving'), 640);
+});
 
 const studioScene = document.querySelector('#studio-scene');
 const studioState = {
@@ -407,50 +172,8 @@ if ('IntersectionObserver' in window) {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 }
 
-const closingTrack = document.querySelector('.closing-track');
-const closingMark = closingTrack?.querySelector('.closing-mark');
-if (closingMark && routeKey !== '/inquiry-sent') {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const canAnimateClosing = () => !mobileLayout.matches && !reducedMotion.matches;
-  let closingFrame = 0;
-
-  const ramp = (value, start, end) => {
-    const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
-    return t * t * (3 - 2 * t);
-  };
-
-  const updateClosingMark = () => {
-    closingFrame = 0;
-    if (!canAnimateClosing()) return;
-    const track = closingTrack.getBoundingClientRect();
-    const travel = track.height - closingMark.offsetHeight;
-    if (travel <= 0) return;
-
-    const progress = -track.top / travel;
-    const build = ramp(progress, -0.5, 0.42);
-    const hit = ramp(progress, 0.42, 0.58);
-    const settle = ramp(progress, 0.58, 0.88);
-    closingMark.style.setProperty('--closing-bloom-opacity', (0.3 + 0.35 * build + 0.35 * hit - 0.19 * settle).toFixed(3));
-    closingMark.style.setProperty('--closing-bloom-scale', (0.56 + 0.48 * build + 0.46 * hit - 0.16 * settle).toFixed(3));
-    closingMark.style.setProperty('--closing-name-scale', (0.89 + 0.11 * build + 0.15 * hit - 0.15 * settle).toFixed(3));
-  };
-  const queueClosingMark = () => {
-    if (canAnimateClosing() && !closingFrame) closingFrame = requestAnimationFrame(updateClosingMark);
-  };
-  const syncClosingMotion = () => {
-    closingTrack.classList.toggle('has-closing-motion', canAnimateClosing());
-    queueClosingMark();
-  };
-  window.addEventListener('scroll', queueClosingMark, { passive: true });
-  window.addEventListener('resize', queueClosingMark);
-  window.addEventListener('load', queueClosingMark, { once: true });
-  reducedMotion.addEventListener('change', syncClosingMotion);
-  mobileLayout.addEventListener('change', syncClosingMotion);
-  syncClosingMotion();
-}
-
 const inquiryExamples = new Map([
-  ['plan', 'I have an app idea and need help deciding what to build first.'],
+  ['plan', 'I have a website or app idea and need help deciding what to build first.'],
   ['debug', 'My app has a bug and I need help finding and fixing it.'],
   ['improve', 'I have an app and want help making the next version better.']
 ]);
