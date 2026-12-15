@@ -71,7 +71,7 @@ const geo=new T.BufferGeometry()
 for(const [name,data] of Object.entries({position:pos,normal:norm,offset,finish}))geo.setAttribute(name,new T.Float32BufferAttribute(data,3))
 geo.setIndex(idx);group.add(new T.Mesh(geo,material))
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let x=0,y=0,tx=0,ty=0,drag,frame,paused=false,visible=true
+let x=0,y=0,tx=0,ty=0,drag,frame,paused=false,visible=true,vx=0,vy=0,lastT=0,moveT=0
 const end=document.querySelector('.return')
 let closing=false
 function size(){
@@ -81,18 +81,33 @@ function size(){
 function draw(time=0){
  frame=0
  const live=!reduced.matches&&!paused
+ const dt=Math.min(50,lastT?time-lastT:16);lastT=time
+ let spinning=false
+ if(!drag&&(Math.abs(vx)>.00004||Math.abs(vy)>.00004)){
+  tx+=vx*dt;ty+=vy*dt
+  const k=Math.pow(.05,dt/1000);vx*=k;vy*=k
+  spinning=true
+ }
  x+=(tx-x)*(live?.105:1);y+=(ty-y)*(live?.105:1)
  const scroll=!live?0:closing?T.MathUtils.smoothstep(end.getBoundingClientRect().top/innerHeight,.27,1):Math.min(1,scrollY/stage.parentElement.clientHeight)
  spread.value=scroll*scroll*2.8
  group.rotation.set(.17+y+(live?.09*sin(time*.00062):0)+scroll*.75,-.24+x+(live?.14*sin(time*.00042):0),-.32+scroll*.42)
  group.position.y=.21+(live?.055*sin(time*.001):0)
  renderer.render(scene,camera)
- if(live&&visible)frame=requestAnimationFrame(draw)
+ if((live||spinning)&&visible)frame=requestAnimationFrame(draw);else lastT=0
 }
 function request(){if(!frame)frame=requestAnimationFrame(draw)}
-stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,tx,ty]})
-stage.onpointermove=e=>{if(drag){tx=drag[2]+(e.clientX-drag[0])*.009;ty=drag[3]+(e.clientY-drag[1])*.009;request()}}
-stage.onlostpointercapture=()=>drag=null
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,tx,ty];vx=vy=0;moveT=e.timeStamp})
+stage.onpointermove=e=>{if(drag){
+ const nx=drag[2]+(e.clientX-drag[0])*.009,ny=drag[3]+(e.clientY-drag[1])*.009,d=Math.max(1,e.timeStamp-moveT)
+ vx=vx*.5+((nx-tx)/d)*.5;vy=vy*.5+((ny-ty)/d)*.5;moveT=e.timeStamp
+ tx=nx;ty=ny;request()}}
+stage.onlostpointercapture=e=>{
+ drag=null
+ if(e.timeStamp-moveT>90)vx=vy=0
+ const m=.012;vx=Math.max(-m,Math.min(m,vx));vy=Math.max(-m,Math.min(m,vy))
+ request()
+}
 stage.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();tx+=.22*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));ty+=.22*((e.key==='ArrowDown')-(e.key==='ArrowUp'));request()}}
 control.onclick=()=>{paused=!paused;control.setAttribute('aria-pressed',String(paused));control.querySelector('span').textContent=paused?'Resume':'Pause';request()}
 control.title='Pause or resume automatic motion';control.setAttribute('aria-label',control.title)
