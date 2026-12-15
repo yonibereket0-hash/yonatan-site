@@ -278,3 +278,44 @@ em{font-family:Instrument,'Times New Roman',serif;font-weight:400;font-size:1.12
  .home-page .process-list li{padding-top:18px}
  .home-page .process-list li:before{font-size:56px;padding-bottom:8px}
 }
+
+/* Showroom polish: spotlight, tilt, guided tour, sliding tabs */
+.showroom{--mx:65%;--my:26%;--glow:.0}
+.showroom::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,176,128,calc(.34*var(--glow))),transparent 65%);transition:opacity .4s}
+.showroom::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 0,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 0,transparent 75%)}
+.showroom .studio-scene{z-index:1;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.showroom.is-tracking .studio-scene{transition:transform .08s linear}
+.showroom .macbook-device,.showroom .iphone-device{filter:drop-shadow(0 28px 34px rgba(8,3,1,.45))}
+.showroom .iphone-device{animation:phoneFloat 7s ease-in-out infinite}
+@keyframes phoneFloat{50%{translate:0 -6px}}
+.showroom .device-preview{scroll-behavior:auto;overscroll-behavior:contain}
+.hotspot{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;border-radius:99px;background:rgba(20,14,11,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,190,150,.35);color:#ffe6d6;font-size:12px;font-weight:650;letter-spacing:.01em;pointer-events:none;white-space:nowrap;transition:opacity .5s,transform .5s}
+.hotspot i{position:relative;width:8px;height:8px;border-radius:50%;background:#ff9365}
+.hotspot i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid #ff9365;animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.7);opacity:0}}
+.hotspot.desk{left:7%;bottom:9%}
+.showroom.touched .hotspot{opacity:0;transform:translateY(6px)}
+.tour-btn{position:absolute;z-index:3;right:14px;top:14px;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;border:1px solid rgba(255,190,150,.35);background:rgba(20,14,11,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#ffe6d6;font:650 12px/1 inherit;font-family:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.tour-btn:hover{background:rgba(255,147,101,.25);border-color:#ff9365}
+.tour-btn:focus-visible{outline:2px solid #ff9365;outline-offset:2px}
+.tour-btn svg{width:10px;height:10px;fill:currentColor}
+.progress{position:absolute;z-index:3;left:50%;bottom:12px;width:min(160px,40%);height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;transform:translateX(-50%)}
+.progress b{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff9365,#ffd0a8);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.views{position:relative}
+.home-page .views button{border-bottom-color:transparent!important;transition:color .25s}
+.home-page .views [aria-pressed=true]{color:#fff}
+.views .ink{position:absolute;left:0;bottom:0;height:2px;width:var(--w,0);background:var(--orange,#e35116);transform:translateX(var(--x,0));transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1);pointer-events:none;border-radius:2px}
+.featured-work-figure figcaption{transition:opacity .25s,transform .25s}
+.featured-work-figure figcaption.swap{opacity:0;transform:translateY(4px)}
+.featured-work-link::after{content:"→";margin-left:8px;display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.featured-work-link:hover::after,.featured-work-link:focus-visible::after{transform:translateX(6px)}
+@media(max-width:820px){
+ .showroom .studio-scene{transform:none!important}
+ .hotspot.desk{display:none}
+ .tour-btn{top:10px;right:10px;padding:7px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .showroom .iphone-device{animation:none}
+ .showroom .studio-scene{transition:none;transform:none!important}
+ .hotspot i::after{animation:none}
+}
