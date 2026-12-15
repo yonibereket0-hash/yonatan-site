@@ -97,14 +97,15 @@ if (routeKey === '/start-a-project' && main && inquiryForm) {
   main.innerHTML = `
     <section class="route-inquiry section-pad" aria-labelledby="inquiry-title">
       <div class="route-inquiry-intro">
+        <p class="inquiry-status"><i></i>Open to new projects · replies within one business day</p>
         <h1 id="inquiry-title">Tell me what you want to build or fix.</h1>
+        <p class="inquiry-lede">A sentence or two is enough. I’ll let you know if I can help and suggest a next step.</p>
         <ul class="direct-contact-links" aria-label="Contact Yonatan directly">
-          <li><a href="mailto:yonibereket0@gmail.com">Email <span>yonibereket0@gmail.com</span></a></li>
-          <li><a href="tel:+251900469206">Call <span>+251 900 469 206</span></a></li>
-          <li><a href="https://wa.me/251900469206">Message me on WhatsApp</a></li>
+          <li><a href="mailto:yonibereket0@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><b>Email</b><span>yonibereket0@gmail.com</span><em aria-hidden="true">↗</em></a></li>
+          <li><a href="tel:+251900469206"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><b>Call</b><span>+251 900 469 206</span><em aria-hidden="true">↗</em></a></li>
+          <li><a href="https://wa.me/251900469206"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a4 4 0 0 1-1.8-1.8l.8-.8-1-2z"/></svg><b>WhatsApp</b><span>Message me directly</span><em aria-hidden="true">↗</em></a></li>
         </ul>
-        <p>If you prefer the form, a sentence or two is enough to get started.</p>
-        <p class="response-note">I usually reply within one business day. I’ll let you know if I can help and suggest a next step.</p>
+        <p class="inquiry-or"><span>or use the form</span></p>
       </div>
     </section>`;
   main.querySelector('.route-inquiry').append(inquiryForm);
