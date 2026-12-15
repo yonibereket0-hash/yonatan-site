@@ -325,3 +325,34 @@ if (inquiryForm?.isConnected && routeKey !== '/inquiry-sent') {
     runInquiryAction('start', fields);
   });
 }
+
+// Inquiry composer: boxed textarea, live counter, auto-grow, selected example chip
+(() => {
+  const ta = document.querySelector('#inq-message');
+  if (!ta || !ta.isConnected) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'composer';
+  ta.before(wrap);
+  wrap.append(ta);
+  const foot = document.createElement('div');
+  foot.className = 'composer-foot';
+  foot.setAttribute('aria-hidden', 'true');
+  foot.innerHTML = '<span>A sentence or two is plenty.</span><span><b><i></i></b><span class="count"></span></span>';
+  wrap.append(foot);
+  const max = Number(ta.maxLength) || 3000;
+  const chips = [...document.querySelectorAll('[data-inquiry-example]')];
+  const icons = { plan: '✦', debug: '⚙', improve: '↗' };
+  chips.forEach((c) => { c.dataset.icon = icons[c.dataset.inquiryExample] || '•'; c.setAttribute('aria-pressed', 'false'); });
+  const sync = () => {
+    const n = ta.value.length;
+    foot.querySelector('.count').textContent = `${n} / ${max}`;
+    foot.style.setProperty('--used', Math.min(1, n / max));
+    foot.classList.toggle('near', n > max * 0.9);
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(Math.max(ta.scrollHeight, 168), 420) + 'px';
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(!!ta.value && ta.value === inquiryExamples.get(c.dataset.inquiryExample))));
+  };
+  ta.addEventListener('input', sync);
+  chips.forEach((c) => c.addEventListener('click', () => requestAnimationFrame(sync)));
+  sync();
+})();
