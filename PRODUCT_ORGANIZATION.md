@@ -13,6 +13,7 @@ Start with the [README](README.md) for local preview and deployment setup, [PROD
 | Detail-page content, routing, browser interactions, and inquiry form state | [dist/script.js](dist/script.js) |
 | Showcase image and other static assets | [dist/assets/](dist/assets/) |
 | Inquiry verification and forwarding on Vercel | [dist/api/inquiry.mjs](dist/api/inquiry.mjs) |
+| Daily keep-alive for the free Upstash and Supabase services | [dist/api/keepalive.mjs](dist/api/keepalive.mjs) and [supabase/keepalive.sql](supabase/keepalive.sql) |
 | Optional Supabase hook for sending verification emails through Brevo | [supabase/functions/send-inquiry-code/index.ts](supabase/functions/send-inquiry-code/index.ts) |
 | Vercel route rewrites | [dist/vercel.json](dist/vercel.json) |
 | Local preview | [server.js](server.js) and [start-local.cmd](start-local.cmd) |

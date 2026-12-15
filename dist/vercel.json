@@ -8,5 +8,8 @@
     { "source": "/product-scoping", "destination": "/index.html" },
     { "source": "/start-a-project", "destination": "/index.html" },
     { "source": "/work", "destination": "/index.html" }
+  ],
+  "crons": [
+    { "path": "/api/keepalive", "schedule": "0 6 * * *" }
   ]
 }
