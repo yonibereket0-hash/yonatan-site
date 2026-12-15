@@ -112,12 +112,6 @@ if (routeKey === '/start-a-project' && main && inquiryForm) {
   main.querySelector('.route-inquiry').append(inquiryForm);
 }
 
-// Assemble the email link at runtime so the address is not plain text in the markup
-document.querySelectorAll('[data-mail]').forEach((link) => {
-  const [user, host] = link.dataset.mail.split('|');
-  link.href = `mailto:${user}@${host}`;
-});
-
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
