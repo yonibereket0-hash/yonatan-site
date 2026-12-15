@@ -89,6 +89,7 @@ if (routeKey === '/work' && main) {
 }
 if (route && main) {
   document.title = `${route[0]} — Yonatan`;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', route[2]);
   main.innerHTML = `<section class="detail-hero section-pad"><p class="detail-kicker">${route[0]}</p><h1>${route[1]}</h1><p>${route[2]}</p><a class="button button-blue" href="/start-a-project">Discuss a project</a></section><section class="detail-body section-pad"><div class="detail-list">${route[3].map((item, index) => `<article class="detail-row" id="detail-${index + 1}"><span>${String(index + 1).padStart(2, '0')}</span><div><h2>${item[0]}</h2><p>${item[1]}</p></div></article>`).join('')}</div><aside class="page-toc"><strong>On this page</strong>${route[3].map((item, index) => `<a href="#detail-${index + 1}">${item[0]}</a>`).join('')}</aside></section>`;
 }
 
@@ -110,6 +111,12 @@ if (routeKey === '/start-a-project' && main && inquiryForm) {
     </section>`;
   main.querySelector('.route-inquiry').append(inquiryForm);
 }
+
+// Assemble the email link at runtime so the address is not plain text in the markup
+document.querySelectorAll('[data-mail]').forEach((link) => {
+  const [user, host] = link.dataset.mail.split('|');
+  link.href = `mailto:${user}@${host}`;
+});
 
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();

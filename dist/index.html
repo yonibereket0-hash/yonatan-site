@@ -24,6 +24,8 @@
         "@type": "ProfessionalService",
         "name": "Yonatan",
         "description": "Mobile apps, web apps, websites, debugging, and product development.",
+        "email": "yonibereket0@gmail.com",
+        "founder": { "@type": "Person", "name": "Yonatan" },
         "serviceType": ["Mobile app development", "Web app development", "Website development", "Debugging and code improvement"]
       }
     </script>
@@ -42,7 +44,7 @@
           <a href="/process">Process</a>
           <a href="/about">About</a>
         </nav>
-        <a class="header-cta" href="/start-a-project">Let’s talk <span>↗</span></a>
+        <a class="header-cta" href="/start-a-project">Discuss a project <span>↗</span></a>
       </header>
 
       <main id="main-content">
@@ -55,7 +57,7 @@
     <div class="actions"><a class="start" href="/start-a-project">Discuss a project <span>↗</span></a><a href="#featured-work">See my work <span>↓</span></a></div>
   </div>
   <div class="sculpture">
-    <div class="model" tabindex="0" role="group" aria-label="Interlocking metal sculpture. Drag or use arrow keys to rotate."><img src="/assets/loop.webp" alt=""></div>
+    <div class="model" tabindex="0" role="group" aria-label="Interlocking metal sculpture. Drag or use arrow keys to rotate."><img src="/assets/loop.webp" alt="" fetchpriority="high" decoding="async"></div>
   </div>
   <div class="rail"><a href="#featured-work"><b>↓</b> Scroll to explore</a><span class="rule"></span><span class="drag-label">Drag to rotate</span><button class="rotate" aria-pressed="false"><span>Pause</span></button></div>
 </section>
@@ -69,16 +71,16 @@
           </div>
           <div class="views" role="group" aria-label="Project previews"><button aria-pressed="true">Overview</button><button aria-pressed="false">Membership</button><button aria-pressed="false">Desktop</button><button aria-pressed="false">Mobile</button></div><figure class="featured-work-figure"><div class="showroom"><div class="studio-scene" data-scene="build"><div class="pair">
                 <div class="macbook-device">
-                  <img class="device-frame" src="/assets/macbook-pro-m6-frame.webp" width="1200" height="1005" alt="" />
+                  <img class="device-frame" src="/assets/macbook-pro-m6-frame.webp" width="1200" height="1005" loading="lazy" decoding="async" alt="" />
                     <div class="macbook-screen">
                       <div class="macbook-streamline device-preview" tabindex="0" role="region" aria-label="Scroll Streamlane’s desktop homepage preview">
-                        <img src="/assets/streamline-home-desktop.jpg?v=cinema1" width="1440" height="2106" draggable="false" alt="Creator video discovery, Miro Vale’s example membership and information for creators" />
+                        <img src="/assets/streamline-home-desktop.jpg?v=cinema1" width="1440" height="2106" loading="lazy" decoding="async" draggable="false" alt="Creator video discovery, Miro Vale’s example membership and information for creators" />
                       </div>
                       </div></div><div class="iphone-device">
-                  <img class="device-frame" src="/assets/iphone-18-pro-max-frame.webp" width="600" height="1199" alt="" />
+                  <img class="device-frame" src="/assets/iphone-18-pro-max-frame.webp" width="600" height="1199" loading="lazy" decoding="async" alt="" />
                   <div class="iphone-screen"><div class="phone-topline"><span>9:41</span><span aria-hidden="true" class="phone-battery"></span></div>
                     <div class="iphone-streamline device-preview" tabindex="0" role="region" aria-label="Scroll Streamlane’s mobile homepage preview">
-                        <img src="/assets/streamline-home-mobile.jpg?v=cinema1" width="621" height="3828" draggable="false" alt="Creator video discovery, Miro Vale’s example membership and information for creators" />
+                        <img src="/assets/streamline-home-mobile.jpg?v=cinema1" width="621" height="3828" loading="lazy" decoding="async" draggable="false" alt="Creator video discovery, Miro Vale’s example membership and information for creators" />
                       </div>
                     <div class="phone-nav" aria-hidden="true"><span></span></div></div>
                 </div>
@@ -86,9 +88,9 @@
               </div></div><div class="shot" hidden>
             <picture>
               <source media="(max-width: 720px)" srcset="/assets/streamline-membership-mobile.jpg" width="561" height="609">
-              <img src="/assets/streamline-coastal-preview.jpg?v=cinema1" alt="Miro Vale’s example Cine Club membership costs $8 for 30 days." width="1920" height="300">
+              <img src="/assets/streamline-coastal-preview.jpg?v=cinema1" loading="lazy" decoding="async" alt="Miro Vale’s example Cine Club membership costs $8 for 30 days." width="1920" height="300">
             </picture>
-            </div><figcaption aria-live="polite">Scroll inside either screen to explore Streamlane.</figcaption>
+            </div><p class="sr-only">Streamlane is a video platform for independent creators. Its homepage combines one search field for creators, videos and collections with creator pages and an example membership that shows the price and access period together. The same layout works on desktop and phone. Payments in this development version use simulated funds.</p><figcaption aria-live="polite">Scroll inside either screen to explore Streamlane.</figcaption>
           </figure>
           <a class="quiet-link featured-work-link" href="/work">Read the case study</a>
           <a class="quiet-link featured-work-link featured-work-live" href="https://streamlane-nine.vercel.app" target="_blank" rel="noopener">Try the live beta</a>
@@ -235,5 +237,5 @@
 
 
     <script src="./script.js?v=37"></script>
-  <script type="module" src="/studio.js?v=cinema6"></script></body>
+  <script type="module" src="/studio.js?v=cinema7"></script></body>
 </html>

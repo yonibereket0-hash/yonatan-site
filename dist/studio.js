@@ -1,10 +1,12 @@
 const $=selector=>document.querySelector(selector)
 if($('.model')){
- import('./loop.js?v=4').catch(()=>{
+ const start=()=>import('./loop.js?v=4').catch(()=>{
   $('.rotate').hidden=true;$('.drag-label').hidden=true
   $('.model').removeAttribute('tabindex')
   $('.model').removeAttribute('aria-label')
  })
+ const later=()=>(window.requestIdleCallback||setTimeout)(start)
+ document.readyState==='complete'?later():addEventListener('load',later,{once:true})
  document.querySelectorAll('.offers details').forEach((item,i)=>item.addEventListener('toggle',()=>{
   if(item.open)$('.demo').dataset.view=i
  }))
