@@ -34,6 +34,12 @@ Inquiries expire 20 minutes after the initial request. The API permits five gues
 
 On Preview, submit an inquiry from an inbox you control. Confirm the verification email arrives and that the destination inbox receives nothing until you enter the code. Verify that it receives one inquiry and that Reply addresses the visitor's inbox. Repeat after production deployment.
 
+## Keeping the free databases active
+
+Free Upstash Redis databases are archived, and free Supabase projects are paused, after a period without activity. If either stops, the inquiry form stops working. `dist/api/keepalive.mjs` runs once a day as a Vercel cron job (see `crons` in `dist/vercel.json`). It writes one small key to Redis and calls a one-line SQL function in Supabase.
+
+Run [supabase/keepalive.sql](supabase/keepalive.sql) once in the Yonatan Supabase project's SQL Editor to create that function. Optionally set `CRON_SECRET` in Vercel so only Vercel's scheduler can call the endpoint. Check the job under **Settings → Cron Jobs** in the Vercel project; it responds 200 when both services answered.
+
 ## Supabase Auth setup
 
 1. Create a separate Yonatan project and enable email confirmation. Set the email OTP length to eight digits, expiry to 20 minutes, and minimum resend interval to 60 seconds. [Supabase Auth setup](https://supabase.com/docs/guides/auth/auth-email-passwordless)
