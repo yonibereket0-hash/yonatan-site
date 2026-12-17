@@ -1,6 +1,6 @@
 # Yonatan site project map
 
-Use this checkout (`github-yonatan-site`) as the working directory. It tracks the [Yonatan site on GitHub](https://github.com/yonibereket0-hash/yonatan-site). Its parent folder is a local container. The Streamline showcase uses assets in this repository. Streamline's application code lives in its [own repository](https://github.com/yonibereket0-hash/streamline).
+Use this checkout (`github-yonatan-site`) as the working directory. It tracks the [Yonatan site on GitHub](https://github.com/yonibereket0-hash/yonatan-site). Its parent folder is a local container. The Streamlane showcase uses assets in this repository. Streamlane's application code lives in its [own repository](https://github.com/yonibereket0-hash/streamline).
 
 Start with the [README](README.md) for local preview and deployment setup, [PRODUCT.md](PRODUCT.md) for product decisions, and [DESIGN.md](DESIGN.md) for visual and interaction direction.
 
@@ -8,7 +8,7 @@ Start with the [README](README.md) for local preview and deployment setup, [PROD
 
 | Area | Source |
 | --- | --- |
-| Homepage, Streamline showcase, inquiry form, and confirmation markup | [dist/index.html](dist/index.html) |
+| Homepage, Streamlane showcase, inquiry form, and confirmation markup | [dist/index.html](dist/index.html) |
 | Styles, responsive layout, and motion | [dist/styles.css](dist/styles.css) |
 | Detail-page content, routing, browser interactions, and inquiry form state | [dist/script.js](dist/script.js) |
 | Showcase image and other static assets | [dist/assets/](dist/assets/) |
@@ -26,7 +26,7 @@ The files in `dist/` are hand-edited source and are served directly. There is no
 | Route | Purpose |
 | --- | --- |
 | `/` | Homepage, featured work, and service overview |
-| `/work` | Featured work and the Streamline showcase |
+| `/work` | Featured work and the Streamlane showcase |
 | `/product-scoping`, `/product-development` | Service details |
 | `/process`, `/about` | Working process and background |
 | `/start-a-project` | Project inquiry |

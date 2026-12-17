@@ -56,3 +56,13 @@ Run [supabase/keepalive.sql](supabase/keepalive.sql) once in the Yonatan Supabas
 ```
 
 If Brevo SMTP rejects the relay credentials, the `send-inquiry-code` Supabase Edge Function can send the code using Brevo's transactional API. Deploy that function to the dedicated Yonatan Supabase project and set `SEND_EMAIL_HOOK_SECRET`, `BREVO_API_KEY`, and `INQUIRY_FROM_EMAIL` in the project's Edge Function secrets. Point **Authentication → Auth Hooks → Send Email** to that function. Supabase authenticates this hook with its webhook signature, so the function uses signature verification in place of the Edge gateway's JWT check. Test the Preview inquiry after switching delivery. [Supabase Send Email Hook](https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook)
+
+## 3D sculpture bundle
+
+The homepage loads `dist/loop.min.js`, a minified bundle of `dist/loop.js` and the parts of three.js it uses (about 530 KB instead of 2.1 MB). After editing `dist/loop.js`, rebuild it from the `dist` folder:
+
+```
+npx esbuild loop.js --bundle --minify --format=esm --target=es2020 --outfile=loop.min.js
+```
+
+Then raise the `?v=` number on the `loop.min.js` import in `dist/studio.js`.

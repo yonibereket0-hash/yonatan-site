@@ -1,6 +1,6 @@
 const $=selector=>document.querySelector(selector)
 if($('.model')){
- import('./loop.js?v=3').catch(()=>{
+ import('./loop.min.js?v=1').catch(()=>{
   $('.rotate').hidden=true;$('.drag-label').hidden=true
   $('.model').removeAttribute('tabindex')
   $('.model').removeAttribute('aria-label')
@@ -10,7 +10,7 @@ if($('.model')){
  }))
 }
 const views=[
- 'Scroll inside either screen to explore Streamline.',
+ 'Scroll inside either screen to explore Streamlane.',
  'The example membership shows the creator, price and access period together.',
  'Explore the desktop layout. Scroll inside the preview to see the full page.',
  'Explore the phone layout. Scroll inside the preview to see the full page.'
@@ -31,7 +31,7 @@ if(shot){
   shot.className='shot view'+(i-1)
   if(i>1){
    page.src=$(i===2?'.macbook-streamline img':'.iphone-streamline img').src
-   page.alt=i===2?'Streamline desktop homepage':'Streamline phone homepage'
+   page.alt=i===2?'Streamlane desktop homepage':'Streamlane phone homepage'
    shot.tabIndex=0
   }else shot.removeAttribute('tabindex')
   shot.scrollTop=shot.scrollLeft=0

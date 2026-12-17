@@ -83,7 +83,7 @@ if (routeKey === '/work' && main) {
         <figure tabindex="0" aria-label="Scroll the mobile homepage preview"><img src="/assets/streamline-home-mobile.jpg?v=cinema1" alt="Mobile search filters and example creator page" width="621" height="3828" loading="lazy"></figure>
       </div>`;
     action.before(walkthrough);
-    document.title = 'Streamline — Yonatan';
+    document.title = 'Streamlane — Yonatan';
     main.replaceChildren(showcase);
   }
 }
