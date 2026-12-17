@@ -1,6 +1,6 @@
 const $=selector=>document.querySelector(selector)
 if($('.model')){
- import('./loop.min.js?v=1').catch(()=>{
+ import('./loop.js?v=4').catch(()=>{
   $('.rotate').hidden=true;$('.drag-label').hidden=true
   $('.model').removeAttribute('tabindex')
   $('.model').removeAttribute('aria-label')
