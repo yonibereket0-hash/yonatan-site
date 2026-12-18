@@ -481,5 +481,4 @@ body:has(.route-inquiry)>.rover-bot{display:none}
   .site-header .wordmark{font-size:16px}
   .header-cta{padding-inline:8px;font-size:12px}
 }
-.about-placeholder{color:var(--blue-dark);font-style:italic}
 .detail-row p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
