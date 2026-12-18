@@ -92,7 +92,7 @@ em{font-family:Instrument,'Times New Roman',serif;font-weight:400;font-size:1.12
  .actions{margin-top:23px;gap:6vw}
  .actions a{font-size:14px;gap:8px}
  .actions .start{padding:14px 17px}
- .sculpture{position:relative;right:auto;top:auto;transform:none;width:min(90vw,430px);margin:8px 0}
+ .sculpture{position:relative;right:auto;top:auto;transform:none;width:min(70vw,300px);margin:0 auto}
  .rail{position:static;width:100%}
  .skills,.personal{display:block}
  .demo{display:none}
