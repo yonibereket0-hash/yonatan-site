@@ -481,3 +481,8 @@ body:has(.route-inquiry)>.rover-bot{display:none}
   .site-header .wordmark{font-size:16px}
   .header-cta{padding-inline:8px;font-size:12px}
 }
+.about-photo{width:min(260px,60vw);aspect-ratio:4/5;margin:0 0 32px;border-radius:18px;overflow:hidden}
+.about-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.about-placeholder{color:var(--blue-dark);font-style:italic}
+figure.about-placeholder{display:grid;place-items:center;padding:20px;text-align:center;border:2px dashed currentColor;font-size:15px}
+.detail-row p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
