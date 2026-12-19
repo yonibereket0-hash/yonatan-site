@@ -31,6 +31,7 @@ for (const root of ['repo', 'dist']) {
       assert.equal(response.status, 200);
       for (const { key, value } of config.headers[0].headers) assert.equal(response.headers.get(key), value);
       const html = await response.text();
+      assert.equal(html.includes('class="header-cta"'), path !== '/start-a-project', path);
       const head = parse(html)
         .childNodes.find((n) => n.tagName === 'html')
         .childNodes.find((n) => n.tagName === 'head');

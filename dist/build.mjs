@@ -95,6 +95,7 @@ for (const [path, [title, description, body]] of Object.entries(pages)) {
         (_, start) => start + description
       )
       .replace(/<link\s+rel="canonical"[^>]*>/, privatePage ? '' : `<link rel="canonical" href="${url}">`);
+  if (path === '/start-a-project') html = html.replace(/<a class="header-cta"[^>]*>.*?<\/a>/, '');
   if (!privatePage) urls.push(`<url><loc>${url}</loc></url>`);
   write(home ? 'index.html' : path.slice(1) + '.html', html);
 }
