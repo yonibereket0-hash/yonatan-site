@@ -1150,19 +1150,6 @@ em {
   color: #bfb7af;
   white-space: pre-wrap;
 }
-.code del,
-.code ins {
-  display: block;
-  text-decoration: none;
-}
-.code del {
-  background: #8b2b1c55;
-  color: #ff9a86;
-}
-.code ins {
-  background: #2f6b4255;
-  color: #a8e4b8;
-}
 .pass {
   position: absolute;
   right: 5%;
@@ -1175,6 +1162,10 @@ em {
   font-weight: 750;
   box-shadow: 0 12px 28px #0007;
 }
+.s-link {
+  container-type: inline-size;
+  padding: 0;
+}
 .s-link svg {
   position: absolute;
   inset: 0;
@@ -1185,15 +1176,15 @@ em {
   stroke-width: 2;
   stroke-dasharray: 6 8;
 }
-.s-link span {
+.s-link > div {
   position: absolute;
   translate: -50% -50%;
   white-space: nowrap;
   background: #fbf8f3;
   color: #24201d;
   border-radius: 14px;
-  padding: 13px 19px;
-  font-size: 14px;
+  padding: min(3cqw, 13px) min(4cqw, 19px);
+  font-size: min(4cqw, 14px);
   font-weight: 700;
   box-shadow: 0 14px 30px #0007;
 }
@@ -1201,8 +1192,8 @@ em {
   left: 50%;
   top: 50%;
   background: var(--orange);
-  font-size: 17px;
-  padding: 20px 24px;
+  font-size: min(5cqw, 17px);
+  padding: min(4cqw, 20px) min(5cqw, 24px);
 }
 .s-link .n1 {
   left: 19%;
