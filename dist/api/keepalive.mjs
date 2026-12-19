@@ -8,7 +8,7 @@ async function touchRedis(url, token) {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
     body: JSON.stringify(['SET', key, String(Date.now()), 'EX', String(7 * 24 * 60 * 60)]),
-    signal: AbortSignal.timeout(5000)
+    signal: AbortSignal.timeout(5000),
   });
   const data = await response.json().catch(() => null);
   return response.ok && data?.result === 'OK';
@@ -22,7 +22,7 @@ async function touchSupabase(url, key) {
     headers: { apikey: key, 'Content-Type': 'application/json', Accept: 'application/json' },
     body: '{}',
     signal: AbortSignal.timeout(8000),
-    redirect: 'error'
+    redirect: 'error',
   });
   return response.ok;
 }
@@ -35,22 +35,24 @@ export default {
     }
 
     const {
-      UPSTASH_REDIS_REST_URL: upstashUrl, UPSTASH_REDIS_REST_TOKEN: upstashToken,
-      KV_REST_API_URL: marketplaceUrl, KV_REST_API_TOKEN: marketplaceToken,
-      SUPABASE_URL: authUrl, SUPABASE_PUBLISHABLE_KEY: authKey
+      UPSTASH_REDIS_REST_URL: upstashUrl,
+      UPSTASH_REDIS_REST_TOKEN: upstashToken,
+      KV_REST_API_URL: marketplaceUrl,
+      KV_REST_API_TOKEN: marketplaceToken,
+      SUPABASE_URL: authUrl,
+      SUPABASE_PUBLISHABLE_KEY: authKey,
     } = process.env;
-    const [redisUrl, redisToken] = upstashUrl && upstashToken
-      ? [upstashUrl, upstashToken]
-      : [marketplaceUrl, marketplaceToken];
+    const [redisUrl, redisToken] =
+      upstashUrl && upstashToken ? [upstashUrl, upstashToken] : [marketplaceUrl, marketplaceToken];
 
     const [redis, supabase] = await Promise.all([
       redisUrl && redisToken ? touchRedis(redisUrl, redisToken).catch(() => false) : false,
-      authUrl && authKey ? touchSupabase(authUrl, authKey).catch(() => false) : false
+      authUrl && authKey ? touchSupabase(authUrl, authKey).catch(() => false) : false,
     ]);
     if (!redis) console.warn('Keep-alive could not reach Upstash Redis');
     if (!supabase) console.warn('Keep-alive could not reach Supabase');
 
     const ok = redis && supabase;
     return Response.json({ ok, redis, supabase }, { status: ok ? 200 : 502 });
-  }
+  },
 };

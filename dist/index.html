@@ -4,42 +4,75 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#100f0e" />
-    <meta name="description" content="Yonatan builds mobile apps, web apps, and websites, and helps teams debug, improve, and ship the code behind them." />
+    <meta
+      name="description"
+      content="Yonatan builds mobile apps, web apps, and websites, and helps teams debug, improve, and ship the code behind them."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Yonatan" />
     <meta property="og:title" content="Yonatan — Independent developer" />
-    <meta property="og:description" content="Mobile apps, web apps, websites, debugging, and product development." />
+    <meta
+      property="og:description"
+      content="Mobile apps, web apps, websites, debugging, and product development."
+    />
     <meta property="og:image" content="https://yonatan-site.vercel.app/assets/og-site.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Yonatan's website: the home page with its copper sculpture, and the Streamlane project." />
+    <meta
+      property="og:image:alt"
+      content="Yonatan's website: the home page with its copper sculpture, and the Streamlane project."
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://yonatan-site.vercel.app/assets/og-site.jpg" />
     <meta name="twitter:title" content="Yonatan — Independent developer" />
-    <meta name="twitter:description" content="Mobile apps, web apps, websites, debugging, and product development." />
+    <meta
+      name="twitter:description"
+      content="Mobile apps, web apps, websites, debugging, and product development."
+    />
     <title>Yonatan — Independent developer</title>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Yonatan",
-        "description": "Mobile apps, web apps, websites, debugging, and product development.",
-        "email": "yonibereket0@gmail.com",
-        "founder": { "@type": "Person", "name": "Yonatan" },
-        "serviceType": ["Mobile app development", "Web app development", "Website development", "Debugging and code improvement"]
-      }
-    </script>
-    <link rel="stylesheet" href="./styles.css?v=41" />
-  <link rel="stylesheet" href="/studio.css?v=cinema10"><link rel="icon" href="/assets/y.svg"></head>
-  <body>
+    <link rel="canonical" href="https://yonatan-site.vercel.app/" />
+    <link
+      rel="preload"
+      href="/assets/manrope-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- home assets -->
+    <link
+      rel="preload"
+      href="/assets/instrument-serif-latin-400-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/loop.webp"
+      imagesrcset="/assets/loop-small.webp 560w, /assets/loop.webp 752w"
+      imagesizes="(max-width: 820px) min(70vw, 300px), 47vw"
+      as="image"
+      fetchpriority="high"
+    />
+    <!-- end home assets -->
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="icon" type="image/svg+xml" href="/assets/y.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body class="home-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <div class="site-frame">
       <header class="site-header">
         <a class="wordmark" href="/" aria-label="Yonatan home">yonatan<span>.</span></a>
-        <button class="nav-toggle" aria-controls="navigation" aria-expanded="false" type="button">Menu</button>
+        <button class="nav-toggle" aria-controls="navigation" aria-expanded="false" type="button">
+          Menu
+        </button>
         <nav id="navigation" class="primary-nav" aria-label="Main navigation">
-          <a href="/#featured-work">Work</a>
+          <a href="/work">Work</a>
           <a href="/#services">Services</a>
           <a href="/process">Process</a>
           <a href="/about">About</a>
@@ -47,74 +80,166 @@
         <a class="header-cta" href="/start-a-project">Contact <span>↗</span></a>
       </header>
 
-      <main id="main-content">
-
-<section class="opening" id="top">
-  <div class="intro">
-    <div class="signature"><i></i> Independent developer</div>
-    <h1>I build things<br>that <em>make sense<span>.</span></em></h1>
-    <p>Websites and apps for founders and small teams. You work directly with me, from the first call to launch.</p>
-    <div class="actions"><a class="start" href="/start-a-project">Discuss a project <span>↗</span></a><a href="#featured-work">See my work <span>↓</span></a></div>
-  </div>
-  <div class="sculpture">
-    <div class="model" tabindex="0" role="group" aria-label="Interlocking metal sculpture. Drag or use arrow keys to rotate."><img src="/assets/loop.webp" alt="" fetchpriority="high" decoding="async"></div>
-  </div>
-  <div class="rail"><span class="drag-label">Drag to rotate</span><button class="rotate" aria-pressed="false"><span>Pause</span></button></div>
-</section>
-<section class="featured-work section-pad" id="featured-work" aria-labelledby="featured-work-title">
-          <div class="signature"><i></i> Selected work</div><div class="featured-work-intro">
-            <div>
-              <h2 id="featured-work-title">Streamlane</h2>
-              <p class="featured-work-status">Independent project · In development</p>
+      <main id="main-content" tabindex="-1">
+        <section class="opening" id="top">
+          <div class="intro">
+            <div class="signature"><i></i> Independent developer</div>
+            <h1>
+              I build things<br />that <em>make sense<span>.</span></em>
+            </h1>
+            <p>
+              Websites and apps for founders and small teams. You work directly with me, from the first call
+              to launch.
+            </p>
+            <div class="actions">
+              <a class="start" href="/start-a-project">Discuss a project <span>↗</span></a
+              ><a href="#featured-work">See my work <span>↓</span></a>
             </div>
-            <p class="featured-work-description">A video platform I’m building for independent creators to publish films and offer memberships.</p>
           </div>
-          <div class="views" role="group" aria-label="Project previews"><button aria-pressed="true">Overview</button><button aria-pressed="false">Membership</button><button aria-pressed="false">Desktop</button><button aria-pressed="false">Mobile</button></div><figure class="featured-work-figure"><div class="showroom"><div class="studio-scene" data-scene="build"><div class="pair">
-                <div class="macbook-device">
-                  <img class="device-frame" src="/assets/macbook-pro-m6-frame.webp" width="1200" height="1005" loading="lazy" decoding="async" alt="" />
-                    <div class="macbook-screen">
-                      <div class="macbook-streamline device-preview" tabindex="0" role="region" aria-label="Scroll Streamlane’s desktop homepage preview">
-                        <img src="/assets/streamline-home-desktop.jpg?v=cinema1" width="1440" height="2106" loading="lazy" decoding="async" draggable="false" alt="Creator video discovery, Miro Vale’s example membership and information for creators" />
-                      </div>
-                      </div></div><div class="iphone-device">
-                  <img class="device-frame" src="/assets/iphone-18-pro-max-frame.webp" width="600" height="1199" loading="lazy" decoding="async" alt="" />
-                  <div class="iphone-screen"><div class="phone-topline"><span>9:41</span><span aria-hidden="true" class="phone-battery"></span></div>
-                    <div class="iphone-streamline device-preview" tabindex="0" role="region" aria-label="Scroll Streamlane’s mobile homepage preview">
-                        <img src="/assets/streamline-home-mobile.jpg?v=cinema1" width="621" height="3828" loading="lazy" decoding="async" draggable="false" alt="Creator video discovery, Miro Vale’s example membership and information for creators" />
-                      </div>
-                    <div class="phone-nav" aria-hidden="true"><span></span></div></div>
+          <div class="sculpture">
+            <div class="model" role="group">
+              <img
+                src="/assets/loop.webp"
+                srcset="/assets/loop-small.webp 560w, /assets/loop.webp 752w"
+                sizes="(max-width: 820px) min(70vw, 300px), 47vw"
+                width="752"
+                height="752"
+                alt="Polished metal ribbons with a copper center loop into a three-sided knot."
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class="rail">
+            <span class="drag-label">Drag to rotate</span
+            ><button type="button" class="rotate" aria-label="Pause sculpture rotation" aria-pressed="false">
+              <span>Pause</span>
+            </button>
+          </div>
+        </section>
+        <!-- featured project -->
+        <section id="services" class="skills">
+          <div>
+            <div class="signature"><i></i> Services</div>
+            <h2>What I can<br /><em>help with.</em></h2>
+            <div class="demo" data-view="0" aria-hidden="true">
+              <div class="scene s-web">
+                <div class="win">
+                  <div class="bar"><b></b><b></b><b></b><span>yourname.com</span></div>
+                  <div class="page">
+                    <div>
+                      <i class="h"></i><i class="h short"></i><i></i><i class="mid"></i><em>Get started</em>
+                    </div>
+                    <div class="art"></div>
+                  </div>
+                  <div class="tiles"><span></span><span></span><span></span></div>
                 </div>
               </div>
-              </div></div><div class="shot" hidden>
-            <picture>
-              <source media="(max-width: 720px)" srcset="/assets/streamline-membership-mobile.jpg" width="561" height="609">
-              <img src="/assets/streamline-coastal-preview.jpg?v=cinema1" loading="lazy" decoding="async" alt="Miro Vale’s example Cine Club membership costs $8 for 30 days." width="1920" height="300">
-            </picture>
-            </div><p class="sr-only">Streamlane is a video platform for independent creators. Its homepage combines one search field for creators, videos and collections with creator pages and an example membership that shows the price and access period together. The same layout works on desktop and phone. Payments in this development version use simulated funds.</p><figcaption aria-live="polite">Scroll inside either screen to explore Streamlane.</figcaption>
-          </figure>
-          <a class="quiet-link featured-work-link" href="/work">Read the case study</a>
-          <a class="quiet-link featured-work-link featured-work-live" href="https://streamlane-nine.vercel.app" target="_blank" rel="noopener">Try the live beta</a>
-        </section>
-
-
-<section id="services" class="skills">
-<div><div class="signature"><i></i> Services</div><h2>What I can<br><em>help with.</em></h2>
-<div class="demo" data-view="0" aria-hidden="true">
-<div class="scene s-web"><div class="win"><div class="bar"><b></b><b></b><b></b><span>yourname.com</span></div><div class="page"><div><i class="h"></i><i class="h short"></i><i></i><i class="mid"></i><em>Get started</em></div><div class="art"></div></div><div class="tiles"><span></span><span></span><span></span></div></div></div>
-<div class="scene s-mobile"><div class="phone back"><div class="art"></div><i></i><i class="mid"></i></div><div class="phone"><u></u><i class="h short"></i><div class="art"></div><div class="row"><b></b><i></i></div><div class="row"><b></b><i class="mid"></i></div><em>Continue</em></div></div>
-<div class="scene s-app"><div class="win"><div class="side"><b></b><i class="on"></i><i></i><i></i><i></i></div><div class="board"><i class="h short"></i><div class="stats"><span></span><span></span><span></span></div><div class="chart"><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div><i></i><i class="mid"></i></div></div></div>
-<div class="scene s-debug"><div class="win code"><div class="bar"><b></b><b></b><b></b><span>checkout.js</span></div><pre>function total(cart) {
+              <div class="scene s-mobile">
+                <div class="phone back">
+                  <div class="art"></div>
+                  <i></i><i class="mid"></i>
+                </div>
+                <div class="phone">
+                  <u></u><i class="h short"></i>
+                  <div class="art"></div>
+                  <div class="row"><b></b><i></i></div>
+                  <div class="row"><b></b><i class="mid"></i></div>
+                  <em>Continue</em>
+                </div>
+              </div>
+              <div class="scene s-app">
+                <div class="win">
+                  <div class="side"><b></b><i class="on"></i><i></i><i></i><i></i></div>
+                  <div class="board">
+                    <i class="h short"></i>
+                    <div class="stats"><span></span><span></span><span></span></div>
+                    <div class="chart"><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div>
+                    <i></i><i class="mid"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="scene s-debug">
+                <div class="win code">
+                  <div class="bar"><b></b><b></b><b></b><span>checkout.js</span></div>
+                  <pre>function total(cart) {
   return cart.reduce(
 <del>    (sum, item) => sum + item.price,</del><ins>    (sum, item) => sum + item.price * item.qty,</ins>    0)
-}</pre></div><div class="pass">✓ Test passing</div></div>
-<div class="scene s-link"><svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M200 150L76 66M200 150L330 84M200 150L212 256"/></svg><span class="hub">Your product</span><span class="n1">Payments</span><span class="n2">Email</span><span class="n3">Data</span></div>
-<div class="scene s-better"><div class="card before"><small>Before</small><i></i><i class="mid"></i><i></i><i class="short"></i><i class="mid"></i><i></i><i class="short"></i></div><span class="arrow">→</span><div class="card after"><small>After</small><i class="h short"></i><i></i><i class="mid"></i><em>Done</em></div></div>
-</div></div>
-<div class="offers"><details name="services" open><summary><small>01</small>Websites</summary><p>From a single launch page to a full site, I’ll help visitors understand your offer and take the next step.</p><a href="/start-a-project?help=plan">Discuss this ↗</a></details><details name="services" ><summary><small>02</small>Mobile apps</summary><p>I design and build the screens, gestures and supporting services your app needs.</p><a href="/start-a-project?help=plan">Discuss this ↗</a></details><details name="services" ><summary><small>03</small>Web applications</summary><p>I turn workflows into tools your team can use, from account access to dashboards.</p><a href="/start-a-project?help=plan">Discuss this ↗</a></details><details name="services" ><summary><small>04</small>Debugging</summary><p>Show me where things break. I’ll reproduce the issue, fix the cause and test the result.</p><a href="/start-a-project?help=debug">Discuss this ↗</a></details><details name="services" ><summary><small>05</small>Integrations</summary><p>I connect your product to the tools you use for payments, email and data.</p><a href="/start-a-project?help=improve">Discuss this ↗</a></details><details name="services" ><summary><small>06</small>Product improvements</summary><p>I can simplify a confusing flow, speed up a slow page or add a feature to an existing product.</p><a href="/start-a-project?help=improve">Discuss this ↗</a></details></div></section>
-<section class="personal" id="about"><div class="signature"><i></i> About me</div><div><h2>Hi, I’m <em>Yonatan.</em></h2><p>I build new products and improve existing ones. Show me where something breaks or where people get stuck, and I’ll walk you through the options and make the changes myself.</p><a href="/about">Read more ↗</a></div></section>
-<section class="process section-pad reveal" id="process" aria-labelledby="process-title">
+}</pre>
+                </div>
+                <div class="pass">✓ Test passing</div>
+              </div>
+              <div class="scene s-link">
+                <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+                  <path d="M200 150L76 66M200 150L330 84M200 150L212 256" /></svg
+                ><span class="hub">Your product</span><span class="n1">Payments</span
+                ><span class="n2">Email</span><span class="n3">Data</span>
+              </div>
+              <div class="scene s-better">
+                <div class="card before">
+                  <small>Before</small><i></i><i class="mid"></i><i></i><i class="short"></i
+                  ><i class="mid"></i><i></i><i class="short"></i>
+                </div>
+                <span class="arrow">→</span>
+                <div class="card after">
+                  <small>After</small><i class="h short"></i><i></i><i class="mid"></i><em>Done</em>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="offers">
+            <details name="services" open>
+              <summary><small>01</small>Websites</summary>
+              <p>
+                From a single launch page to a full site, I’ll help visitors understand your offer and take
+                the next step.
+              </p>
+              <a href="/start-a-project?help=plan">Discuss this ↗</a>
+            </details>
+            <details name="services">
+              <summary><small>02</small>Mobile apps</summary>
+              <p>I design and build the screens, gestures and supporting services your app needs.</p>
+              <a href="/start-a-project?help=plan">Discuss this ↗</a>
+            </details>
+            <details name="services">
+              <summary><small>03</small>Web applications</summary>
+              <p>I turn workflows into tools your team can use, from account access to dashboards.</p>
+              <a href="/start-a-project?help=plan">Discuss this ↗</a>
+            </details>
+            <details name="services">
+              <summary><small>04</small>Debugging</summary>
+              <p>Show me where things break. I’ll reproduce the issue, fix the cause and test the result.</p>
+              <a href="/start-a-project?help=debug">Discuss this ↗</a>
+            </details>
+            <details name="services">
+              <summary><small>05</small>Integrations</summary>
+              <p>I connect your product to the tools you use for payments, email and data.</p>
+              <a href="/start-a-project?help=improve">Discuss this ↗</a>
+            </details>
+            <details name="services">
+              <summary><small>06</small>Product improvements</summary>
+              <p>
+                I can simplify a confusing flow, speed up a slow page or add a feature to an existing product.
+              </p>
+              <a href="/start-a-project?help=improve">Discuss this ↗</a>
+            </details>
+          </div>
+        </section>
+        <section class="personal" id="about">
+          <div class="signature"><i></i> About me</div>
+          <div>
+            <h2>Hi, I’m <em>Yonatan.</em></h2>
+            <p>
+              I build new products and improve existing ones. Show me where something breaks or where people
+              get stuck, and I’ll walk you through the options and make the changes myself.
+            </p>
+            <a href="/about">Read more ↗</a>
+          </div>
+        </section>
+        <section class="process section-pad reveal" id="process" aria-labelledby="process-title">
           <div class="section-heading">
-            <div class="signature"><i></i> How I work</div><h2 id="process-title">Clarity,<br><em>built in.</em></h2>
+            <div class="signature"><i></i> How I work</div>
+            <h2 id="process-title">Clarity,<br /><em>built in.</em></h2>
             <p><a href="/process">See the full process</a></p>
           </div>
           <ol class="process-list">
@@ -142,95 +267,76 @@
         <section class="faq section-pad reveal" id="faq" aria-labelledby="faq-title">
           <div class="section-heading">
             <h2 id="faq-title">Common questions.</h2>
-
           </div>
-          <button class="mobile-home-section mobile-faq-toggle" type="button" aria-expanded="false" aria-controls="faq-list">Frequently asked questions</button>
+          <button
+            class="mobile-home-section mobile-faq-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="faq-list"
+          >
+            Frequently asked questions
+          </button>
           <div class="faq-list" id="faq-list">
             <details>
               <summary>What happens after I get in touch?</summary>
-              <p>I will read the context, reply with whether I am the right fit, and suggest a useful first step.</p>
+              <p>
+                I will read the context, reply with whether I am the right fit, and suggest a useful first
+                step.
+              </p>
             </details>
             <details>
               <summary>Can you work with an existing team?</summary>
-              <p>Yes. I can work alongside product, design, and engineering teams or take on a focused workstream.</p>
+              <p>
+                Yes. I can work alongside product, design, and engineering teams or take on a focused
+                workstream.
+              </p>
             </details>
             <details>
               <summary>How do you handle confidential work?</summary>
-              <p>Share only what you are comfortable sharing at first. Confidential details can wait until there is a fit and an appropriate agreement.</p>
+              <p>
+                Share only what you are comfortable sharing at first. Confidential details can wait until
+                there is a fit and an appropriate agreement.
+              </p>
             </details>
           </div>
         </section>
 
-        <div hidden>
-          <form class="contact-form" id="contact-form" method="post" data-endpoint="/api/inquiry">
-            <fieldset class="inquiry-draft">
-              <legend class="sr-only">Project details</legend>
-              <label for="inq-name">Name<input id="inq-name" name="name" type="text" autocomplete="name" maxlength="120" required /></label>
-              <label for="inq-email">Email<input id="inq-email" name="email" type="email" autocomplete="email" maxlength="254" required /></label>
-              <div class="full-width inquiry-message">
-                <label for="inq-message">What can I help you with?</label>
-                <p class="form-note" id="inq-message-help">Pick an example to start or write your own message.</p>
-                <div class="inquiry-examples" role="group" aria-label="Example messages">
-                  <button type="button" class="inquiry-example" data-inquiry-example="plan">Plan my app</button>
-                  <button type="button" class="inquiry-example" data-inquiry-example="debug">Debug my app</button>
-                  <button type="button" class="inquiry-example" data-inquiry-example="improve">Improve my app</button>
-                </div>
-                <textarea id="inq-message" name="message" rows="5" placeholder="e.g. I run a small studio and need a booking page that takes deposits…" maxlength="3000" aria-describedby="inq-message-help" required></textarea>
-              </div>
-              <input type="hidden" name="_gotcha" />
-              <p class="form-note full-width" id="inquiry-verification-note">I’ll email you a code to confirm your address.</p>
-            </fieldset>
-            <fieldset class="inquiry-verification full-width" hidden disabled>
-              <legend>Verify your email</legend>
-              <p class="form-note" id="inq-code-help"></p>
-              <label for="inq-code">Verification code<input id="inq-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" required aria-describedby="inq-code-help" /></label>
-            </fieldset>
-            <button class="button button-dark submit-button" type="submit" aria-describedby="inquiry-verification-note" disabled>Continue to email verification</button>
-            <p class="form-note full-width" id="form-note" role="status"></p>
-            <div class="inquiry-verification-actions full-width" hidden>
-              <button class="inquiry-example" type="button" id="inq-resend">Resend code</button>
-              <button class="inquiry-example" type="button" id="inq-edit-email">Edit email</button>
-            </div>
-            <p class="form-note full-width inquiry-delivery-note" hidden>I’ll use your email address to reply about this inquiry.</p>
-          </form>
-        </div>
         <section class="project-invite section-pad">
-          <div class="return" aria-hidden="true"></div><div><h2>What are you<br><em>working on?</em></h2>
-          <p>Send a few lines about your idea or the bug you’re facing. I usually reply within one business day.</p></div>
+          <div class="return" aria-hidden="true"></div>
+          <div>
+            <h2>What are you<br /><em>working on?</em></h2>
+            <p>
+              Send a few lines about your idea or the bug you’re facing. I usually reply within one business
+              day.
+            </p>
+          </div>
           <a class="button button-blue" href="/start-a-project">Tell me about it</a>
         </section>
       </main>
 
       <footer class="site-footer section-pad">
         <a class="wordmark" href="/">yonatan<span>.</span></a>
-        <div class="footer-links"><a href="/product-development">Product development</a><a href="/product-scoping">Product scoping</a><a href="/about">About</a><a href="/start-a-project">Contact</a></div>
-        <p><button class="rover-bot" id="rover-bot" type="button" aria-label="Wave to the robot">
-      <span class="rover-shell" aria-hidden="true">
-        <span class="rover-antenna"><i></i></span>
-        <span class="rover-head"><i></i><b></b></span>
-        <span class="rover-arm rover-arm-left"></span>
-        <span class="rover-arm rover-arm-right"></span>
-        <span class="rover-body"><i></i></span>
-        <span class="rover-leg rover-leg-left"></span>
-        <span class="rover-leg rover-leg-right"></span>
-      </span>
-    </button>© <span id="year">2026</span></p>
+        <div class="footer-links">
+          <a href="mailto:yonibereket0@gmail.com">Email Yonatan</a
+          ><a href="/product-development">Product development</a><a href="/product-scoping">Product scoping</a
+          ><a href="/about">About</a><a href="/start-a-project">Contact</a>
+        </div>
+        <p>
+          <button class="rover-bot" id="rover-bot" type="button" aria-label="Wave to the robot">
+            <span class="rover-shell" aria-hidden="true">
+              <span class="rover-antenna"><i></i></span>
+              <span class="rover-head"><i></i><b></b></span>
+              <span class="rover-arm rover-arm-left"></span>
+              <span class="rover-arm rover-arm-right"></span>
+              <span class="rover-body"><i></i></span>
+              <span class="rover-leg rover-leg-left"></span>
+              <span class="rover-leg rover-leg-right"></span>
+            </span></button
+          >© <span id="year">2026</span>
+        </p>
       </footer>
     </div>
 
-    <main class="inquiry-confirmation" id="inquiry-confirmation" tabindex="-1" aria-labelledby="inquiry-sent-title" aria-describedby="inquiry-sent-details" hidden>
-      <div class="inquiry-confirmation-copy">
-        <h1 id="inquiry-sent-title">Your request has been sent.</h1>
-        <p id="inquiry-sent-details">I’ll review your request and reply to <strong id="inquiry-reply-email">the email address you verified</strong>.</p>
-        <nav class="inquiry-confirmation-actions" aria-label="What to do next">
-          <a class="button" href="/">Back to home</a>
-          <a class="button" href="/process">See how I work</a>
-        </nav>
-      </div>
-    </main>
-
-
-
-    <script src="./script.js?v=41"></script>
-  <script type="module" src="/studio.js?v=cinema7"></script></body>
+    <script defer src="/script.js"></script>
+  </body>
 </html>

@@ -1,0 +1,10 @@
+dist/public
+dist/assets
+dist/loop.js
+package-lock.json
+.claude
+
+# Separate Deno project
+supabase/
+DESIGN.md
+PRODUCT.md

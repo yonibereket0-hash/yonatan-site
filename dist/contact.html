@@ -1,0 +1,154 @@
+<section class="route-inquiry section-pad" aria-labelledby="inquiry-title">
+  <div class="route-inquiry-intro">
+    <p class="inquiry-status"><i></i>Open to new projects · replies within one business day</p>
+    <h1 id="inquiry-title">Tell me what you want to build or fix.</h1>
+    <p class="inquiry-lede">
+      A sentence or two is enough. I’ll let you know if I can help and suggest a next step.
+    </p>
+    <ul class="direct-contact-links" aria-label="Contact Yonatan directly">
+      <li>
+        <a href="mailto:yonibereket0@gmail.com"
+          ><svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2.5" />
+            <path d="m4 7 8 6 8-6" /></svg
+          ><b>Email</b><span>yonibereket0@gmail.com</span><em aria-hidden="true">↗</em></a
+        >
+      </li>
+      <li>
+        <a href="tel:+251900469206"
+          ><svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+            /></svg
+          ><b>Call</b><span>+251&nbsp;900&nbsp;469&nbsp;206</span><em aria-hidden="true">↗</em></a
+        >
+      </li>
+      <li>
+        <a href="https://wa.me/251900469206"
+          ><svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z" />
+            <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a4 4 0 0 1-1.8-1.8l.8-.8-1-2z" /></svg
+          ><b>WhatsApp</b><span>Message me directly</span><em aria-hidden="true">↗</em></a
+        >
+      </li>
+    </ul>
+    <p class="inquiry-or"><span>or use the form</span></p>
+  </div>
+  <form class="contact-form" id="contact-form" hidden method="post" data-endpoint="/api/inquiry">
+    <fieldset class="inquiry-draft">
+      <legend class="sr-only">Project details</legend>
+      <label
+        >Name<input
+          id="inq-name"
+          aria-describedby="form-note"
+          name="name"
+          type="text"
+          autocomplete="name"
+          maxlength="120"
+          required
+      /></label>
+      <label
+        >Email<input
+          id="inq-email"
+          aria-describedby="form-note"
+          name="email"
+          type="email"
+          autocomplete="email"
+          maxlength="254"
+          required
+      /></label>
+      <div class="full-width inquiry-message">
+        <label for="inq-message">What can I help you with?</label>
+        <p class="form-note" id="inq-message-help">Pick an example to start or write your own message.</p>
+        <div class="inquiry-examples" role="group" aria-label="Example messages">
+          <button type="button" class="inquiry-example" data-inquiry-example="plan">Plan my app</button>
+          <button type="button" class="inquiry-example" data-inquiry-example="debug">Debug my app</button>
+          <button type="button" class="inquiry-example" data-inquiry-example="improve">Improve my app</button>
+        </div>
+        <textarea
+          id="inq-message"
+          name="message"
+          rows="5"
+          placeholder="e.g. I run a small studio and need a booking page that takes deposits…"
+          maxlength="3000"
+          aria-describedby="inq-message-help form-note"
+          required
+        ></textarea>
+      </div>
+      <label class="sr-only" aria-hidden="true"
+        >Leave blank<input type="text" tabindex="-1" autocomplete="off" name="_gotcha" maxlength="120"
+      /></label>
+      <p class="form-note full-width" id="inquiry-verification-note">
+        I’ll email you a code to confirm your address.
+      </p>
+    </fieldset>
+    <fieldset class="inquiry-verification full-width" hidden disabled>
+      <legend>Verify your email</legend>
+      <p class="form-note" id="inq-code-help"></p>
+      <label
+        >Verification code<input
+          id="inq-code"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          pattern="[0-9]{8}"
+          maxlength="8"
+          required
+          aria-describedby="inq-code-help form-note"
+      /></label>
+    </fieldset>
+    <button
+      class="button button-dark submit-button"
+      type="submit"
+      aria-describedby="inquiry-verification-note"
+      disabled
+    >
+      Continue to email verification
+    </button>
+    <p class="form-note full-width" id="form-note" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="inquiry-verification-actions full-width" hidden>
+      <button class="inquiry-example" type="button" id="inq-resend">Resend code</button>
+      <button class="inquiry-example" type="button" id="inq-edit-email">Edit email</button>
+    </div>
+    <p class="form-note full-width inquiry-delivery-note" hidden>
+      I’ll use your email address to reply about this inquiry.
+    </p>
+  </form>
+</section>
+<template id="sent"
+  ><div class="inquiry-confirmation-copy">
+    <h2 id="inquiry-sent-title">Your request has been sent.</h2>
+    <p id="inquiry-sent-details">
+      I’ll review your request and reply to
+      <strong id="inquiry-reply-email">the email address you verified</strong>.
+    </p>
+    <nav class="inquiry-confirmation-actions" aria-label="What to do next">
+      <a class="button" href="/">Back to home</a>
+      <a class="button" href="/process">See how I work</a>
+    </nav>
+  </div></template
+>

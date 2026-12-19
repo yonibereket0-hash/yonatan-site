@@ -1,0 +1,10 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "void-style": "off",
+    "no-inline-style": "error",
+    "attr-quotes": ["error", { "style": "double" }],
+    "no-trailing-whitespace": "off",
+    "doctype-style": ["error", { "style": "lowercase" }]
+  }
+}

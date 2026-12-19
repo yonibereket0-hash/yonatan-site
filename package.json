@@ -1,0 +1,27 @@
+{
+  "name": "yonatan-site",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "lint": "eslint .",
+    "test": "node --test",
+    "html": "html-validate dist/public/*.html",
+    "links": "node scripts/check-links.mjs",
+    "bundle": "esbuild src/loop.js --bundle --format=esm --minify --legal-comments=none --outfile=dist/loop.js",
+    "check": "npm run build && npm run lint && npm test && npm run html && npm run links",
+    "build": "node dist/build.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.29.0",
+    "parse5": "^8.1.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "three": "^0.187.0"
+  }
+}

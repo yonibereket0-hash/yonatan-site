@@ -1,27 +1,54 @@
-# Yonatan local site
+# Yonatan site
 
-This folder contains the complete static site and its local preview server.
+The portfolio is a static site with two Vercel functions. Node generates complete HTML for each route so sharing, navigation and direct contact links work without client-side JavaScript.
 
-## Open it on Windows
+## Local setup
 
-Double-click `start-local.cmd`, or run:
+Use Node 24, npm and Google Chrome. From the repository root, run
 
-```powershell
-node .\server.js
+```sh
+npm ci
+npm start
 ```
 
-Then open <http://127.0.0.1:4173/> in Chrome.
+Visit [the local homepage](http://127.0.0.1:4173/). On Windows, `start-local.cmd` also runs the preview. Restart after editing source files. The server builds the site on startup and serves only `dist/public/`. It applies the configured response headers and returns a local 503 for inquiry submissions. No credentials are needed for preview or tests.
 
-## Project organization
+| Command                  | Purpose                                                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run bundle`         | Regenerate the checked-in `dist/loop.js` from `src/loop.js` and Three.js after changing the renderer or dependency. Commit both the source and bundle. |
+| `npm run build`          | Generate HTML, metadata and sitemap and copy the public assets. The static build uses only Node built-ins.                                             |
+| `npm run check`          | Build, run ESLint, run mocked API tests, validate HTML and check links. The link check contacts the public beta.                                       |
+| `npm run smoke`          | Start a temporary server and run Chrome with axe at 375, 430, 768 and 1440 px. The inquiry flow uses simulated responses.                              |
+| `npx prettier --check .` | Check source formatting.                                                                                                                               |
 
-Open the `github-yonatan-site` checkout as your working folder. The [project map](PRODUCT_ORGANIZATION.md) identifies the source files, public routes, and hosting configuration. Edit `dist/` directly.
+CI runs on pull requests. Local development uses the same checks as the workflow in [site.yml](.github/workflows/site.yml). See the [project map](PRODUCT_ORGANIZATION.md) for source locations.
 
+## Vercel projects
+
+Use the Other framework preset and leave build/output overrides clear so Vercel uses the appropriate `vercel.json`. Both projects can deploy the same commit.
+
+| Root Directory  | Build command         | Output Directory | Functions                             |
+| --------------- | --------------------- | ---------------- | ------------------------------------- |
+| Repository root | `node dist/build.mjs` | `dist/public`    | `api/` re-exports the shared handlers |
+| `dist`          | `node build.mjs`      | `public`         | `dist/api/`                           |
+
+The generated output is ignored by Git. The bundled 3D module is checked in because the `dist` project does not need access to the parent directory. Both configurations rewrite known paths to the corresponding HTML file. Unmatched paths use `404.html`. The public canonical origin is `https://yonatan-site.vercel.app` on both projects. Preview a branch and check direct refreshes on `/work`, `/about` and `/start-a-project` on each host before promoting. The production branch is `main`.
+
+The homepage preloads local fonts and the responsive still. Only a visible sculpture can start the renderer, after paint. Reduced motion or a reported device memory of 2 GB or less keeps the still. Rendering runs in a worker where OffscreenCanvas is available. A failed load or context loss restores the still. The shared stylesheets stay external and cacheable under a self-only CSP.
+
+### Work projects
+
+Edit [dist/projects.mjs](dist/projects.mjs). Copy the commented example into the `projects` array and provide a unique slug, project name, status, description, problem, context, build and mobile notes, stack, preview caption, feature label, four screenshot tuples and the live URL. Each tuple contains an asset stem, intrinsic width, height and alt text. Add matching `.webp` and `.jpg` files to `dist/assets/`. Use trusted, HTML-safe editorial text. The first entry is featured on the homepage. All entries appear on Work. Rebuild and check all four preview buttons before committing.
+
+### Analytics
+
+Vercel Web Analytics is off by default. To opt in, enable Web Analytics in the Vercel dashboard, set `analytics` to `true` in [dist/build.mjs](dist/build.mjs) and redeploy. Only the same-origin `/_vercel/insights/script.js` is included. The site sets no tracking cookies and sends no inquiry data to analytics.
 
 ## Inquiry delivery on Vercel
 
 The inquiry form posts to `dist/api/inquiry.mjs`. Supabase Auth sends and verifies the visitor's eight-digit code. Brevo forwards the inquiry after verification. The plain Node preview server serves the UI. Use a Vercel Preview deployment to test real email delivery.
 
-Set these project environment variables for Preview and Production:
+Set these variables for Preview and Production in each Vercel project. Keep secrets out of the static files. Vercel supplies `VERCEL_ENV` for namespacing, with `development` as the local fallback. The optional `CRON_SECRET` protects the scheduler endpoint.
 
 - `BREVO_API_KEY` — a dedicated Brevo key with permission to send transactional emails.
 - `INQUIRY_FROM_EMAIL` — a sender address verified in Brevo.
@@ -30,15 +57,15 @@ Set these project environment variables for Preview and Production:
 - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` — the Upstash Redis endpoint and read/write token for pending inquiries and rate limits. The Vercel Marketplace names `KV_REST_API_URL` and `KV_REST_API_TOKEN` also work. Link the database to the test environment before Preview validation.
 - `INQUIRY_OTP_SECRET` — a different random secret for each environment. The function uses it to hash rate-limit keys and identify retried delivery requests after verification. Generate one with `node -p "require('node:crypto').randomBytes(32).toString('hex')"`.
 
-Inquiries expire 20 minutes after the initial request. The API permits five guesses per code, requires 60 seconds between resends, and allows up to three code sends per address or ten per IP in a 20-minute window.
+Inquiries expire 20 minutes after the initial request. The API permits five guesses per code, requires 60 seconds between resends, and allows up to three code sends per address or ten per IP in a 20-minute window. A separate IP limit allows 50 verification attempts over 20 minutes. The handler uses the Vercel forwarding header and a shared fallback bucket when no valid address is available. Supabase verifies the original code. Delivery retries compare a fixed-size HMAC with `timingSafeEqual`. The message stays plain text, including code samples.
 
 On Preview, submit an inquiry from an inbox you control. Confirm the verification email arrives and that the destination inbox receives nothing until you enter the code. Verify that it receives one inquiry and that Reply addresses the visitor's inbox. Repeat after production deployment.
 
 ## Keeping the free databases active
 
-Free Upstash Redis databases are archived, and free Supabase projects are paused, after a period without activity. If either stops, the inquiry form stops working. `dist/api/keepalive.mjs` runs once a day as a Vercel cron job (see `crons` in `dist/vercel.json`). It writes one small key to Redis and calls a one-line SQL function in Supabase.
+Free Upstash Redis databases are archived, and free Supabase projects are paused, after a period without activity. If either stops, the inquiry form stops working. `dist/api/keepalive.mjs` runs daily at 06:00 UTC on each production project (see `crons` in both Vercel configurations). It writes one small key to Redis and calls a one-line SQL function in Supabase.
 
-Run [supabase/keepalive.sql](supabase/keepalive.sql) once in the Yonatan Supabase project's SQL Editor to create that function. Optionally set `CRON_SECRET` in Vercel so only Vercel's scheduler can call the endpoint. Check the job under **Settings → Cron Jobs** in the Vercel project; it responds 200 when both services answered.
+Run [supabase/keepalive.sql](supabase/keepalive.sql) once in the Yonatan Supabase project's SQL Editor to create that function. Set the optional `CRON_SECRET` in Vercel so only Vercel's scheduler can call the endpoint. Check the job under **Settings → Cron Jobs** in the Vercel project; it responds 200 when both services answered.
 
 ## Supabase Auth setup
 
