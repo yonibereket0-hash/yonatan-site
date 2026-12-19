@@ -162,18 +162,24 @@
               <div class="scene s-debug">
                 <div class="win code">
                   <div class="bar"><b></b><b></b><b></b><span>checkout.js</span></div>
-                  <pre>function total(cart) {
+                  <pre>
+function total(cart) {
   return cart.reduce(
-<del>    (sum, item) => sum + item.price,</del><ins>    (sum, item) => sum + item.price * item.qty,</ins>    0)
+    (sum, item) => sum + item.price * item.qty,
+    0
+  );
 }</pre>
                 </div>
                 <div class="pass">✓ Test passing</div>
               </div>
               <div class="scene s-link">
                 <svg viewBox="0 0 400 300" preserveAspectRatio="none">
-                  <path d="M200 150L76 66M200 150L330 84M200 150L212 256" /></svg
-                ><span class="hub">Your product</span><span class="n1">Payments</span
-                ><span class="n2">Email</span><span class="n3">Data</span>
+                  <path d="M200 150L76 66M200 150L330 84M200 150L212 256" />
+                </svg>
+                <div class="hub">Your product</div>
+                <div class="n1">Payments</div>
+                <div class="n2">Email</div>
+                <div class="n3">Data</div>
               </div>
               <div class="scene s-better">
                 <div class="card before">
