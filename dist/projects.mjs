@@ -59,8 +59,10 @@ function device(p, desktop) {
   return `<div class="${type}-device">
  <img class="device-frame" src="/assets/${frame}-frame.webp" width="${width}" height="${height}" loading="lazy" decoding="async" alt="">
  <div class="${type}-screen">
+ ${desktop ? '' : '<div class="phone-topline" aria-hidden="true"><span>9:41</span><span class="phone-battery"></span></div>'}
  <section class="${type}-streamline device-preview" tabindex="0" aria-label="Scroll ${p.name}’s ${desktop ? 'desktop' : 'mobile'} preview">
  ${picture(desktop ? p.desktop : p.phone)}</section>
+ ${desktop ? '' : '<div class="phone-nav" aria-hidden="true"><span></span></div>'}
  </div></div>`;
 }
 
@@ -77,7 +79,7 @@ export function project(p, home = false) {
  <div class="showroom"><div class="studio-scene" data-scene="build"><div class="pair">
  ${device(p, true)}${device(p, false)}</div></div></div>
  <div class="shot" hidden>${picture(p.detail, p.detailPhone)}</div>
- <figcaption aria-live="polite" data-detail="${p.caption}">Scroll inside the preview to explore ${p.name}.</figcaption>
+ <figcaption aria-live="polite" data-detail="${p.caption}">Scroll inside either screen to explore ${p.name}.</figcaption>
  </figure>
  ${
    home

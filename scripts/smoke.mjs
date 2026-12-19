@@ -39,6 +39,10 @@ try {
     if (info.overflow > 1 || info.headings !== 1 || info.missing.length) report(label, JSON.stringify(info));
     if (label.endsWith('work') || label.endsWith('home')) {
       await $('.showroom').scrollIntoViewIfNeeded();
+      await $('.views').waitFor();
+      assert.equal(await page.locator('.showroom .device-frame:visible').count(), 2, label);
+      assert.equal(await $('.phone-topline').innerText(), '9:41', label);
+      assert.ok((await $('.phone-battery').isVisible()) && (await $('.phone-nav span').isVisible()), label);
       await page
         .locator('.showroom img:visible')
         .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
