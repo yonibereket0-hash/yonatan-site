@@ -9,7 +9,9 @@ async function touchRedis(url, token) {
     signal: AbortSignal.timeout(5000),
   });
   const data = await response.json().catch(() => null);
-  return response.ok && data?.result === 'OK';
+  const ok = response.ok && data?.result === 'OK';
+  if (!ok) console.warn('Upstash keep-alive returned status', response.status);
+  return ok;
 }
 
 async function touchSupabase(url, key) {
@@ -22,7 +24,11 @@ async function touchSupabase(url, key) {
     signal: AbortSignal.timeout(8000),
     redirect: 'error',
   });
-  return response.ok;
+  // The function returns a timestamp. Anything else means the query did not run as expected.
+  const data = await response.json().catch(() => null);
+  const ok = response.ok && typeof data === 'string' && !Number.isNaN(Date.parse(data));
+  if (!ok) console.warn('Supabase keep-alive returned status', response.status);
+  return ok;
 }
 
 async function runSupabaseChecks(url, key) {

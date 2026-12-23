@@ -55,7 +55,7 @@ const pages = {
   ],
 };
 for (const [path, route] of Object.entries(routePages))
-  pages[path] = [route[0] + ' — Yonatan', route[2], detail(route)];
+  pages[path] = [route[0].endsWith('Yonatan') ? route[0] : route[0] + ' — Yonatan', route[2], detail(route)];
 
 mkdirSync(output, { recursive: true });
 for (const file of [
@@ -90,6 +90,10 @@ for (const [path, [title, description, body]] of Object.entries(pages)) {
       .replace(' class="home-page"', '')
       .replace(/(<main [^>]*>)[\s\S]*?<\/main>/, (_, open) => open + body + '</main>')
       .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
+      .replace(
+        /((?:name="twitter:title"|property="og:title")\s+content=")[^"]*/g,
+        (_, start) => start + title
+      )
       .replace(
         /((?:name="(?:twitter:)?description"|property="og:description")\s+content=")[^"]*/g,
         (_, start) => start + description

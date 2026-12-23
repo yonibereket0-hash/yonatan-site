@@ -218,3 +218,9 @@ test('handles cancel, expiry, missing configuration, Redis outage and delivery r
   assert.equal((await request(start)).code, 'unavailable');
   assert.equal(calls.length, 5);
 });
+
+test('a delivered message is reported as sent even if saving that state fails', async () => {
+  responses = [{ status: 'deliver', data: delivery }, Response.json({ messageId: 'ok' }, { status: 201 })];
+  assert.equal((await request(verify)).ok, true);
+  assert.equal(calls.at(-1).op, 'sent');
+});

@@ -42,7 +42,8 @@ for (const root of ['repo', 'dist']) {
       }));
       const find = (key, value) => tags.find((t) => t[key] === value);
       assert.equal(find('rel', 'canonical').href, 'https://yonatan-site.vercel.app' + path);
-      assert.equal(find('property', 'og:title').content, 'Yonatan — Independent developer');
+      for (const meta of [find('property', 'og:title'), find('name', 'twitter:title')])
+        assert.equal(meta.content, find('tag', 'title').text);
       titles.add(find('tag', 'title').text);
       descriptions.add(find('name', 'description').content);
       if (path === '/' || path === '/work')

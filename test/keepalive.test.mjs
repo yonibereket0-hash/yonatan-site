@@ -42,11 +42,12 @@ test('keep-alive authenticates before one Redis write and three sequential RPCs'
     await Promise.resolve();
     events.push('end' + n);
     if (failure === n && n === 2) throw new Error('network failure');
-    return new Response(null, { status: failure === n ? 500 : 200 });
+    if (failure === 4 && n === 1) return Response.json({ message: 'unexpected' });
+    return Response.json('2026-12-23T00:00:00+00:00', { status: failure === n ? 500 : 200 });
   });
   assert.equal((await handler.fetch(new Request(url))).status, 401);
   assert.equal(globalThis.fetch.mock.callCount(), 0);
-  for (failure of [0, 1, 2, 3]) {
+  for (failure of [0, 1, 2, 3, 4]) {
     calls = writes = events.length = 0;
     const response = await handler.fetch(request);
     assert.equal(writes, 1);

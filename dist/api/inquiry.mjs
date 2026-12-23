@@ -122,6 +122,8 @@ const transition = `
       record.guesses = 0
     end
     save()
+    -- A code that has just been sent gets its full lifetime, including after a resend.
+    if input.accepted then redis.call('EXPIRE', key, input.ttl) end
     return result(input.accepted and 'queued' or 'code_delivery', cooldown())
   end
   if action == 'sent' then
@@ -149,6 +151,8 @@ const transition = `
     record.state = 'verified'
     record.codeHash = input.codeHash
     save()
+    -- Leave time to retry if the message cannot be forwarded straight away.
+    redis.call('EXPIRE', key, input.ttl)
   end
   -- Only the server checks the fixed-size digest. Never return it to the browser.
   if record.state == 'sent' then return result('sent', { codeHash = record.codeHash }) end
@@ -170,13 +174,15 @@ const messages = {
   locked: 'Too many incorrect codes. Request a new code to continue.',
   limited: 'Too many code requests. Please wait before requesting another.',
   verification_limited: 'Too many verification attempts. Please try again later.',
-  unavailable: 'The inquiry service is unavailable. Try again shortly or email me directly.',
+  unavailable:
+    'The inquiry service is unavailable. Try again shortly, or email me at yonibereket0@gmail.com.',
   expired: 'This code has expired. Request a new one.',
   closed: 'This inquiry is closed. Start a new inquiry.',
   busy: 'Your last request is still processing. Try again in a moment.',
   verified: 'Your email is already verified. Choose Verify and send to retry.',
   delivery_retry: 'Your address is verified. Choose Verify and send to retry delivery.',
-  code_delivery: 'I couldn’t confirm the email was sent. You can request another code shortly.',
+  code_delivery:
+    'I couldn’t confirm the email was sent. Request another code shortly, or email me at yonibereket0@gmail.com.',
 };
 function json(status, data, headers = {}) {
   if (!data.ok) data.message = messages[data.code] || messages.unavailable;
@@ -364,7 +370,7 @@ export default {
           }).catch(() => null);
           if (!response?.ok)
             console.warn('Supabase inquiry OTP send could not be confirmed', response?.status);
-          outcome = await run('code_result', { claim, accepted: response?.ok === true });
+          outcome = await run('code_result', { claim, accepted: response?.ok === true, ttl });
         }
       } else if (action === 'verify') {
         const codeHash = digest(secret, 'verify', id, body.code);
@@ -389,7 +395,7 @@ export default {
           } else if (response?.status === 429) {
             result = 'verification_limited';
           }
-          outcome = await run('verify_result', { claim, outcome: result, codeHash });
+          outcome = await run('verify_result', { claim, outcome: result, codeHash, ttl });
         }
         if (outcome.status === 'deliver' || outcome.status === 'sent') {
           const stored = Buffer.from(outcome.data?.codeHash ?? '', 'hex');
@@ -421,7 +427,8 @@ export default {
             textContent: 'Name: ' + data.name + '\nEmail: ' + data.email + '\n\n' + data.message,
           });
           if (!accepted) return error(502, 'delivery_retry');
-          await run('sent');
+          // The message has gone out. A storage failure now must not tell the visitor it failed.
+          await run('sent').catch(() => console.warn('Inquiry sent, but its state could not be saved'));
           return json(200, { ok: true });
         }
         case 'sent':

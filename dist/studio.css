@@ -247,11 +247,6 @@ em {
   font: 18px Arial;
   color: var(--orange);
 }
-.rule {
-  height: 1px;
-  background: #ffffff25;
-  flex: 1;
-}
 .rotate {
   background: none;
   padding: 10px 0;

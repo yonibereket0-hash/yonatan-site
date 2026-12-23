@@ -1,4 +1,5 @@
 export function setupInquiry(main, inquiryForm, routeKey) {
+  const emailMe = 'or email me at yonibereket0@gmail.com.';
   function showInquiryConfirmation(email) {
     const confirmation = document.querySelector('#sent').content.cloneNode(true);
     const heading = document.createElement('h1');
@@ -77,7 +78,8 @@ export function setupInquiry(main, inquiryForm, routeKey) {
       submit.disabled = !endpoint || busy || inquiryForm.hidden;
       editEmail.disabled = busy || verified;
       resend.disabled = busy || verified || seconds > 0;
-      resend.textContent = seconds && !verified ? 'Resend code (' + seconds + 's)' : 'Resend code';
+      const wait = seconds > 90 ? Math.ceil(seconds / 60) + ' min' : seconds + 's';
+      resend.textContent = seconds && !verified ? 'Resend code (' + wait + ')' : 'Resend code';
       if (!verification.hidden && seconds && !verified) resendTimer = setTimeout(updateControls, 1000);
     }
 
@@ -135,7 +137,10 @@ export function setupInquiry(main, inquiryForm, routeKey) {
           if (action === 'start' || action === 'resend') {
             showVerification(true);
             resendAttempt = undefined;
-            codeHelp.textContent = 'Enter the eight-digit code sent to ' + pendingInquiry.email + '.';
+            codeHelp.textContent =
+              'Enter the eight-digit code sent to ' +
+              pendingInquiry.email +
+              '. It works for 20 minutes. Check your spam folder if you don’t see it.';
             note.textContent = action === 'resend' ? 'A new code was sent.' : '';
             focus = codeField;
           } else if (action === 'verify') {
@@ -196,14 +201,14 @@ export function setupInquiry(main, inquiryForm, routeKey) {
           resendAttempt = undefined;
           codeHelp.textContent = 'If a code arrived at ' + pendingInquiry.email + ', enter it here.';
           note.textContent =
-            'I couldn’t confirm the code was sent. You can request another code when Resend code becomes available.';
+            'I couldn’t confirm the code was sent. Try Resend code when it becomes available, ' + emailMe;
           focus = codeField;
         } else {
           note.textContent =
-            result.message || 'The service is unavailable. Your message is still here. Try again shortly.';
+            result.message || 'The service is unavailable. Your message is still here. Try again, ' + emailMe;
         }
       } catch {
-        note.textContent = 'I couldn’t complete that step. Your message is still here. Try again.';
+        note.textContent = 'I couldn’t complete that step. Your message is still here. Try again, ' + emailMe;
       } finally {
         busy = false;
         updateControls();

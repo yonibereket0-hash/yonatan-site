@@ -662,7 +662,6 @@ summary:focus-visible {
 .capabilities,
 .engagements,
 .process,
-.outcomes,
 .fit,
 .faq {
   padding-top: 112px;
@@ -747,6 +746,10 @@ summary:focus-visible {
   background: var(--surface-2);
   border-bottom: 1px solid var(--rule);
 }
+/* The form section is capped at 1280px; carry its background to the edges on wider screens. */
+main:has(> .route-inquiry) {
+  background: var(--surface-2);
+}
 .route-inquiry-intro h1 {
   font-size: clamp(2.4rem, 4.5vw, 4.2rem);
   line-height: 1;
@@ -759,10 +762,6 @@ summary:focus-visible {
   color: var(--muted);
   max-width: 38ch;
   margin: 20px 0 0;
-}
-.route-inquiry-intro > .response-note {
-  font-size: 15px;
-  margin-top: 14px;
 }
 .direct-contact-links {
   list-style: none;
