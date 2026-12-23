@@ -63,9 +63,11 @@ On Preview, submit an inquiry from an inbox you control. Confirm the verificatio
 
 ## Keeping the free databases active
 
-Free Upstash Redis databases are archived, and free Supabase projects are paused, after a period without activity. If either stops, the inquiry form stops working. `dist/api/keepalive.mjs` runs daily at 06:00 UTC on each production project (see `crons` in both Vercel configurations). It writes one small key to Redis and calls a one-line SQL function in Supabase.
+The inquiry form depends on Upstash Redis and Supabase. Both Vercel configurations schedule six separate daily jobs for `/api/keepalive` at 02:00, 06:00, 10:00, 14:00, 18:00 and 22:00 UTC. On [Vercel Hobby](https://vercel.com/docs/cron-jobs/usage-and-pricing), each job runs once within its scheduled hour.
 
-Run [supabase/keepalive.sql](supabase/keepalive.sql) once in the Yonatan Supabase project's SQL Editor to create that function. Set the optional `CRON_SECRET` in Vercel so only Vercel's scheduler can call the endpoint. Check the job under **Settings → Cron Jobs** in the Vercel project; it responds 200 when both services answered.
+Each run writes one Redis key and calls the Supabase `keepalive` RPC three times in sequence, even if an earlier call fails. That schedules 18 RPC calls per production project per day. The endpoint returns 200 only if the write and all three calls succeed. A failed write or RPC returns 502. Activity warnings may still occur.
+
+Run [supabase/keepalive.sql](supabase/keepalive.sql) once in the Yonatan Supabase project's SQL Editor to create that function. Set the optional `CRON_SECRET` in Vercel to require a matching bearer token. Check the six jobs under **Settings → Cron Jobs** in each Vercel project.
 
 ## Supabase Auth setup
 

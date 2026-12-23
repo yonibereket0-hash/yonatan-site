@@ -1,6 +1,4 @@
-// Vercel runs this once a day (see vercel.json) so the free Upstash Redis
-// database and the free Supabase project both see activity and are not
-// archived or paused for inactivity.
+// Six daily Vercel jobs share this handler (see vercel.json).
 
 async function touchRedis(url, token) {
   const key = 'inquiry:keepalive:' + (process.env.VERCEL_ENV || 'development');
@@ -27,6 +25,15 @@ async function touchSupabase(url, key) {
   return response.ok;
 }
 
+async function runSupabaseChecks(url, key) {
+  let ok = true;
+  for (let i = 0; i < 3; i++) {
+    const success = await touchSupabase(url, key).catch(() => false);
+    if (!success) ok = false;
+  }
+  return ok;
+}
+
 export default {
   async fetch(request) {
     const cronSecret = process.env.CRON_SECRET;
@@ -47,7 +54,7 @@ export default {
 
     const [redis, supabase] = await Promise.all([
       redisUrl && redisToken ? touchRedis(redisUrl, redisToken).catch(() => false) : false,
-      authUrl && authKey ? touchSupabase(authUrl, authKey).catch(() => false) : false,
+      authUrl && authKey ? runSupabaseChecks(authUrl, authKey) : false,
     ]);
     if (!redis) console.warn('Keep-alive could not reach Upstash Redis');
     if (!supabase) console.warn('Keep-alive could not reach Supabase');
