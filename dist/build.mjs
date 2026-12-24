@@ -39,7 +39,7 @@ const pages = {
   '/': [],
   '/work': [
     'Work — Yonatan',
-    'Explore Streamlane, a video platform for independent creators. See how I designed film discovery and memberships for desktop and mobile.',
+    'Explore Streamlane, a video platform for independent creators. See how I designed video buying and memberships for desktop and mobile.',
     `<h1 class="work-title">Selected work</h1>${projects.map((p) => project(p)).join('')}`,
   ],
   '/start-a-project': [
