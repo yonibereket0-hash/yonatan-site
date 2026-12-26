@@ -6,15 +6,6 @@ export const projects = [
     status: 'Independent project · In development',
     description:
       'A video platform I’m building for independent creators to publish films and offer memberships.',
-    problem: 'How do you sell access to a video?',
-    context:
-      'A viewer needs to know what a creator makes and what access costs. The front page shows a $5 demo price and explains the two ways to watch, buying one video or joining a creator for 30 days, before anyone signs in.',
-    built:
-      'The front page opens with a demo video and its price, which a viewer can unlock without paying or signing in. Search for creators, videos and collections sits below it, so a viewer who remembers a title can go straight to it.',
-    mobile:
-      'On a phone, the headline and buttons sit under the demo video. The two ways to watch stack one above the other, and the membership row keeps the 30-day access and the Join button together.',
-    stack:
-      'HTML, CSS and JavaScript for the interface, Supabase for the database and Vercel for hosting. Beta payments use simulated funds.',
     desktop: [
       'streamline-home-desktop',
       1440,
@@ -38,8 +29,8 @@ export const projects = [
     caption: 'The example creator page shows the videos, a $5 price and the 30-day membership together.',
     live: 'https://streamlane-nine.vercel.app',
   },
-  // {slug:'...', name:'...', status:'...', description:'...', problem:'...', context:'...',
-  //  built:'...', mobile:'...', stack:'...', desktop:['...',1440,900,'...'],
+  // {slug:'...', name:'...', status:'...', description:'...',
+  //  desktop:['...',1440,900,'...'],
   //  phone:['...',390,844,'...'], detail:['...',1200,600,'...'], detailPhone:['...',390,400,'...'],
   //  feature:'...', caption:'...', live:'https://...'},
 ];
@@ -81,19 +72,8 @@ export function project(p, home = false) {
  <div class="shot" hidden>${picture(p.detail, p.detailPhone)}</div>
  <figcaption aria-live="polite" data-detail="${p.caption}">Scroll inside either screen to explore ${p.name}.</figcaption>
  </figure>
- ${
-   home
-     ? ''
-     : `<div class="featured-work-walkthrough">
- <h3>${p.problem}</h3><p>${p.context}</p>
- <div class="case-layout"><div>
- <h3>What I built</h3><p>${p.built}</p><p>${p.mobile}</p>
- <h3>Stack</h3><p>${p.stack}</p></div>
- <figure tabindex="0" aria-label="Scroll ${p.name} on mobile">${picture(p.phone)}</figure>
- </div></div>`
- }
  <div class="project-links">
- <a class="quiet-link featured-work-link" href="${home ? '/work' : '/start-a-project'}">${home ? 'Read the case study' : 'Discuss your project'}</a>
+ <a class="quiet-link featured-work-link" href="${home ? '/work' : '/start-a-project'}">${home ? 'See the screens' : 'Discuss your project'}</a>
  <a class="quiet-link featured-work-link" href="${p.live}" target="_blank" rel="noopener">Try the live beta</a>
  </div></section>`;
 }

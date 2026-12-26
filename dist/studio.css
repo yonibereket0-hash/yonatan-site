@@ -1996,12 +1996,6 @@ body:not(:has(form:not([hidden]))) .inquiry-or {
 .project-links a {
   padding-block: 8px;
 }
-.featured-work-walkthrough h3 {
-  margin-top: 0;
-}
-.case-layout figure {
-  width: min(100%, 360px);
-}
 .missing {
   background: var(--hero);
   color: var(--surface);
@@ -2098,13 +2092,6 @@ body:not(:has(form:not([hidden]))) .inquiry-or {
   .shot.view1 img {
     width: 1200px;
     max-width: none;
-  }
-  .case-layout {
-    gap: 28px;
-    margin-top: 24px;
-  }
-  .case-layout figure {
-    width: min(100%, 375px);
   }
   .project-links a {
     margin-top: 12px;

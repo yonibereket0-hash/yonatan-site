@@ -631,21 +631,6 @@ summary:focus-visible {
   color: var(--muted);
   font-size: 13px;
 }
-.featured-work-walkthrough {
-  max-width: 65ch;
-  margin-top: clamp(28px, 5vw, 56px);
-}
-.featured-work-walkthrough h3 {
-  margin: 0 0 10px;
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-}
-.featured-work-walkthrough p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.6;
-}
 .featured-work-link {
   margin-top: 18px;
   color: var(--ink);
@@ -1349,37 +1334,6 @@ main:has(> .route-inquiry) {
   cursor: pointer;
   z-index: auto;
 }
-.featured-work-walkthrough {
-  max-width: none;
-}
-.featured-work-walkthrough p {
-  max-width: 62ch;
-}
-.case-layout {
-  display: grid;
-  grid-template-columns: 1fr minmax(210px, 28%);
-  align-items: center;
-  gap: 6vw;
-  margin: 36px 0 0;
-  padding-block: 32px;
-  border-block: 1px solid var(--rule);
-}
-.case-layout figure {
-  margin: 0;
-  max-height: 480px;
-  overflow: auto;
-  border: 1px solid var(--rule);
-  border-radius: 18px;
-}
-.case-layout img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.case-layout p + p,
-.case-layout p + h3 {
-  margin-top: 28px;
-}
 @media (min-width: 821px) {
   .home-page :is(.process, .faq, .featured-work) {
     padding-block: 64px;
@@ -1433,13 +1387,6 @@ main:has(> .route-inquiry) {
   }
   .project-invite div {
     flex-basis: 100%;
-  }
-  .case-layout {
-    grid-template-columns: 1fr;
-  }
-  .case-layout figure {
-    width: min(100%, 280px);
-    margin: auto;
   }
   .site-footer .rover-bot {
     margin-left: 0;
