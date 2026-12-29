@@ -29,6 +29,20 @@ export const projects = [
     caption: 'The example creator page shows the videos, a $5 price and the 30-day membership together.',
     live: 'https://streamlane-nine.vercel.app',
   },
+  {
+    slug: 'roundwork',
+    name: 'Roundwork',
+    status: 'Independent project · In development',
+    description:
+      'A boxing app for fighters and coaches. Time rounds, plan classes and track progress. Sync workouts with Hevy.',
+    live: 'https://roundwork-beta.vercel.app',
+    screens: [
+      ['home', 'Boxing dashboard with a workout plan and recent sessions'],
+      ['timer', 'Heavy bag timer showing 2:38 left in the first of six rounds'],
+      ['stats', 'Monthly training statistics and boxing activity chart'],
+      ['coach', 'Coach dashboard with a pads and footwork class and sample check-ins'],
+    ],
+  },
   // {slug:'...', name:'...', status:'...', description:'...',
   //  desktop:['...',1440,900,'...'],
   //  phone:['...',390,844,'...'], detail:['...',1200,600,'...'], detailPhone:['...',390,400,'...'],
@@ -57,23 +71,39 @@ function device(p, desktop) {
  </div></div>`;
 }
 
+function phoneGallery(p) {
+  return `<div class="roundwork-stage">
+  ${p.screens.map(([name, alt]) => `<div class="iphone-device" data-screen="${name}"${name === 'coach' ? ' hidden' : ''}>
+    <img class="device-frame" src="/assets/iphone-18-pro-max-frame.webp" width="600" height="1199" loading="lazy" decoding="async" alt="">
+    <div class="iphone-screen">
+      <div class="phone-topline" aria-hidden="true"><span>9:41</span><span class="phone-battery"></span></div>
+      <img src="/assets/roundwork-${name}.jpg" alt="${alt}" width="780" height="1482" loading="lazy" decoding="async">
+      <div class="phone-nav" aria-hidden="true"><span></span></div>
+    </div>
+  </div>`).join('')}
+  </div>
+  <figcaption aria-live="polite">From the first bell to a month of training.</figcaption>`;
+}
+
 export function project(p, home = false) {
-  const title = home ? 'featured-work-title' : p.slug + '-title';
-  return `<section class="featured-work section-pad" id="${home ? 'featured-work' : p.slug}" aria-labelledby="${title}">
+  const id = home && p === projects[0] ? 'featured-work' : p.slug;
+  const title = id + '-title';
+  const labels = p.screens ? ['Overview', 'Workout', 'Coach', 'Progress'] : ['Overview', p.feature, 'Desktop', 'Mobile'];
+  return `<section class="featured-work section-pad" id="${id}" aria-labelledby="${title}">
  <div class="featured-work-intro"><div><h2 id="${title}">${p.name}</h2>
  <p class="featured-work-status">${p.status}</p></div>
  <p class="featured-work-description">${p.description}</p></div>
  <div class="views" role="group" aria-label="${p.name} previews" hidden>
- ${['Overview', p.feature, 'Desktop', 'Mobile'].map((label, i) => `<button type="button" aria-pressed="${i === 0}">${label}</button>`).join('')}
+ ${labels.map((label, i) => `<button type="button" aria-pressed="${i === 0}">${label}</button>`).join('')}
  </div>
  <figure class="featured-work-figure">
- <div class="showroom"><div class="studio-scene" data-scene="build"><div class="pair">
+ ${p.screens ? phoneGallery(p) : `<div class="showroom"><div class="studio-scene" data-scene="build"><div class="pair">
  ${device(p, true)}${device(p, false)}</div></div></div>
  <div class="shot" hidden>${picture(p.detail, p.detailPhone)}</div>
- <figcaption aria-live="polite" data-detail="${p.caption}">Scroll inside either screen to explore ${p.name}.</figcaption>
+ <figcaption aria-live="polite" data-detail="${p.caption}">Scroll inside either screen to explore ${p.name}.</figcaption>`}
  </figure>
  <div class="project-links">
- <a class="quiet-link featured-work-link" href="${home ? '/work' : '/start-a-project'}">${home ? 'See the screens' : 'Discuss your project'}</a>
+ <a class="quiet-link featured-work-link" href="${home ? (p.screens ? '/work#roundwork' : '/work') : '/start-a-project'}">${home ? 'See the screens' : 'Discuss your project'}</a>
  <a class="quiet-link featured-work-link" href="${p.live}" target="_blank" rel="noopener">Try the live beta</a>
  </div></section>`;
 }

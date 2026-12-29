@@ -53,6 +53,28 @@ export function init() {
 function setupPreview(section) {
   const $ = (selector) => section.querySelector(selector);
   const caption = $('figcaption');
+  const gallery = $('.roundwork-stage');
+  if (gallery) {
+    const tabs = $('.views');
+    const views = [
+      ['home', caption.textContent],
+      ['timer', 'Time each round and adjust the rest between rounds.'],
+      ['coach', 'Plan a class and check in fighters as they arrive.'],
+      ['stats', 'Compare training time, rounds and sessions month by month.'],
+    ];
+    tabs.hidden = false;
+    tabs.querySelectorAll('button').forEach((button, i, buttons) => {
+      button.onclick = () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        gallery.classList.toggle('single', i !== 0);
+        for (const phone of gallery.children) {
+          phone.hidden = i === 0 ? phone.dataset.screen === 'coach' : phone.dataset.screen !== views[i][0];
+        }
+        caption.textContent = views[i][1];
+      };
+    });
+    return;
+  }
   const views = [
     caption.textContent,
     caption.dataset.detail,

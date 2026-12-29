@@ -39,7 +39,7 @@ const pages = {
   '/': [],
   '/work': [
     'Work — Yonatan',
-    'Explore Streamlane, a video platform for independent creators. See how I designed video buying and memberships for desktop and mobile.',
+    'Explore Streamlane for independent video creators and Roundwork for boxers and coaches.',
     `<h1 class="work-title">Selected work</h1>${projects.map((p) => project(p)).join('')}`,
   ],
   '/start-a-project': [
@@ -83,7 +83,7 @@ for (const [path, [title, description, body]] of Object.entries(pages)) {
     analytics ? '<script defer src="/_vercel/insights/script.js"></script>' : '',
   ].join('\n');
   let html = template.replace('</head>', extra + '\n</head>');
-  if (home) html = html.replace('<!-- featured project -->', project(projects[0], true));
+  if (home) html = html.replace('<!-- featured project -->', projects.map((p) => project(p, true)).join(''));
   else
     html = html
       .replace(/<!-- home assets -->[\s\S]*?<!-- end home assets -->/, '')
