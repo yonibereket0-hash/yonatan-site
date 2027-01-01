@@ -3,7 +3,7 @@ export const projects = [
   {
     slug: 'streamlane',
     name: 'Streamlane',
-    status: 'Independent project · In development',
+    status: 'Independent project · Live beta',
     description:
       'A video platform I’m building for independent creators to publish films and offer memberships.',
     desktop: [
@@ -32,7 +32,7 @@ export const projects = [
   {
     slug: 'roundwork',
     name: 'Roundwork',
-    status: 'Independent project · In development',
+    status: 'Independent project · Live beta',
     description:
       'A boxing logbook for fighters and coaches. Log your rounds, follow your month and see it all in Hevy.',
     live: 'https://roundwork-beta.vercel.app',
