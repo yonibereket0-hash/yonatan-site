@@ -68,7 +68,7 @@ export const routePages = {
     [
       [
         'What I’m building now',
-        'Streamlane, a video platform where independent creators publish films and offer memberships. I’m building it on my own, from the database to the screens, and it’s open as a beta. <a href="https://streamlane-nine.vercel.app" target="_blank" rel="noopener">Try the live beta ↗</a>',
+        'Streamlane, a video platform where independent creators publish films and offer memberships. I’m building it on my own, from the database to the screens, and it’s open as a beta. <a href="https://streamlane-nine.vercel.app" target="_blank" rel="noopener">Try Streamlane ↗</a></p><p>Roundwork, a boxing logbook for fighters and coaches that works with Hevy. It’s open as a beta too. <a href="https://roundwork-beta.vercel.app" target="_blank" rel="noopener">Try Roundwork ↗</a>',
       ],
       [
         'How I work',

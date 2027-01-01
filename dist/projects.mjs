@@ -34,12 +34,12 @@ export const projects = [
     name: 'Roundwork',
     status: 'Independent project · In development',
     description:
-      'A boxing app for fighters and coaches. Time rounds, plan classes and track progress. Sync workouts with Hevy.',
+      'A boxing logbook for fighters and coaches. Log your rounds, follow your month and see it all in Hevy.',
     live: 'https://roundwork-beta.vercel.app',
     screens: [
       ['home', 'Boxing dashboard with a workout plan and recent sessions'],
-      ['timer', 'Heavy bag timer showing 2:38 left in the first of six rounds'],
-      ['stats', 'Monthly training statistics and boxing activity chart'],
+      ['log', 'Workout log for a boxing class, with jump rope and four rounds of shadow boxing ticked off'],
+      ['stats', 'Monthly training statistics with a boxing radar'],
       ['coach', 'Coach dashboard with a pads and footwork class and sample check-ins'],
     ],
   },
@@ -103,7 +103,7 @@ export function project(p, home = false) {
  <figcaption aria-live="polite" data-detail="${p.caption}">Scroll inside either screen to explore ${p.name}.</figcaption>`}
  </figure>
  <div class="project-links">
- <a class="quiet-link featured-work-link" href="${home ? (p.screens ? '/work#roundwork' : '/work') : '/start-a-project'}">${home ? 'See the screens' : 'Discuss your project'}</a>
+ ${home ? '' : '<a class="quiet-link featured-work-link" href="/start-a-project">Discuss your project</a>'}
  <a class="quiet-link featured-work-link" href="${p.live}" target="_blank" rel="noopener">Try the live beta</a>
  </div></section>`;
 }

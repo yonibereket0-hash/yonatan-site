@@ -1406,6 +1406,9 @@ main:has(> .route-inquiry) {
     font-size: 12px;
   }
 }
+.detail-row p + p {
+  margin-top: 14px;
+}
 .detail-row p a {
   color: inherit;
   text-decoration: underline;

@@ -2184,7 +2184,7 @@ body:not(:has(form:not([hidden]))) .inquiry-or {
 .roundwork-stage [data-screen='stats'] {
   transform: rotate(6deg);
 }
-.roundwork-stage [data-screen='timer'] {
+.roundwork-stage [data-screen='log'] {
   width: min(34%, 294px, 36vh);
   z-index: 2;
   transform: none;

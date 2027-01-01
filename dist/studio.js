@@ -58,9 +58,9 @@ function setupPreview(section) {
     const tabs = $('.views');
     const views = [
       ['home', caption.textContent],
-      ['timer', 'Time each round and adjust the rest between rounds.'],
+      ['log', 'Log each exercise and tick off the rounds you did.'],
       ['coach', 'Plan a class and check in fighters as they arrive.'],
-      ['stats', 'Compare training time, rounds and sessions month by month.'],
+      ['stats', 'See what you trained each month and compare it with the last one.'],
     ];
     tabs.hidden = false;
     tabs.querySelectorAll('button').forEach((button, i, buttons) => {
